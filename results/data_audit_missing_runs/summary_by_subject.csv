@@ -1,0 +1,9 @@
+subject,candidate_windows,strictly_complete,potentially_recoverable,windows_with_edge_missing,longest_missing_run_observed,potential_recovery_over_strict
+101,1242,760,1086,19,24,326
+102,1310,673,1061,46,28,388
+103,866,653,815,11,17,162
+104,1150,743,1004,29,12,261
+105,1355,750,1199,33,38,449
+106,1244,794,1158,25,36,364
+107,1157,722,1047,21,19,325
+108,1303,701,1136,35,25,435

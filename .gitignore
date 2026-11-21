@@ -1,0 +1,25 @@
+
+# Virtual environment
+.venv/
+
+# Raw datasets
+data/
+
+# Archived planning documents
+planning-archive/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/

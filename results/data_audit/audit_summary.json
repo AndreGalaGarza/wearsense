@@ -1,0 +1,243 @@
+{
+  "scope": "Protocol only; Optional recordings excluded from all counts",
+  "input_dir": "/mnt/c/biostat-664/project/data/PAMAP2_Dataset/Protocol",
+  "protocol_files": [
+    "subject101.dat",
+    "subject102.dat",
+    "subject103.dat",
+    "subject104.dat",
+    "subject105.dat",
+    "subject106.dat",
+    "subject107.dat",
+    "subject108.dat",
+    "subject109.dat"
+  ],
+  "optional_dat_files_present_not_analyzed": 5,
+  "subjects_found": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "expected_subject_ids_not_found": [],
+  "nominal_sampling_hz": 100,
+  "selected_channel_mapping_0_based": {
+    "4": "hand_acc16_x",
+    "5": "hand_acc16_y",
+    "6": "hand_acc16_z",
+    "10": "hand_gyro_x",
+    "11": "hand_gyro_y",
+    "12": "hand_gyro_z",
+    "21": "chest_acc16_x",
+    "22": "chest_acc16_y",
+    "23": "chest_acc16_z",
+    "27": "chest_gyro_x",
+    "28": "chest_gyro_y",
+    "29": "chest_gyro_z",
+    "38": "ankle_acc16_x",
+    "39": "ankle_acc16_y",
+    "40": "ankle_acc16_z",
+    "44": "ankle_gyro_x",
+    "45": "ankle_gyro_y",
+    "46": "ankle_gyro_z"
+  },
+  "window_seconds": 2.0,
+  "stride_seconds": 2.0,
+  "gap_threshold_seconds": 0.03,
+  "max_missing_fraction": 0.0,
+  "window_rule": "Same label, same file, monotonically increasing timestamps, no step above gap threshold",
+  "important_note": "Eligible windows are audit-only feasibility counts. If max_missing_fraction > 0, eligible windows still contain NaNs and require a separate, predeclared cleaning/imputation policy.",
+  "raw_seconds_are_nominal": "raw_rows / 100, not continuous elapsed wall-clock time",
+  "raw_absent_subject_activities": [
+    {
+      "subject": 103,
+      "activity_id": 5,
+      "activity": "running"
+    },
+    {
+      "subject": 103,
+      "activity_id": 6,
+      "activity": "cycling"
+    },
+    {
+      "subject": 103,
+      "activity_id": 7,
+      "activity": "Nordic walking"
+    },
+    {
+      "subject": 103,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 104,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 107,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 109,
+      "activity_id": 1,
+      "activity": "lying"
+    },
+    {
+      "subject": 109,
+      "activity_id": 2,
+      "activity": "sitting"
+    },
+    {
+      "subject": 109,
+      "activity_id": 3,
+      "activity": "standing"
+    },
+    {
+      "subject": 109,
+      "activity_id": 4,
+      "activity": "walking"
+    },
+    {
+      "subject": 109,
+      "activity_id": 5,
+      "activity": "running"
+    },
+    {
+      "subject": 109,
+      "activity_id": 6,
+      "activity": "cycling"
+    },
+    {
+      "subject": 109,
+      "activity_id": 7,
+      "activity": "Nordic walking"
+    },
+    {
+      "subject": 109,
+      "activity_id": 12,
+      "activity": "ascending stairs"
+    },
+    {
+      "subject": 109,
+      "activity_id": 13,
+      "activity": "descending stairs"
+    },
+    {
+      "subject": 109,
+      "activity_id": 16,
+      "activity": "vacuum cleaning"
+    },
+    {
+      "subject": 109,
+      "activity_id": 17,
+      "activity": "ironing"
+    }
+  ],
+  "no_eligible_window_subject_activities": [
+    {
+      "subject": 103,
+      "activity_id": 5,
+      "activity": "running"
+    },
+    {
+      "subject": 103,
+      "activity_id": 6,
+      "activity": "cycling"
+    },
+    {
+      "subject": 103,
+      "activity_id": 7,
+      "activity": "Nordic walking"
+    },
+    {
+      "subject": 103,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 104,
+      "activity_id": 5,
+      "activity": "running"
+    },
+    {
+      "subject": 104,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 106,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 107,
+      "activity_id": 24,
+      "activity": "rope jumping"
+    },
+    {
+      "subject": 109,
+      "activity_id": 1,
+      "activity": "lying"
+    },
+    {
+      "subject": 109,
+      "activity_id": 2,
+      "activity": "sitting"
+    },
+    {
+      "subject": 109,
+      "activity_id": 3,
+      "activity": "standing"
+    },
+    {
+      "subject": 109,
+      "activity_id": 4,
+      "activity": "walking"
+    },
+    {
+      "subject": 109,
+      "activity_id": 5,
+      "activity": "running"
+    },
+    {
+      "subject": 109,
+      "activity_id": 6,
+      "activity": "cycling"
+    },
+    {
+      "subject": 109,
+      "activity_id": 7,
+      "activity": "Nordic walking"
+    },
+    {
+      "subject": 109,
+      "activity_id": 12,
+      "activity": "ascending stairs"
+    },
+    {
+      "subject": 109,
+      "activity_id": 13,
+      "activity": "descending stairs"
+    },
+    {
+      "subject": 109,
+      "activity_id": 16,
+      "activity": "vacuum cleaning"
+    },
+    {
+      "subject": 109,
+      "activity_id": 17,
+      "activity": "ironing"
+    }
+  ],
+  "total_candidate_windows": 9658,
+  "total_eligible_windows": 5825,
+  "files_with_invalid_labels": []
+}

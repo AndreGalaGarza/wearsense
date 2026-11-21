@@ -1,0 +1,5 @@
+# WearSense PAMAP2 data audit only; Python 3.11+ recommended.
+# These are pinned for repeatability; training dependencies will be added later.
+numpy==2.2.6
+pandas==2.2.3
+matplotlib==3.10.8

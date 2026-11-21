@@ -1,0 +1,13 @@
+activity_id,candidate_windows,strictly_complete,potentially_recoverable,windows_with_edge_missing,longest_missing_run_observed,potential_recovery_over_strict
+1,959,907,950,3,28,43
+2,922,847,901,8,38,54
+3,944,707,902,9,35,195
+4,1190,145,685,91,27,540
+5,489,98,342,29,10,244
+6,819,349,776,10,11,427
+7,937,198,765,31,9,567
+12,577,526,572,1,8,46
+13,516,453,514,2,2,61
+16,873,658,869,3,5,211
+17,1188,896,1161,7,24,265
+24,213,12,69,25,14,57
