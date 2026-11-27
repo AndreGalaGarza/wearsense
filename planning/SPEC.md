@@ -111,6 +111,7 @@ The primary comparison is of **modeling pipelines**, not a controlled isolation 
 ## 4.1 Supported baseline
 
 - **Python:** **3.10.x** is the documented working WSL/venv target from the team's preliminary audit setup **[ENGINEERING CONVENTION]**. Run in a local Python virtual environment on Linux/WSL; a compatible alternative may be used only with the environment and deviations logged.
+  - **Logged deviation (T01, November 24, 2026; approved by Member 1, pending Member 2 review):** The tested project environment uses **CPython 3.11.18** (existing `.venv`, Ubuntu 24.04 on WSL2), not 3.10.x. Rationale: the team's existing audit environment and `requirements.txt` already targeted 3.11; every pinned package in `requirements.txt` (including `numpy==2.2.6`, `torch==2.15.0+cpu`, `scikit-learn==1.9.1`) installed and passed the T01 environment tests on 3.11.18, including a from-scratch reinstall into a clean virtual environment; rebuilding on 3.10 offered no scientific benefit. **Python 3.10 compatibility has not been verified.** No scientific constant, threshold, or method changes as a result. Details: `docs/ENVIRONMENT.md`; log entry: `results/experiment_log.md`.
 - **Neural training/inference:** **PyTorch**, `torch.nn`, `torch.optim`, `torch.utils.data`.
 - **Baseline/metrics:** **scikit-learn** (`RandomForestClassifier`, classification metrics); **joblib** for RF serialization.
 - **Data/arrays:** **NumPy**, **pandas**; no external interpolation library required.

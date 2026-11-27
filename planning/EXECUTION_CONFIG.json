@@ -1,0 +1,1416 @@
+{
+  "schema_version": 1,
+  "project": "WearSense",
+  "course": "BIOSTAT 664",
+  "purpose": "Operational schedule for the future do-all runner; the PEP and applicable verified course decisions remain authoritative. No completion or approval status is asserted.",
+  "paths": {
+    "project_instructions": "CLAUDE.md",
+    "task_status": "TASK_STATUS.md",
+    "planning_directory": "planning",
+    "prompt_library": "planning/CLAUDE_PROMPTS.md",
+    "specification": "planning/SPEC.md",
+    "plan": "planning/PLAN.md",
+    "interview_decisions": "planning/INTERVIEW_DECISIONS.md",
+    "project_description": "planning/PROJECT_DESCRIPTION.md",
+    "assignment_instructions": "planning/ASSIGNMENT_INSTRUCTIONS.md",
+    "supplementary_sources": []
+  },
+  "source_provenance": {
+    "tracker": "Fall_2026_Claude_Code_Execution_Tracker_Dark.html",
+    "tracker_sha256": "66c311fc88182632e09e6692bef119c0fa8108359558536006646d0ca639ca88",
+    "prompt_library_sha256_at_extraction": "afea5d188f144ce63450131cc90b9bf5e453a97ad89a78f2f3037b42d704b1dc",
+    "source_location_rule": "Resolve exact heading and read the complete prompt and applicable shared instructions; line hints and extraction hash are provenance, not a substitute for validation. Stop if source meaning or task identity conflicts.",
+    "recommendation_source": "Model, effort, context action, task categories and display order copied from the dark-mode tracker; newer reported WearSense permission and supplied SHIFTCheck audit reflected in notes."
+  },
+  "workflow": {
+    "mode": "one_explicitly_requested_task",
+    "display_order_is_dependency_graph": false,
+    "automatic_next_task": false,
+    "require_exact_id": true,
+    "require_source_and_prerequisite_verification": true,
+    "require_applicable_human_approvals": true,
+    "stop_on_failure_or_blocker": true,
+    "git_checkpoint": {
+      "enabled_for_executable_transitions": true,
+      "timing": "before_requested_task_after_pre_clear_if_required",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "scope": "previous_reviewed_authorized_work_only",
+      "require_separate_explicit_git_authorization": true,
+      "require_existing_wsl_github_com_auth": true,
+      "require_https_protocol": true,
+      "skip_if_no_publishable_changes_or_pending_push": true,
+      "never_publish_failed_incomplete_unreviewed_or_restricted_work_automatically": true,
+      "stop_on_failed_required_checkpoint": true,
+      "allow_expected_pending_push_retry": true,
+      "final_checkpoint": "Explicitly review and authorize /git after the final task if publishable changes remain."
+    },
+    "context_management": {
+      "continue": "Resume the intended project session if available and valid; otherwise restore verified project context in a fresh session.",
+      "compact_if_needed": "Check actual history size; compact only if beneficial and supported. Preserve task evidence, constraints, approvals and blockers.",
+      "clear": "Save and review handoff, resolve any authorized Git checkpoint, start fresh session, set task model/effort, then restore verified context before execution.",
+      "require_verified_handoff_before_reset": true,
+      "skip_redundant_model_effort_switches": true,
+      "interactive_commands_are_reference_only": true
+    },
+    "task_status": {
+      "path": "TASK_STATUS.md",
+      "initialize_if_missing": true,
+      "record_actual_outcome_after_each_attempt": true,
+      "record_blockers_and_failed_attempts": true,
+      "human_approval_requires_explicit_evidence": true,
+      "never_infer_implementation_completion_from_config": true
+    },
+    "execution_modes": {
+      "skill_id": "Use the exact source prompt ID with /do or a supported equivalent that preserves all its instructions.",
+      "source_prompt": "No unique /do ID: locate the exact named section and use its complete executable prompt after explicit authorization; do not invent an alias for /do.",
+      "human_only": "No Claude command or Git checkpoint generated for this row; the owner performs and records the review."
+    },
+    "runtime_requirements": "Before use, verify locally installed Claude Code model IDs, effort, permissions, supported session/skill interfaces and Git authentication; this configuration does not implement orchestration or grant authorization."
+  },
+  "project_notes": [
+    "Verify the instructor approval recorded in planning/ASSIGNMENT_INSTRUCTIONS.md: the user reports that AI-generated code is permitted if students can explain implementation choices during the December 11 presentation. This supersedes older unresolved coding-permission language, but does not authorize AI-written graded prose/slides or waive other course rules.",
+    "G3 actual-data preflight and G5 both-student protocol release are hard gates; no primary fitting without the required evidence and approvals.",
+    "V01–V06 are verification prompts, only after relevant evidence exists; preserve teammate ownership and the 72-fit budget."
+  ],
+  "counts": {
+    "total": 46,
+    "primary": 38,
+    "conditional": 0,
+    "supplementary": 8,
+    "skill_id": 46,
+    "source_prompt": 0,
+    "human_only": 0
+  },
+  "tasks": [
+    {
+      "id": "S00",
+      "category": "setup",
+      "description": "Initial Claude Code setup",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do S00",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### S00 — Initial Claude Code setup",
+        "line_hint": 72
+      },
+      "human_review": "Review repository, available sources, teammate ownership and the recorded AI-code permission; verify remaining applicable AI-use restrictions.",
+      "notes": "Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T01",
+      "category": "primary",
+      "description": "Establish compatible environment, repository hygiene, and AI-use record",
+      "execution_mode": "skill_id",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-haiku-5-5",
+        "/effort low"
+      ],
+      "interactive_invocation": "/do T01",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T01 — Establish compatible environment, repository hygiene, and AI-use record",
+        "line_hint": 90
+      },
+      "human_review": "A second team member can recreate the environment from documented commands; open policy questions have owners/status. Report the exact interpreter, resolved pins, tested import/backward output and permission status; environment replication remains a human check.",
+      "notes": "G0: Confirm AI-use permission and environment. Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T02",
+      "category": "primary",
+      "description": "Encode and validate the single immutable protocol configuration",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T02",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T02 — Encode and validate the single immutable protocol configuration",
+        "line_hint": 131
+      },
+      "human_review": "Every primary scientific constant is retrievable from one validated config and invalid configurations fail nonzero. A canonical config hash and regression tests prove no missing/unknown fields or inconsistent constants.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T03",
+      "category": "primary",
+      "description": "Build thin CLI, status and synthetic-fixture scaffolding",
+      "execution_mode": "skill_id",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-haiku-5-5",
+        "/effort low"
+      ],
+      "interactive_invocation": "/do T03",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T03 — Build thin CLI, status and synthetic-fixture scaffolding",
+        "line_hint": 172
+      },
+      "human_review": "Public command paths exist and cannot falsely claim a completed run. Every public command displays useful help and fails nonzero when incomplete; no false PASS.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T04",
+      "category": "primary",
+      "description": "Inventory and hash the immutable original Protocol files",
+      "execution_mode": "skill_id",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-haiku-5-5",
+        "/effort low"
+      ],
+      "interactive_invocation": "/do T04",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T04 — Inventory and hash the immutable original Protocol files",
+        "line_hint": 213
+      },
+      "human_review": "Eight authentic selected input files and origin are auditable, or preflight blocks explicitly. Exactly eight authentic primary file hashes are saved, or the data-preflight is blocked with a reason.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T05",
+      "category": "primary",
+      "description": "Parse schema, 18 channels, and 11-class labels",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T05",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T05 — Parse schema, 18 channels, and 11-class labels",
+        "line_hint": 254
+      },
+      "human_review": "Independent raw-row mapping checks and inverse 11-class labels pass. One parsed sentinel row produces exact 18 channels and inverse 11 labels, invalid rows fail with source position.",
+      "notes": "G1: Approve source schema and protocol.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T06",
+      "category": "primary",
+      "description": "Detect timestamp, label, and recording segmentation boundaries",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T06",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T06 — Detect timestamp, label, and recording segmentation boundaries",
+        "line_hint": 295
+      },
+      "human_review": "Segments preserve source row order and every potential discontinuity is accounted for. All run splits obey label/record/time boundaries and a real timestamp feasibility audit is available.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T07",
+      "category": "primary",
+      "description": "Construct canonical nonoverlapping 200-sample windows",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T07",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T07 — Construct canonical nonoverlapping 200-sample windows",
+        "line_hint": 336
+      },
+      "human_review": "Exact shape/provenance/stride invariants pass and discarded tails are countable. All IDs are stable, unique and derived independently of models/folds; all windows are 200×18.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T08",
+      "category": "primary",
+      "description": "Implement nonfinite/missingness eligibility and reason codes",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T08",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T08 — Implement nonfinite/missingness eligibility and reason codes",
+        "line_hint": 377
+      },
+      "human_review": "Explicit independent fixtures match every threshold and reason is stable. Inclusive limits/primary reason precedence pass independent unit tests; invalid windows cannot proceed.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T09",
+      "category": "primary",
+      "description": "Fill eligible internal gaps with timestamp-aware linear interpolation",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T09",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T09 — Fill eligible internal gaps with timestamp-aware linear interpolation",
+        "line_hint": 418
+      },
+      "human_review": "Valid bounded gaps are filled exactly and invalid windows remain excluded. Each eligible 200×18 output is finite float32, correct irregular-time interpolation, and source-local.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T10",
+      "category": "primary",
+      "description": "Reconcile the actual source-to-clean audit and save waveforms",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T10",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T10 — Reconcile the actual source-to-clean audit and save waveforms",
+        "line_hint": 459
+      },
+      "human_review": "Measured retained counts and all exclusions reconcile and both students have inspected representative signals. Actual measured counts reconcile, distributions and raw-versus-filled plots are available for review.",
+      "notes": "G2: Approve windowing and actual audit.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T11",
+      "category": "primary",
+      "description": "Resolve the fixed LOSO roster and D26 validation contingency",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-opus-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do T11",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T11 — Resolve the fixed LOSO roster and D26 validation contingency",
+        "line_hint": 500
+      },
+      "human_review": "Every fold satisfies coverage or preflight stops for human protocol revision. Final eight-fold roster either satisfies all invariants or blocks for human protocol revision.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T12",
+      "category": "primary",
+      "description": "Complete actual-data preflight and independent data-quality gate",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T12",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T12 — Complete actual-data preflight and independent data-quality gate",
+        "line_hint": 541
+      },
+      "human_review": "G3 student-approved PASS matches source/config/roster; a failed gate has an explicit resolution path before continuing to primary fit work. Real preflight PASS has verified matching hashes, or primary-run gate is blocked; student G3 review required.",
+      "notes": "G3 HARD STOP: approve actual-data preflight before fitting.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T13",
+      "category": "primary",
+      "description": "Implement one training-only fold normalizer",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-sonnet-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do T13",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T13 — Implement one training-only fold normalizer",
+        "line_hint": 582
+      },
+      "human_review": "All eight fold scalers can be computed solely from roster-linked training windows, independently verified and saved. All eight trained-fold scalers produce immutable, finite transforms with 18 training-only statistics.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T14",
+      "category": "primary",
+      "description": "Extract the exact ordered 72-feature RF representation",
+      "execution_mode": "skill_id",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-haiku-5-5",
+        "/effort low"
+      ],
+      "interactive_invocation": "/do T14",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T14 — Extract the exact ordered 72-feature RF representation",
+        "line_hint": 623
+      },
+      "human_review": "Deterministic RF features match manually checked values on fixture windows. Every window has exactly 72 finite ordered RF values with four-feature channel mapping.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T15",
+      "category": "primary",
+      "description": "Implement fixed-label scoring and supported-class scoring primitives",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T15",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T15 — Implement fixed-label scoring and supported-class scoring primitives",
+        "line_hint": 664
+      },
+      "human_review": "Independent arithmetic/scikit-learn references agree and no metric silently changes the 11-class denominator. Both macro-F1 definitions are precisely specified and independently tested for absent classes.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T16",
+      "category": "primary",
+      "description": "Implement RF candidate fitting and validation-only selection",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T16",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T16 — Implement RF candidate fitting and validation-only selection",
+        "line_hint": 705
+      },
+      "human_review": "One RF fold produces three traceable candidate scores and one recorded winner with no test-dependent selection. Exactly three RF validation records per fold and selected original fit are reproducible.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T17",
+      "category": "primary",
+      "description": "Demonstrate the earliest synthetic RF end-to-end vertical slice",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T17",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T17 — Demonstrate the earliest synthetic RF end-to-end vertical slice",
+        "line_hint": 746
+      },
+      "human_review": "A reviewer can follow one complete synthetic window into an auditable RF score. An entirely synthetic source→prediction→score trace passes, visibly labeled NON-SCIENTIFIC.",
+      "notes": "G4: approve training-only scaling and synthetic RF.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T18",
+      "category": "primary",
+      "description": "Implement and verify the three exact 1D CNN architectures",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-sonnet-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do T18",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T18 — Implement and verify the three exact 1D CNN architectures",
+        "line_hint": 787
+      },
+      "human_review": "All three configurations pass shape/gradient checks and consume the shared normalized input. Each specified CNN shape and finite backward pass checks with no extra features.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T19",
+      "category": "primary",
+      "description": "Implement and verify the three exact standalone LSTM architectures",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T19",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T19 — Implement and verify the three exact standalone LSTM architectures",
+        "line_hint": 828
+      },
+      "human_review": "Every LSTM configuration passes and shares the canonical window/label interface. Each specified LSTM shape/gradient/state isolation check with explicit dropout.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T20",
+      "category": "primary",
+      "description": "Implement training-only class weights and candidate seeding",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T20",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T20 — Implement training-only class weights and candidate seeding",
+        "line_hint": 869
+      },
+      "human_review": "Both leads call a single audited weighting/seeding implementation. 11 weights and per-candidate seed records match independent calculations and reproducibility fixtures.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T21",
+      "category": "primary",
+      "description": "Implement the shared NN train/evaluate epoch machinery",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T21",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T21 — Implement the shared NN train/evaluate epoch machinery",
+        "line_hint": 910
+      },
+      "human_review": "One synthetic epoch is correct for both models without divergent training code. Both networks complete one checked synthetic epoch with correct gradient/mode/loss behavior.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T22",
+      "category": "primary",
+      "description": "Implement strict-best checkpointing, three-way selection, and fit logs",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T22",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T22 — Implement strict-best checkpointing, three-way selection, and fit logs",
+        "line_hint": 951
+      },
+      "human_review": "Fake validation scores and real synthetic mini-fits produce the same predicted winners by approved rules. Earliest-best and simpler-config selectors pass scripted tests and never expose test data.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T23",
+      "category": "primary",
+      "description": "Run a CPU-only synthetic three-model end-to-end smoke",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T23",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T23 — Run a CPU-only synthetic three-model end-to-end smoke",
+        "line_hint": 992
+      },
+      "human_review": "One synthetic held-out subject has exactly one saved prediction per model/window and reviewer can trace each step. One complete synthetic 3-family fold passes; all negative leakage/data-integrity tests reject bad fixtures.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T24",
+      "category": "primary",
+      "description": "Implement robust model serialization, manifests, freeze, and correction rules",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T24",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T24 — Implement robust model serialization, manifests, freeze, and correction rules",
+        "line_hint": 1033
+      },
+      "human_review": "Selected artifacts and frozen hashes can be verified mechanically. Tampered or incomplete artifacts fail closed and original version remains retrievable.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T25",
+      "category": "primary",
+      "description": "Wire the primary runner, final pre-test gate, and OOF writers",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T25",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T25 — Wire the primary runner, final pre-test gate, and OOF writers",
+        "line_hint": 1074
+      },
+      "human_review": "G5: both students approve real-data preflight, schemas, code review, frozen artifacts, compute estimate and permitted AI use; no primary fitting yet. The planned-run key schema is deterministic and G5 has a human release path with zero real fits launched in this task.",
+      "notes": "G5 HARD STOP: both students approve frozen protocol before T26. Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T26",
+      "category": "primary",
+      "description": "Execute and verify all eight RF primary folds",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-sonnet-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do T26",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T26 — Execute and verify all eight RF primary folds",
+        "line_hint": 1115
+      },
+      "human_review": "All eight RF test people have full prediction coverage and no partial results are represented as complete. Eight RF test participants covered, 24 finished full-spec fits, eight reloaded selected models and complete RF OOF.",
+      "notes": "G3/G5 and AI-use permissions must be verified; no extra primary fits. Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T27",
+      "category": "primary",
+      "description": "Execute and verify all eight CNN primary folds",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T27",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T27 — Execute and verify all eight CNN primary folds",
+        "line_hint": 1156
+      },
+      "human_review": "CNN has all eight held-out test sets and complete training histories. Eight CNN test participants covered, 24 candidate histories, eight reloadable checkpoints and complete CNN OOF.",
+      "notes": "G3/G5 and AI-use permissions must be verified; no extra primary fits. Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T28",
+      "category": "primary",
+      "description": "Execute and verify all eight LSTM primary folds",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T28",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T28 — Execute and verify all eight LSTM primary folds",
+        "line_hint": 1197
+      },
+      "human_review": "LSTM has all eight held-out test sets and complete histories. Eight LSTM test participants covered, 24 candidate histories, eight reloadable checkpoints and complete LSTM OOF.",
+      "notes": "G3/G5 and AI-use permissions must be verified; no extra primary fits. Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T29",
+      "category": "primary",
+      "description": "Audit 72 fits, OOF completeness, selected artifacts, and run status",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-opus-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do T29",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T29 — Audit 72 fits, OOF completeness, selected artifacts, and run status",
+        "line_hint": 1238
+      },
+      "human_review": "G6: every fit/fold/model/OOF/model artifact is complete and consistent or the study is explicitly reported as incomplete (no complete-study claim). 72 complete fit keys, 48 NN histories, 24 selected models, OOF three-family equality and COMPLETE status only if verified.",
+      "notes": "G6: verify 72 fits and OOF completeness.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "V01",
+      "category": "audit",
+      "description": "Full-pipeline integration review",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-opus-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do V01",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### V01 — Full-pipeline integration review",
+        "line_hint": 1677
+      },
+      "human_review": "Trace raw windows through audited folds, scalers, all models, validation selection and OOF.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T30",
+      "category": "primary",
+      "description": "Recompute pooled, subject, class and confusion metrics from OOF",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T30",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T30 — Recompute pooled, subject, class and confusion metrics from OOF",
+        "line_hint": 1279
+      },
+      "human_review": "Every published score can be regenerated from saved OOF alone and reconciles to the 11-class mapping. Frozen predictions alone regenerate all pooled/per-subject/per-class/matrix outputs with correct denominators.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T31",
+      "category": "primary",
+      "description": "Derive paired participant comparisons and top activity-pair confusions",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T31",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T31 — Derive paired participant comparisons and top activity-pair confusions",
+        "line_hint": 1320
+      },
+      "human_review": "All three pairs of models and each model's three largest error pairs are traceable and neutrally explained. All three pairwise model comparisons and three largest directed-described unordered activity pairs/model are reported.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T32",
+      "category": "primary",
+      "description": "Compute five-repeat grouped RF sensor-channel permutation importance",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T32",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T32 — Compute five-repeat grouped RF sensor-channel permutation importance",
+        "line_hint": 1361
+      },
+      "human_review": "Full measured importance table is reproducible and cannot feed back into primary training. Exactly 720 signed per-repeat rows, eight baselines and transparent across-subject summaries.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T33",
+      "category": "primary",
+      "description": "Record and summarize predefined training, inference and model-size costs",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T33",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T33 — Record and summarize predefined training, inference and model-size costs",
+        "line_hint": 1402
+      },
+      "human_review": "Every cost comparison states units, timing boundary and device; no device-agnostic or wearable-deployment claims. Every selected model/fold has defensible latency and size measurements plus 72 fit times.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T34",
+      "category": "primary",
+      "description": "Render only traceable report-ready plots and tables",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T34",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T34 — Render only traceable report-ready plots and tables",
+        "line_hint": 1443
+      },
+      "human_review": "Both teammates verify every intended report figure's values, axis labels, supports and provenance. Every scientific plot has a human-readable label, source table, numeric parity and no synthetic outcome.",
+      "notes": "G7: approve metrics/importance/cost and claims.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "V03",
+      "category": "audit",
+      "description": "Independent scientific and statistical audit",
+      "execution_mode": "skill_id",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-fable-5-2",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do V03",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### V03 — Independent scientific and statistical audit",
+        "line_hint": 1707
+      },
+      "human_review": "Independently compute pooled 11-class F1, subject metrics and grouped permutation results; check leakage.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T35",
+      "category": "primary",
+      "description": "Reproduce, regression-test and document the complete workflow in a clean environment",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T35",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T35 — Reproduce, regression-test and document the complete workflow in a clean environment",
+        "line_hint": 1484
+      },
+      "human_review": "Another team member reproduces final analysis from documented steps, can execute the full pipeline from the pinned environment, and verifies actual completed-run provenance. Independent clean-environment checks and full-run provenance plus reproduce-from-OOF directions are documented.",
+      "notes": "G8: approve independent reproduction.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "V02",
+      "category": "audit",
+      "description": "End-to-end and negative-path verification",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-opus-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do V02",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### V02 — End-to-end and negative-path verification",
+        "line_hint": 1692
+      },
+      "human_review": "Verify complete applicable SPEC test suite, tamper rejection and failure-path evidence.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "V04",
+      "category": "audit",
+      "description": "Clean reproduction and documentation inspection",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do V04",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### V04 — Clean reproduction and documentation inspection",
+        "line_hint": 1722
+      },
+      "human_review": "Verify fresh pinned environment, source hashes, reload and saved-analysis reproduction.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T36",
+      "category": "primary",
+      "description": "Prepare and scientifically review the four-section PDF report",
+      "execution_mode": "skill_id",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-opus-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do T36",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T36 — Prepare and scientifically review the four-section PDF report",
+        "line_hint": 1525
+      },
+      "human_review": "Publication-ready PDF is reviewed by both students, complies with the handout and is supported sentence-by-sentence by evidence where empirical. Student-authored PDF is independently reviewed against the four report sections and required science; if absent, provide a gap checklist rather than invented completion.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T37",
+      "category": "primary",
+      "description": "Prepare, rehearse, and cross-review the 10-minute group presentation",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T37",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T37 — Prepare, rehearse, and cross-review the 10-minute group presentation",
+        "line_hint": 1568
+      },
+      "human_review": "A 10-minute, balanced and scientifically consistent presentation is ready for December 11. Student-created slide deck is independently checked, with an actual timed ~10-minute and balanced human rehearsal; if absent, return a checklist.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "T38",
+      "category": "primary",
+      "description": "Final package, AI-use compliance and submission-readiness audit",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "compact_if_needed",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/context",
+        "/compact",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do T38",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### T38 — Final package, AI-use compliance and submission-readiness audit",
+        "line_hint": 1611
+      },
+      "human_review": "G9: both students sign off the full package before Dec 11, 3:30 p.m. ET, with no unresolved requirement silently marked complete. Unzipped package and all 45 requirements are inspected; only student-confirmed submission yields receipt.",
+      "notes": "G9: both students verify submission package. Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "V05",
+      "category": "audit",
+      "description": "Demonstration-output and submission-artifact inspection",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do V05",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### V05 — Demonstration-output and submission-artifact inspection",
+        "line_hint": 1737
+      },
+      "human_review": "Check source-backed figures, report, slides, ZIP contents and excluded-data links.",
+      "notes": "",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "V06",
+      "category": "audit",
+      "description": "Final project verification and requirement coverage",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "clear",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/pre-clear",
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/clear",
+        "/model claude-sonnet-5-5",
+        "/effort medium",
+        "/post-clear"
+      ],
+      "interactive_invocation": "/do V06",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### V06 — Final project verification and requirement-coverage verdict",
+        "line_hint": 1752
+      },
+      "human_review": "Check all 45 requirements, actual approvals and submission evidence; no new training.",
+      "notes": "Use the newer instructor AI-code permission in ASSIGNMENT_INSTRUCTIONS.md; verify remaining applicable approval, authorship and presentation conditions.",
+      "requires_failure_details": false,
+      "repeatable_on_authorized_need": false,
+      "requires_explicit_optional_scope": false
+    },
+    {
+      "id": "R01",
+      "category": "recovery",
+      "description": "Recovery and revision",
+      "execution_mode": "skill_id",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "context_action": "continue",
+      "git_checkpoint": true,
+      "interactive_commands_before_prompt": [
+        "/model claude-haiku-5-5",
+        "/effort low",
+        "/git",
+        "/model claude-sonnet-5-5",
+        "/effort medium"
+      ],
+      "interactive_invocation": "/do R01",
+      "source": {
+        "path": "planning/CLAUDE_PROMPTS.md",
+        "section_heading": "### R01 — Recovery and revision",
+        "line_hint": 1771
+      },
+      "human_review": "Review smallest reproduction, independent oracle, affected run versions and all needed recomputations.",
+      "notes": "Supply actual current task, failure and frozen run/gate status.",
+      "requires_failure_details": true,
+      "repeatable_on_authorized_need": true,
+      "requires_explicit_optional_scope": false
+    }
+  ]
+}
