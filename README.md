@@ -64,7 +64,7 @@ Changing any value requires a reviewed protocol revision (new `protocol_version`
 
 ## Commands
 
-Planned public commands (SPEC §4.2). They are **not implemented yet**; the CLI is added in T03 and later tasks.
+Public commands (SPEC §4.2). T03 added a scaffold: each command shows `--help` and validates the protocol, but every action currently exits nonzero because it is **not implemented**. Nothing writes a PASS or COMPLETE status yet.
 
 ```bash
 python -m wearsense preflight --data-root data/PAMAP2_Dataset --out results

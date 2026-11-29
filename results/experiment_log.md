@@ -56,3 +56,11 @@ Updates the 2026-11-24 entries.
 - NOT FROZEN: the pin rejects unreviewed changes; the pre-test freeze and manifest (REQ-036) remain for T24/T25. The config holds the initial roster only; the audited roster is T11.
 - Left to the owning tasks, not decided here: the derivation of the permutation RNG stream from seed 42 (T32) and the per-candidate reseeding point (T20). Adding either to the protocol is a pre-freeze revision.
 - PENDING: G1 review by Member 1 (G1 also covers T03–T05). DEFERRED: joint sign-off (Member 2).
+
+## 2026-11-29 — T03 CLI and synthetic-fixture scaffold (Claude Code)
+
+- Added `python -m wearsense {preflight,run,analyze}` with argparse help. Each action validates the protocol, then exits 1 because it is not implemented. `preflight` writes nothing; `run` is refused without a non-synthetic PASS `preflight_manifest.json`; `analyze` needs saved OOF predictions.
+- Added `storage.py` (atomic JSON writes, status validation, PASS gate). Synthetic status records must sit under a `smoke/` directory and are marked NON-SCIENTIFIC.
+- Added `tests/fixtures/synthetic_pamap2.py` (54-column seeded rows; subject IDs ≥900; refuses output under `data/`).
+- No real preflight, training or model code exists. Nothing here is a result.
+- Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
