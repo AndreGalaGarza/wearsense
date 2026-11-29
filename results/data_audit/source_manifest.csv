@@ -1,0 +1,10 @@
+record_type,subject_id,relative_path,size_bytes,sha256,source_doi
+source,101,Protocol/subject101.dat,141698539,80b3fffd089c236ae88098df3b906b8d3c67a858023fe4f75045d78612147266,https://doi.org/10.24432/C5NW2H
+source,102,Protocol/subject102.dat,207349310,468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632,https://doi.org/10.24432/C5NW2H
+source,103,Protocol/subject103.dat,117863364,5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0,https://doi.org/10.24432/C5NW2H
+source,104,Protocol/subject104.dat,153227482,7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994,https://doi.org/10.24432/C5NW2H
+source,105,Protocol/subject105.dat,173773599,7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6,https://doi.org/10.24432/C5NW2H
+source,106,Protocol/subject106.dat,168263273,0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2,https://doi.org/10.24432/C5NW2H
+source,107,Protocol/subject107.dat,145823268,a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020,https://doi.org/10.24432/C5NW2H
+source,108,Protocol/subject108.dat,190019653,81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc,https://doi.org/10.24432/C5NW2H
+documentation,,readme.pdf,59070,99a0339f1d754089fc2f7f2c24f5a47888a51dc0646a8b210af60358c00da30d,https://doi.org/10.24432/C5NW2H

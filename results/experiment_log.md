@@ -64,3 +64,17 @@ Updates the 2026-11-24 entries.
 - Added `tests/fixtures/synthetic_pamap2.py` (54-column seeded rows; subject IDs ≥900; refuses output under `data/`).
 - No real preflight, training or model code exists. Nothing here is a result.
 - Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
+
+## 2026-11-29 — T04 source inventory (Claude Code) — COMPLETED on re-run
+
+- UPDATE: the manifest was generated on re-invocation with `.venv/bin/python -m wearsense.data --data-root data/PAMAP2_Dataset --out results/data_audit/source_manifest.csv`. Output: 8 source files selected; `Protocol/subject109.dat` reported present but excluded. Full suite: 150 passed. Hashes in `results/data_audit/source_manifest.csv` (subject101 80b3fffd…, subject108 81ce6b21…; full values in the file). The original partial entry below is kept as the record.
+- Provenance: source UCI PAMAP2, DOI <https://doi.org/10.24432/C5NW2H>. Acquisition date and dataset version label of the local copy: UNKNOWN (not recorded; Member 1 may supply them). The local `readme.pdf` is identified by its size and SHA-256 in the manifest. Authenticity against a publisher-issued checksum was not checked; the hashes identify the local files.
+- PENDING: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
+
+## 2026-11-29 — T04 source inventory (Claude Code) — PARTIAL (superseded above)
+
+- Added `wearsense/data.py` (read-only inventory of Protocol subjects 101–108 from the protocol cohort; streamed SHA-256; fails on missing, empty, non-file or unreadable sources; reports 109/Optional files as present-but-excluded) and `tests/test_inventory.py`.
+- VERIFIED: 149 of 150 tests pass, including 14 inventory tests on synthetic trees.
+- NOT DONE: `results/data_audit/source_manifest.csv` has not been generated. Running the CLI was denied by the session's permission mode, so no real raw-file hashes exist yet. The regression test `test_committed_manifest_matches_real_files` therefore fails until the manifest is generated. It is left failing on purpose.
+- To complete: `.venv/bin/python -m wearsense.data --data-root data/PAMAP2_Dataset --out results/data_audit/source_manifest.csv`, then rerun the suite. Record the eight hashes here.
+- PENDING: G1 review; DEFERRED joint sign-off (Member 2).
