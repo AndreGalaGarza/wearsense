@@ -65,6 +65,22 @@ Updates the 2026-11-24 entries.
 - No real preflight, training or model code exists. Nothing here is a result.
 - Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
 
+## 2026-11-29 — T06 segmentation and timestamp audit (Claude Code) — COMPLETED on re-run
+
+- UPDATE: generated the audit on re-invocation with `.venv/bin/python -m wearsense.preprocessing --data-root data/PAMAP2_Dataset --out-dir results/data_audit/segmentation`. Output: 8 recordings, 102 segments. Four files were written: `segments.csv`, `timestamp_discontinuities.csv`, `timestamp_step_histogram.csv` and `segmentation_summary.csv`.
+- Real step distribution: in all eight files every adjacent step (2,864,048 in total) falls in (0.009, 0.011] s. Min, median and max are 0.010000000 s in every file. There are 0 non-increasing steps, 0 steps above 0.02+1e-6 s and 0 time-only breaks, so the 0.02 s rule causes no fragmentation. Every segment boundary is a label change (`activity_change`, mostly together with `excluded_activity` at the 0/24 transitions). Segments per subject: 13 for 101, 102 and 104–108; 11 for 103.
+- One segment is shorter than 200 rows: subject 104 rows 329575–329576, 1 row of activity 5 (running). It is the last row of the file and follows excluded rows. Subject 104 has no other activity-5 segment. This is a source fact; T07 will produce no window from it. It also bears on class coverage and the D26 contingency (T09). Nothing was removed or adjusted.
+- VERIFIED: `tests/test_segments.py` 33 passed. Full suite 224 passed. `test_saved_real_audit_matches_fresh_computation` now passes.
+- G2 evidence: the threshold looks feasible on these data. The G2 decision is still Member 1's (PENDING). The original partial entry below is kept as the record.
+
+## 2026-11-29 — T06 segmentation and timestamp audit (Claude Code) — PARTIAL (superseded above)
+
+- Added `wearsense/preprocessing.py`: `segment_recording` splits each recording into same-activity runs of allowed rows. A break happens at the file boundary, any activity change (including into or out of excluded rows), a step ≤0, or a step >0.02+1e-6 s. Rows are never reordered, deleted, repaired or bridged. Every adjacent pair with a label change or an out-of-range step is recorded with its reasons. The CLI `python -m wearsense.preprocessing` writes `segments.csv`, `timestamp_discontinuities.csv`, `timestamp_step_histogram.csv` and `segmentation_summary.csv` to `results/data_audit/segmentation/`. Tests: `tests/test_segments.py`.
+- VERIFIED: full suite 223 passed, 1 failed. Synthetic tests cover 0/24 transitions, duplicate and reversed timestamps, steps of 0.02/0.0200005 (kept) and 0.020002/0.021 (split), file boundaries, and agreement with an independent row-by-row loop on random recordings. On all eight real files (101–108), every segment has one activity, has every step in (0, 0.02+1e-6] s, and the segments together cover exactly the allowed rows.
+- NOT DONE: the real timestamp-feasibility audit was not generated or inspected. The audit CLI is not on this run's approved command list, and reading the test's temporary output was denied. `test_saved_real_audit_matches_fresh_computation` fails until the audit is generated. It is left failing on purpose.
+- To complete: run `.venv/bin/python -m wearsense.preprocessing --data-root data/PAMAP2_Dataset --out-dir results/data_audit/segmentation`, rerun the suite, and inspect the step histogram, time-only breaks and short-segment rows before G2. Pre-existing files in `results/data_audit/` are untouched.
+- No threshold was changed. PENDING: G2 review (Member 1).
+
 ## 2026-11-29 — T05 row parser, 18 channels, 11 labels (Claude Code)
 
 - Added to `wearsense/data.py`: `RowSchema` (channel dictionary and label mapping, from the protocol only), `parse_recording`, `load_cohort_recording`, read-only `Recording`, `ParseError` with file and line. Tests: `tests/test_parsing.py`.
