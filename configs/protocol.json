@@ -1,0 +1,311 @@
+{
+  "protocol_version": "1.0.0",
+  "paths": {
+    "data_root": "data/PAMAP2_Dataset",
+    "protocol_dir": "Protocol",
+    "source_file_pattern": "subject{subject_id}.dat",
+    "loso_folds_file": "configs/loso_folds.csv",
+    "results_dir": "results",
+    "models_dir": "models"
+  },
+  "cohort": {
+    "subjects": [101, 102, 103, 104, 105, 106, 107, 108],
+    "excluded_subjects": [109],
+    "include_optional_sessions": false
+  },
+  "classes": {
+    "n_classes": 11,
+    "mapping": [
+      {"class_id": 0, "activity_id": 1, "name": "Lying"},
+      {"class_id": 1, "activity_id": 2, "name": "Sitting"},
+      {"class_id": 2, "activity_id": 3, "name": "Standing"},
+      {"class_id": 3, "activity_id": 4, "name": "Walking"},
+      {"class_id": 4, "activity_id": 5, "name": "Running"},
+      {"class_id": 5, "activity_id": 6, "name": "Cycling"},
+      {"class_id": 6, "activity_id": 7, "name": "Nordic walking"},
+      {"class_id": 7, "activity_id": 12, "name": "Ascending stairs"},
+      {"class_id": 8, "activity_id": 13, "name": "Descending stairs"},
+      {"class_id": 9, "activity_id": 16, "name": "Vacuum cleaning"},
+      {"class_id": 10, "activity_id": 17, "name": "Ironing"}
+    ],
+    "excluded_activity_ids": [0, 24],
+    "excluded_rows_are_segment_boundaries": true
+  },
+  "raw_schema": {
+    "n_columns": 54,
+    "timestamp_index": 0,
+    "activity_index": 1,
+    "heart_rate_index": 2,
+    "imu_block_start_index": {"hand": 3, "chest": 20, "ankle": 37},
+    "imu_block_length": 17,
+    "modality_offset": {"acc": 1, "gyro": 7},
+    "allowed_missing_token": "NaN"
+  },
+  "sensors": {
+    "n_channels": 18,
+    "locations": ["hand", "chest", "ankle"],
+    "modalities": ["acc", "gyro"],
+    "axes": ["x", "y", "z"],
+    "accelerometer_range_g": 16,
+    "units": {"acc": "m/s^2", "gyro": "rad/s"},
+    "channels": [
+      {"channel_id": 0, "name": "hand_acc_x", "raw_index": 4},
+      {"channel_id": 1, "name": "hand_acc_y", "raw_index": 5},
+      {"channel_id": 2, "name": "hand_acc_z", "raw_index": 6},
+      {"channel_id": 3, "name": "hand_gyro_x", "raw_index": 10},
+      {"channel_id": 4, "name": "hand_gyro_y", "raw_index": 11},
+      {"channel_id": 5, "name": "hand_gyro_z", "raw_index": 12},
+      {"channel_id": 6, "name": "chest_acc_x", "raw_index": 21},
+      {"channel_id": 7, "name": "chest_acc_y", "raw_index": 22},
+      {"channel_id": 8, "name": "chest_acc_z", "raw_index": 23},
+      {"channel_id": 9, "name": "chest_gyro_x", "raw_index": 27},
+      {"channel_id": 10, "name": "chest_gyro_y", "raw_index": 28},
+      {"channel_id": 11, "name": "chest_gyro_z", "raw_index": 29},
+      {"channel_id": 12, "name": "ankle_acc_x", "raw_index": 38},
+      {"channel_id": 13, "name": "ankle_acc_y", "raw_index": 39},
+      {"channel_id": 14, "name": "ankle_acc_z", "raw_index": 40},
+      {"channel_id": 15, "name": "ankle_gyro_x", "raw_index": 44},
+      {"channel_id": 16, "name": "ankle_gyro_y", "raw_index": 45},
+      {"channel_id": 17, "name": "ankle_gyro_z", "raw_index": 46}
+    ]
+  },
+  "windowing": {
+    "window_length": 200,
+    "stride": 200,
+    "nominal_sampling_rate_hz": 100,
+    "max_timestamp_step_s": 0.02,
+    "timestamp_tolerance_s": 1e-06,
+    "require_strictly_increasing_timestamps": true,
+    "segment_boundaries": ["subject", "source_file", "activity_change", "excluded_activity", "nonfinite_timestamp", "nonincreasing_timestamp", "timestamp_gap"],
+    "padding": false,
+    "resampling": false,
+    "keep_partial_tails": false,
+    "signal_dtype": "float32"
+  },
+  "missingness": {
+    "max_nan_run_per_channel": 5,
+    "max_nan_cells_per_window": 36,
+    "max_nan_fraction_per_window": 0.01,
+    "allow_endpoint_nan": false,
+    "allow_inf": false,
+    "interpolation": "linear_actual_timestamps_within_channel_and_window",
+    "rejection_precedence": ["invalid_timestamp_label_schema", "boundary_or_short_segment", "nonfinite_inf", "missing_endpoint", "missing_run_limit", "total_missing_limit", "interpolation_or_nonfinite_output"]
+  },
+  "splits": {
+    "scheme": "leave_one_subject_out",
+    "n_folds": 8,
+    "n_train_subjects": 6,
+    "n_validation_subjects": 1,
+    "n_test_subjects": 1,
+    "initial_folds": [
+      {"fold": 1, "test_subject": 101, "validation_subject": 105, "train_subjects": [102, 103, 104, 106, 107, 108]},
+      {"fold": 2, "test_subject": 102, "validation_subject": 106, "train_subjects": [101, 103, 104, 105, 107, 108]},
+      {"fold": 3, "test_subject": 103, "validation_subject": 108, "train_subjects": [101, 102, 104, 105, 106, 107]},
+      {"fold": 4, "test_subject": 104, "validation_subject": 101, "train_subjects": [102, 103, 105, 106, 107, 108]},
+      {"fold": 5, "test_subject": 105, "validation_subject": 108, "train_subjects": [101, 102, 103, 104, 106, 107]},
+      {"fold": 6, "test_subject": 106, "validation_subject": 105, "train_subjects": [101, 102, 103, 104, 107, 108]},
+      {"fold": 7, "test_subject": 107, "validation_subject": 101, "train_subjects": [102, 103, 104, 105, 106, 108]},
+      {"fold": 8, "test_subject": 108, "validation_subject": 106, "train_subjects": [101, 102, 103, 104, 105, 107]}
+    ],
+    "train_requires_all_classes": true,
+    "validation_requires_all_classes": true,
+    "min_test_windows": 1,
+    "validation_contingency": {
+      "id": "D26",
+      "trigger": "scheduled_validation_subject_lacks_any_class",
+      "candidates": "non_test_subjects_ascending_id",
+      "eligibility": "candidate_has_all_classes_and_remaining_six_train_subjects_cover_all_classes",
+      "objective": "maximize_minimum_per_class_window_count",
+      "tie_break": "lowest_subject_id",
+      "if_infeasible": "stop_before_fitting"
+    }
+  },
+  "normalization": {
+    "method": "per_channel_zscore",
+    "fit_scope": "all_time_steps_of_fold_training_windows",
+    "scalers_per_fold": 1,
+    "shared_across_model_families": true,
+    "std_ddof": 0,
+    "accumulation_dtype": "float64",
+    "zero_variance_threshold": 1e-12,
+    "zero_variance_scale": 1.0,
+    "output_dtype": "float32"
+  },
+  "rf_features": {
+    "statistics": ["mean", "std", "min", "max"],
+    "std_ddof": 0,
+    "order": "channel_then_statistic",
+    "n_features": 72,
+    "dtype": "float32",
+    "additional_scaling": false
+  },
+  "models": {
+    "n_outputs": 11,
+    "rf": {
+      "input_shape": [72],
+      "fixed": {
+        "n_estimators": 200,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "candidates": [
+        {"id": "RF-1", "max_depth": 10},
+        {"id": "RF-2", "max_depth": 20},
+        {"id": "RF-3", "max_depth": null}
+      ]
+    },
+    "cnn": {
+      "input_shape": [18, 200],
+      "block": ["conv1d", "batch_norm1d", "relu", "max_pool1d"],
+      "n_blocks": 2,
+      "kernel_size": 5,
+      "conv_stride": 1,
+      "padding": 2,
+      "pool_size": 2,
+      "global_pool_output_length": 1,
+      "dropout": 0.3,
+      "candidates": [
+        {"id": "CNN-1", "filters": [32, 64]},
+        {"id": "CNN-2", "filters": [64, 128]},
+        {"id": "CNN-3", "filters": [128, 256]}
+      ]
+    },
+    "lstm": {
+      "input_shape": [200, 18],
+      "input_size": 18,
+      "num_layers": 1,
+      "batch_first": true,
+      "bidirectional": false,
+      "representation": "final_hidden_state",
+      "reset_state_between_windows": true,
+      "dropout": 0.3,
+      "candidates": [
+        {"id": "LSTM-1", "hidden_size": 32},
+        {"id": "LSTM-2", "hidden_size": 64},
+        {"id": "LSTM-3", "hidden_size": 128}
+      ]
+    }
+  },
+  "training": {
+    "class_weight_source": "fold_training_labels_only",
+    "nn": {
+      "loss": "weighted_cross_entropy_on_logits",
+      "class_weight_formula": "n_train / (n_classes * n_c)",
+      "validation_loss_uses_training_weights": true,
+      "epoch_loss_reduction": "sum_weighted_ce_over_sum_weights",
+      "optimizer": "torch.optim.Adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "keep_final_partial_batch": true,
+      "grad_clip_global_l2_norm": 1.0,
+      "lr_scheduler": null,
+      "max_epochs": 60,
+      "early_stopping_patience": 10,
+      "shuffle_train": true,
+      "shuffle_validation_and_test": false,
+      "dataloader_num_workers": 0
+    }
+  },
+  "selection": {
+    "metric": "validation_macro_f1",
+    "metric_weighted": false,
+    "epoch_improvement": "strictly_greater",
+    "epoch_tie": "earliest_epoch",
+    "config_tie_order": {
+      "rf": ["RF-1", "RF-2", "RF-3"],
+      "cnn": ["CNN-1", "CNN-2", "CNN-3"],
+      "lstm": ["LSTM-1", "LSTM-2", "LSTM-3"]
+    },
+    "retrain_after_selection": false,
+    "test_data_used": false
+  },
+  "reproducibility": {
+    "seed": 42,
+    "seeded_components": ["python_random", "numpy", "torch", "random_forest", "dataloader_generator"],
+    "deterministic_kernels_where_supported": true,
+    "record_nondeterminism_exceptions": true
+  },
+  "fit_budget": {
+    "model_families": ["rf", "cnn", "lstm"],
+    "configs_per_family": 3,
+    "fits_per_family": 24,
+    "total_primary_fits": 72,
+    "neural_histories": 48,
+    "fold_scalers": 8,
+    "selected_models": 24
+  },
+  "scoring": {
+    "primary_metric": "pooled_oof_macro_f1",
+    "labels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "average": "macro",
+    "zero_division": 0,
+    "secondary_pooled_metric": "accuracy",
+    "subject_metric": "macro_f1_over_ground_truth_supported_classes",
+    "identical_test_windows_across_families": true,
+    "comparison": "descriptive_paired_by_subject",
+    "confusion_normalization": "by_true_row",
+    "zero_support_row": "all_zero_and_flagged",
+    "top_confusions": {
+      "n_pairs": 3,
+      "ranking": "unordered_pair_sum_of_both_directions",
+      "tie_break": "ascending_original_activity_id_pair"
+    }
+  },
+  "importance": {
+    "model_family": "rf",
+    "method": "grouped_channel_permutation",
+    "data": "held_out_test_subject_after_selection",
+    "features_per_channel": 4,
+    "shared_row_permutation_within_channel": true,
+    "n_repeats": 5,
+    "total_repeat_scores": 720,
+    "metric": "subject_supported_class_macro_f1",
+    "delta": "baseline_minus_permuted",
+    "clip_negative_deltas": false,
+    "refit": false,
+    "rng_seed": 42,
+    "subject_weighting": "equal",
+    "location_summary": "mean_of_channel_importances_within_subject_then_across_subjects",
+    "feeds_back_into_design": false
+  },
+  "efficiency": {
+    "fit_time_scope": "model_fit_including_validation_and_checkpoint_writes",
+    "search_cost": "sum_of_three_candidate_fit_times_per_family_fold",
+    "inference_device": "cpu",
+    "warmup_passes": 1,
+    "timed_passes": 5,
+    "max_inference_batch_size": 64,
+    "statistic": "median_ms_per_window",
+    "rf_includes_feature_extraction": true,
+    "excludes_shared_preprocessing": true,
+    "model_size_bytes_per_mb": 1000000,
+    "complexity": {"neural": "trainable_parameter_count", "rf": "tree_count_and_node_count"}
+  },
+  "provenance": {
+    "instructor_mandates": [
+      "No numeric methodological constant in this file is an instructor mandate.",
+      "Course handout: report training/validation loss curves and a model interpretability analysis.",
+      "Course handout: report train/test separation, architectures, baselines, hyperparameters and training."
+    ],
+    "team_decisions": "Every value not listed under engineering_conventions follows SPEC.md and approved decisions D01-D29.",
+    "engineering_conventions": [
+      "windowing.timestamp_tolerance_s",
+      "windowing.signal_dtype",
+      "missingness.allow_inf",
+      "missingness.rejection_precedence",
+      "normalization.std_ddof",
+      "normalization.accumulation_dtype",
+      "normalization.zero_variance_threshold",
+      "normalization.zero_variance_scale",
+      "training.nn.epoch_loss_reduction",
+      "training.nn.dataloader_num_workers",
+      "scoring.top_confusions.ranking",
+      "scoring.top_confusions.tie_break",
+      "efficiency.model_size_bytes_per_mb"
+    ]
+  }
+}

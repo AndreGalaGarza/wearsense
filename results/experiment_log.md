@@ -47,3 +47,12 @@ Updates the 2026-11-24 entries.
    - Open policy questions have owner Member 1 (`AI_USE_LOG.md` §1).
    - Files at base commit `e876229` (SHA-256 computed at recording): `requirements.txt` `837b01b1550f6ecc994b44eb44d6e3f183d0f9f03a6e4f3e4e31c6c567c505d0`; `tests/test_environment.py` `c01f9277c7049061a585282145d0e6be2318b69b968bb183d169a8784918bad0`; `.gitignore` `e8fec1576dd781262c23c671a5a6f2a206c51c4e07f43caffdc6c445832f13b8`; `planning/ENVIRONMENT.md` `e3dc424a6bdcc903efdff5e7a26a575f0ae15232e762174e1e23112ec5785261`.
 6. KNOWN LIMITATION: the external `do-all` tool still requires two distinct names to approve G5, which blocks T26–T28. Not changed. Resolve before T26; do not enter a name for a person who has not approved.
+
+## 2026-11-29 — T02 protocol configuration (Claude Code)
+
+- VERIFIED: `configs/protocol.json` version `1.0.0` loads through `wearsense.config.load_protocol`; canonical SHA-256 (key-sorted compact UTF-8 JSON) `3f3699db18e98d18e71327ec9d79f98bf2fa8afcb498768e7e96a281f9069012`, pinned in `wearsense/config.py`.
+- VERIFIED: `.venv/bin/python -m pytest -q` → 95 passed; `compileall -q wearsense` and `pip check` clean. Expected constants in `tests/test_config.py` were written from SPEC §§6–8 and D01–D29.
+- Engineering conventions are listed in `provenance.engineering_conventions`, separately from course statements (`provenance.instructor_mandates`). No numeric method constant is an instructor mandate.
+- NOT FROZEN: the pin rejects unreviewed changes; the pre-test freeze and manifest (REQ-036) remain for T24/T25. The config holds the initial roster only; the audited roster is T11.
+- Left to the owning tasks, not decided here: the derivation of the permutation RNG stream from seed 42 (T32) and the per-candidate reseeding point (T20). Adding either to the protocol is a pre-freeze revision.
+- PENDING: G1 review by Member 1 (G1 also covers T03–T05). DEFERRED: joint sign-off (Member 2).

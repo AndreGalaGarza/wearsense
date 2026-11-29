@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Nov 29, 2026):** environment and repository setup only (PLAN task T01, closed; see `TASK_STATUS.md`). No preprocessing pipeline, models, or results exist yet. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Nov 29, 2026):** environment setup (T01) and the validated protocol configuration (T02; G1 review pending); see `TASK_STATUS.md`. No preprocessing pipeline, models, or results exist yet. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 
@@ -52,6 +52,16 @@ data/PAMAP2_Dataset/
 - The primary study uses only `Protocol/subject101.dat`–`subject108.dat`. Subject 109 and `Optional/` are excluded.
 - File-checksum recording (SHA-256) is implemented in task T04.
 
+## Protocol configuration
+
+`configs/protocol.json` is the single source of the study constants. `wearsense.config.load_protocol` accepts it only if the schema, consistency checks and pinned canonical SHA-256 all pass. Validate it with:
+
+```bash
+python -m wearsense.config configs/protocol.json   # exit 0 = valid; nonzero = rejected
+```
+
+Changing any value requires a reviewed protocol revision (new `protocol_version`, new `APPROVED_PROTOCOL_SHA256`, and an entry in `results/experiment_log.md`). The pin detects changes; it is not the pre-test freeze, which is added in T24/T25.
+
 ## Commands
 
 Planned public commands (SPEC §4.2). They are **not implemented yet**; the CLI is added in T03 and later tasks.
@@ -70,7 +80,9 @@ planning/    PEP documents and environment record
 scripts/     Preliminary, exploratory 12-class audit scripts (not the canonical pipeline)
 results/     data_audit*/ = preliminary 12-class feasibility estimates (not final results);
              experiment_log.md
-tests/       pytest suite (currently environment checks)
+configs/     protocol.json (study constants)
+wearsense/   package (currently config.py only)
+tests/       pytest suite (environment and configuration checks)
 ```
 
 The preliminary audit outputs in `results/data_audit/` and `results/data_audit_missing_runs/` are **diagnostic estimates only** (they include rope jumping and subject 109). They must not be used as final counts.
