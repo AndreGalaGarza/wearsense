@@ -65,6 +65,15 @@ Updates the 2026-11-24 entries.
 - No real preflight, training or model code exists. Nothing here is a result.
 - Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
 
+## 2026-11-29 — T05 row parser, 18 channels, 11 labels (Claude Code)
+
+- Added to `wearsense/data.py`: `RowSchema` (channel dictionary and label mapping, from the protocol only), `parse_recording`, `load_cohort_recording`, read-only `Recording`, `ParseError` with file and line. Tests: `tests/test_parsing.py`.
+- VERIFIED: `.venv/bin/python -m pytest -q` → 191 passed, none skipped. All eight cohort files (101–108) parse under the 54-field rules; line counts, every 997th row and the last row match an independent reading of the 18 columns; no selected-channel `Inf`; all activity IDs are listed in the readme; file hashes equal the T04 manifest afterwards. Subject 101 lying rows have median accelerometer norm within 8.8–10.8 m/s² and median gyroscope norm below 0.5 rad/s at all three IMUs.
+- Mapping cross-checked by Claude Code against the local `readme.pdf` §II.1–II.2 (1-based columns 5–7, 11–13, 22–24, 28–30, 39–41, 45–47; the 11 activity IDs and names). This is not the Member 2 cross-check, which is DEFERRED.
+- ENGINEERING CONVENTIONS (for review): every one of the 54 fields must be numeric; only the exact token `NaN` marks a missing value; any integral activity ID outside the mapping is excluded rather than rejected; the parser stops at the first invalid row; `Inf` in an unselected column is not logged; signals stay `float64` until the T09 cast to `float32`.
+- Not done here: timestamp order and gaps (T06), windows and missingness (T07–T08), the preflight audit (T10, T12). No result files written.
+- PENDING: G1 review (Member 1).
+
 ## 2026-11-29 — T04 source inventory (Claude Code) — COMPLETED on re-run
 
 - UPDATE: the manifest was generated on re-invocation with `.venv/bin/python -m wearsense.data --data-root data/PAMAP2_Dataset --out results/data_audit/source_manifest.csv`. Output: 8 source files selected; `Protocol/subject109.dat` reported present but excluded. Full suite: 150 passed. Hashes in `results/data_audit/source_manifest.csv` (subject101 80b3fffd…, subject108 81ce6b21…; full values in the file). The original partial entry below is kept as the record.
