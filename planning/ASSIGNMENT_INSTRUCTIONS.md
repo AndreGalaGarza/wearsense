@@ -12,6 +12,14 @@ The BIOSTAT 664 instructor has explicitly granted permission to use AI-generated
 
 This permission applies to AI-generated code for WearSense and does not establish broader permission for AI-generated report writing or other assignments. The team remains responsible for understanding and verifying its implementation and complying with applicable course AI-use and disclosure requirements.
 
+### Further clarification (recorded November 29, 2026)
+
+*Reported by the repository owner (Member 1). Date and channel of the professor's statement are not recorded.*
+
+The professor has explicitly stated that AI may be used on this project, provided the team can explain its implementation choices (whether made with or without AI) and the project as a whole during the final presentation on December 11, 2026.
+
+This extends the permission above beyond AI-generated code for WearSense. It does not cover other assignments or waive disclosure requirements.
+
 ## Deliverables
 
 Submit your final report (PDF) file, your presentation slides, an optional supplementary PDF, and a compressed ZIP folder of any code and data that you used. Large data files (> 1 GB) should be excluded from the ZIP folder, and instead you should provide a link in your report to a repository of your choosing (e.g., Google Drive, Dropbox). All files will be submitted on Canvas.

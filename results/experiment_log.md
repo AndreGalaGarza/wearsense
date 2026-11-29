@@ -30,3 +30,20 @@ No primary experiment has been run. No protocol has been frozen. No scientific r
 - VERIFIED: installed `torch==2.15.0+cpu`, `scikit-learn==1.9.1`, `joblib==1.6.0`, `pytest==9.2.0` (plus transitive dependencies) into `.venv`; `pip check` reports no broken requirements; existing numpy/pandas/matplotlib pins unchanged.
 - VERIFIED: a fresh venv created from `requirements.txt` reproduces an identical `pip freeze`; `pytest tests/` gives 24 passed in both environments.
 - PENDING: G0 human review (Member 1 and Member 2); environment reproduction on Member 2's machine.
+
+## 2026-11-29 — Owner decisions: teammate inactivity, AI use, T01 closure (Member 1)
+
+Updates the 2026-11-24 entries.
+
+1. APPROVED: Member 1 may implement every task independently, including those assigned to Member 2 or both members. Supersedes the 2026-11-24 ownership override (item 2) and its cross-review condition.
+2. APPROVED: Member 1 may personally conduct technical and scientific reviews. Independent or joint reviews may be deferred, recorded as pending, and do not block subsequent implementation. Scientific requirements, tests, data-quality and leakage controls, procedures, release criteria and course requirements are unchanged.
+3. APPROVED: the existing T01 implementation and the previously documented technical decisions (2026-11-24 items 1, 3, 4 preservation of preliminary outputs, 5, 6; D01–D29 remain as recorded). The T10 relocation of preliminary outputs remains a RECOMMENDATION. Member 2 review of items 1 and 3 is DEFERRED.
+4. Professor's AI-use clarification recorded in `AI_USE_LOG.md` and `planning/ASSIGNMENT_INSTRUCTIONS.md`.
+5. **T01: CLOSED. G0: PASS for T01 by Member 1; Member 2 review DEFERRED.** G0 is revisited before T25 and T38.
+   - VERIFIED today: `.venv/bin/python -m pytest -q` → 24 passed; `.venv/bin/python -m pip check` → no broken requirements.
+   - Prior evidence, not rerun: clean-venv reinstall with identical `pip freeze` (2026-11-24).
+   - DEFERRED: environment reproduction on Member 2's machine (the T01 "second team member" criterion; a human check, not met).
+   - Not verified: Python 3.10 (covered by the approved 3.11.18 deviation).
+   - Open policy questions have owner Member 1 (`AI_USE_LOG.md` §1).
+   - Files at base commit `e876229` (SHA-256 computed at recording): `requirements.txt` `837b01b1550f6ecc994b44eb44d6e3f183d0f9f03a6e4f3e4e31c6c567c505d0`; `tests/test_environment.py` `c01f9277c7049061a585282145d0e6be2318b69b968bb183d169a8784918bad0`; `.gitignore` `e8fec1576dd781262c23c671a5a6f2a206c51c4e07f43caffdc6c445832f13b8`; `planning/ENVIRONMENT.md` `e3dc424a6bdcc903efdff5e7a26a575f0ae15232e762174e1e23112ec5785261`.
+6. KNOWN LIMITATION: the external `do-all` tool still requires two distinct names to approve G5, which blocks T26–T28. Not changed. Resolve before T26; do not enter a name for a person who has not approved.

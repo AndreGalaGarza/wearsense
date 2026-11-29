@@ -4,18 +4,18 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Nov 24, 2026):** environment and repository setup only (PLAN task T01). No preprocessing pipeline, models, or results exist yet. The binding technical contract is [`docs/SPEC.md`](docs/SPEC.md); the task order is [`docs/PLAN.md`](docs/PLAN.md).
+> **Status (Nov 29, 2026):** environment and repository setup only (PLAN task T01, closed; see `TASK_STATUS.md`). No preprocessing pipeline, models, or results exist yet. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 
 | File | Role |
 |---|---|
-| `docs/SPEC.md` | Authoritative technical specification (11-class study) |
-| `docs/PLAN.md` | Ordered implementation tasks T01–T38 and review gates G0–G9 |
-| `docs/INTERVIEW_DECISIONS.md` | Approved methodological decisions D01–D29 |
-| `docs/PROJECT_DESCRIPTION.md` | Earlier project rationale (its 12-class scope is superseded by SPEC) |
-| `docs/CLAUDE_PROMPTS.md` | Per-task implementation prompts |
-| `docs/ENVIRONMENT.md` | Tested environment, hardware, deviations |
+| `planning/SPEC.md` | Authoritative technical specification (11-class study) |
+| `planning/PLAN.md` | Ordered implementation tasks T01–T38 and review gates G0–G9 |
+| `planning/INTERVIEW_DECISIONS.md` | Approved methodological decisions D01–D29 |
+| `planning/PROJECT_DESCRIPTION.md` | Earlier project rationale (its 12-class scope is superseded by SPEC) |
+| `planning/CLAUDE_PROMPTS.md` | Per-task implementation prompts |
+| `planning/ENVIRONMENT.md` | Tested environment, hardware, deviations |
 | `results/experiment_log.md` | Decisions, deviations, reviews, reruns |
 | `AI_USE_LOG.md` | AI assistance and disclosure record |
 | `CLAUDE.md` | Working rules for the coding assistant |
@@ -33,7 +33,7 @@ python -m pip check
 python -m pytest -q
 ```
 
-See `docs/ENVIRONMENT.md` for the exact pinned versions and hardware notes.
+See `planning/ENVIRONMENT.md` for the exact pinned versions and hardware notes.
 
 ## Data
 
@@ -66,7 +66,7 @@ python -m pytest -q
 ## Repository layout (current)
 
 ```text
-docs/        PEP documents and environment record
+planning/    PEP documents and environment record
 scripts/     Preliminary, exploratory 12-class audit scripts (not the canonical pipeline)
 results/     data_audit*/ = preliminary 12-class feasibility estimates (not final results);
              experiment_log.md
@@ -79,8 +79,6 @@ The preliminary audit outputs in `results/data_audit/` and `results/data_audit_m
 
 Ignored: `data/`, `.venv/`, `results/smoke/` (synthetic, non-scientific), `models/`, and binary arrays/models (`*.npy`, `*.npz`, `*.pt`, `*.pth`, `*.joblib`). Small scientific records (`results/**/*.csv|json`, logs, `configs/`) remain committable; `tests/test_environment.py` checks this.
 
-## Team responsibilities (working division; see `results/experiment_log.md`)
+## Team responsibilities
 
-- Member 1: T01–T13, T15 (infrastructure, configuration, preprocessing, LOSO, normalization, metrics)
-- Member 2: T14, T16 (RF features, RF candidates and validation-only selection)
-- Joint: T17 (synthetic RF end-to-end slice). Later tasks: to be decided.
+Since Nov 29, 2026, Member 1 may implement and review all tasks because Member 2 is inactive. Teammate reviews are deferred, not approved; see `CLAUDE.md` and `results/experiment_log.md`.
