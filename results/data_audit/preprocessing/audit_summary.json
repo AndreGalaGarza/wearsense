@@ -1,0 +1,60 @@
+{
+  "active_activities_without_filled_example": [],
+  "classes_without_retained_windows": {
+    "103": [
+      5,
+      6,
+      7
+    ],
+    "104": [
+      5
+    ]
+  },
+  "exploratory_estimate_not_a_measurement": {
+    "potentially_recoverable_windows": 8437
+  },
+  "output_sha256": {
+    "class_support_matrix.csv": "25a1b7882530e0463eebf2696fde297520cc83e3b315e1bbd74731dab0eb71c2",
+    "missingness_by_channel.csv": "1a080c791087e4b36617497f9d55e9551fa71027ae8b407d2e5073613705a55f",
+    "source_accounting.csv": "e8debeef901b626c643066389107068f63f94ad19612029dc72e4dcdfc96d577",
+    "subject_activity_accounting.csv": "5629d771f7547e6a56697396ab44dd6a3fb4f72ae9962f0b860867eacd6c3eb5",
+    "waveform_values.csv": "cfb62d1ec247a35523700d024b13e15ddddd904c0e772f7696f6b54026a1e6c6",
+    "window_index.csv": "14bb35722ce39a16301406986a8b761e79194fa5d68c16304e2d32a1854eecf5"
+  },
+  "protocol_sha256": "700a11cc4f871cc780c82320ebf15baeace1774fc256ed83c1987d3c97705425",
+  "raw_hashes_match_manifest_before_and_after": true,
+  "review": "G2 human review required; this file is not an approval",
+  "source_manifest_sha256": "f5cbbb56cb3f225a1b242a3c59f6bb09c79639047fb31da85f27d333a2995160",
+  "status": "RECONCILED",
+  "totals": {
+    "accepted_filled_cells": 37956,
+    "accepted_rows": 1687400,
+    "accepted_windows": 8437,
+    "accepted_windows_with_filled_cells": 2653,
+    "candidate_inf_cells": 0,
+    "candidate_nan_cells": 121164,
+    "candidate_windows": 9414,
+    "excluded_rows": 970544,
+    "excluded_runs": 94,
+    "flag_interpolation_or_nonfinite_output": 0,
+    "flag_missing_endpoint": 194,
+    "flag_missing_run_limit": 151,
+    "flag_nonfinite_inf": 0,
+    "flag_total_missing_limit": 899,
+    "primary_interpolation_or_nonfinite_output": 0,
+    "primary_missing_endpoint": 194,
+    "primary_missing_run_limit": 122,
+    "primary_nonfinite_inf": 0,
+    "primary_total_missing_limit": 661,
+    "raw_rows": 2864056,
+    "rejected_nan_cells": 83208,
+    "rejected_rows": 195400,
+    "rejected_windows": 977,
+    "segment_nan_cells": 121470,
+    "segment_rows": 1893512,
+    "segments": 102,
+    "short_segment_rows": 1,
+    "short_segments": 1,
+    "tail_rows": 10712
+  }
+}
