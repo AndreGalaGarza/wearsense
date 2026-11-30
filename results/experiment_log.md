@@ -65,6 +65,16 @@ Updates the 2026-11-24 entries.
 - No real preflight, training or model code exists. Nothing here is a result.
 - Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
 
+## 2026-11-29 — T09 within-window interpolation and cleaned windows (Claude Code)
+
+- Added to `wearsense/preprocessing.py`: `interpolate_signal`, `clean_window`, `build_windows`, `Window` (SPEC §5.2 record), `BuiltWindows`, `InterpolationError`, and the reason `interpolation_or_nonfinite_output` (one new screening-audit column). Tests: `tests/test_interpolation.py`.
+- Each eligible block is filled per channel, linearly against its own actual timestamps, between observed readings; then cast to a read-only `float32` copy. Ineligible blocks are refused. A nonfinite filled or cast value rejects the window with the new reason. No smoothing, extrapolation, resampling or normalization; source arrays are unchanged.
+- VERIFIED: hand case t=(0,.01,.03), v=(2,NaN,8) → 4. Changing rows outside a window does not change its output. On the real files (101–108) all 8,437 eligible windows are finite `float32[200,18]`; observed readings equal their `float32` cast; filled values match a separate two-point reference; retained start rows, missing counts and longest runs equal the exploratory diagnostics; no window failed at interpolation. That file's 11-class rows have 5,784 retained windows with no missing cell, so 2,653 retained windows contain filled values.
+- Waveform peaks: for every retained window and channel, cleaned maximum and minimum equal the raw observed maximum and minimum (as `float32`).
+- STUDY LIMITATION: linear filling cannot exceed the bracketing readings, so a true peak inside a gap is unrecoverable and active movements may be dampened. The peak check above does not measure this.
+- Not done: waveform plots, the reconciled audit and any saved window index (T10). Pre-existing `results/data_audit/` files untouched.
+- PENDING: G2 review including waveforms (Member 1); DEFERRED (pending Member 2): sample waveform review.
+
 ## 2026-11-29 — T08 missingness and nonfinite eligibility (Claude Code)
 
 - Added to `wearsense/preprocessing.py`: `screen_signal`, `screen_windows`, `eligible_windows`, `Screening`, `ScreenedWindow`, `screening_row` (`SCREENING_COLUMNS`). Tests: `tests/test_missingness.py`.

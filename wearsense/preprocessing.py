@@ -1,9 +1,11 @@
-"""Segmentation (T06), candidate windows (T07) and eligibility (T08).
+"""Segmentation, candidate windows, eligibility and cleaning (T06 to T09).
 
-Covers REQ-006 to REQ-008. :func:`build_candidate_windows` cuts each segment into
+Covers REQ-006 to REQ-009. :func:`build_candidate_windows` cuts each segment into
 raw, nonoverlapping candidate windows. :func:`screen_windows` judges their
-original missing and infinite readings, and only :func:`eligible_windows` may go
-on to cleaning, which is a later stage. Nothing here fills or changes a value.
+original missing and infinite readings. :func:`build_windows` runs those stages
+and interpolates only the eligible windows, each from its own rows and timestamps,
+into finite ``float32`` signals. Source arrays are never changed; nothing is
+smoothed, extrapolated, resampled or normalized.
 
 :func:`segment_recording` splits one parsed :class:`~wearsense.data.Recording`
 into contiguous runs of rows with one allowed activity. Rows are taken in
@@ -29,7 +31,7 @@ import csv
 import os
 import sys
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -447,13 +449,15 @@ def write_window_index(out_dir: Path, results: list[RecordingWindows]) -> None:
 
 # Rejection reasons, named as in the protocol's ``rejection_precedence``. The
 # other precedence entries are handled elsewhere: schema errors stop the parser,
-# short segments and tails yield no candidate, and interpolation failure is T09.
+# and short segments and tails yield no candidate. INTERPOLATION_FAILURE is never
+# set by screening, only by :func:`build_windows` when cleaning fails.
 NONFINITE_INF = "nonfinite_inf"
 MISSING_ENDPOINT = "missing_endpoint"
 MISSING_RUN_LIMIT = "missing_run_limit"
 TOTAL_MISSING_LIMIT = "total_missing_limit"
+INTERPOLATION_FAILURE = "interpolation_or_nonfinite_output"
 SCREENING_REASONS = (NONFINITE_INF, MISSING_ENDPOINT, MISSING_RUN_LIMIT,
-                     TOTAL_MISSING_LIMIT)
+                     TOTAL_MISSING_LIMIT, INTERPOLATION_FAILURE)
 
 SCREENING_COLUMNS = ("window_id", "subject_id", "source_file", "segment_id",
                      "start_row", "stop_row", "activity_id", "class_id",
@@ -548,6 +552,115 @@ def screening_row(screened: ScreenedWindow) -> dict[str, object]:
                eligible=int(s.eligible), primary_reason=s.primary_reason or "")
     row.update({reason: int(reason in s.reasons) for reason in SCREENING_REASONS})
     return row
+
+
+# --- Within-window interpolation and cleaned windows (REQ-009, T09) ----------
+
+class InterpolationError(ValueError):
+    """An eligible window did not yield a finite ``float32`` signal."""
+
+
+@dataclass(frozen=True, eq=False)
+class Window:
+    """One retained window: the canonical record of SPEC 5.2.
+
+    ``signal`` is a read-only ``float32`` copy, interpolated where readings were
+    missing and not normalized. The ``missing_*`` fields describe the raw block.
+    """
+
+    window_id: str
+    subject_id: int
+    source_file: str
+    segment_id: str
+    start_row: int
+    stop_row: int
+    start_time_s: float
+    end_time_s: float
+    activity_id: int
+    class_id: int
+    signal: np.ndarray  # float32 [window_length, 18], protocol channel order
+    missing_count_before: int
+    max_missing_run_before: int
+
+
+@dataclass(frozen=True, eq=False)
+class BuiltWindows:
+    """Retained windows of one recording and the audit of every candidate.
+
+    ``audit`` has one entry per candidate, in source order, with its final status;
+    the eligible entries correspond one to one, in order, to ``windows``.
+    """
+
+    candidates: RecordingWindows
+    audit: tuple[ScreenedWindow, ...]
+    windows: tuple[Window, ...]
+
+
+def interpolate_signal(signal: np.ndarray, timestamps: np.ndarray,
+                       protocol: Protocol) -> np.ndarray:
+    """Return a finite ``float32`` copy of one eligible raw block.
+
+    Each missing reading is filled linearly in time between the nearest observed
+    readings before and after it in the same channel of this block. Observed
+    readings are only cast. Raises ``ValueError`` for an ineligible block or for
+    timestamps that are not one finite, strictly increasing value per row, and
+    :class:`InterpolationError` if any filled or cast value is not finite.
+    """
+    screening = screen_signal(signal, protocol)
+    if not screening.eligible:
+        raise ValueError("ineligible window must not be interpolated: "
+                         + "+".join(screening.reasons))
+    if not (timestamps.shape == (len(signal),) and np.all(np.isfinite(timestamps))
+            and np.all(np.diff(timestamps) > 0)):
+        raise ValueError("timestamps must be finite, strictly increasing, one per row")
+    filled = np.array(signal, dtype=np.float64)  # copy; the source is never changed
+    missing = np.isnan(filled)
+    for channel in np.flatnonzero(missing.any(axis=0)):
+        gap = missing[:, channel]
+        # Endpoints are observed (screened above), so this never extrapolates.
+        filled[gap, channel] = np.interp(timestamps[gap], timestamps[~gap],
+                                         filled[~gap, channel])
+    with np.errstate(over="ignore"):
+        cleaned = filled.astype(np.float32)
+    if not np.all(np.isfinite(cleaned)):
+        raise InterpolationError("nonfinite value after interpolation or float32 cast")
+    cleaned.setflags(write=False)
+    return cleaned
+
+
+def clean_window(screened: ScreenedWindow, timestamps: np.ndarray,
+                 protocol: Protocol) -> Window:
+    """Clean one eligible candidate using the timestamps of its own rows."""
+    w = screened.window
+    if len(timestamps) == 0 or (timestamps[0], timestamps[-1]) != (w.start_time_s,
+                                                                   w.end_time_s):
+        raise ValueError(f"timestamps do not belong to window {w.window_id}")
+    signal = interpolate_signal(w.signal, timestamps, protocol)
+    return Window(
+        window_id=w.window_id, subject_id=w.subject_id, source_file=w.source_file,
+        segment_id=w.segment_id, start_row=w.start_row, stop_row=w.stop_row,
+        start_time_s=w.start_time_s, end_time_s=w.end_time_s,
+        activity_id=w.activity_id, class_id=w.class_id, signal=signal,
+        missing_count_before=screened.screening.nan_cells,
+        max_missing_run_before=screened.screening.max_nan_run)
+
+
+def build_windows(recording: Recording, protocol: Protocol) -> BuiltWindows:
+    """Segment, cut, screen and clean one recording (no split information used)."""
+    candidates = build_candidate_windows(recording, protocol)
+    first_row = int(recording.row_index[0]) if len(recording) else 0
+    audit, windows = [], []
+    for item in screen_windows(candidates.windows, protocol):
+        if item.screening.eligible:
+            rows = slice(item.window.start_row - first_row,
+                         item.window.stop_row - first_row)
+            try:
+                windows.append(clean_window(item, recording.timestamp[rows], protocol))
+            except InterpolationError:
+                item = replace(item, screening=replace(
+                    item.screening, reasons=(INTERPOLATION_FAILURE,)))
+        audit.append(item)
+    return BuiltWindows(candidates, tuple(audit), tuple(windows))
 
 
 def main(argv: list[str] | None = None) -> int:
