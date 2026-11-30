@@ -65,6 +65,16 @@ Updates the 2026-11-24 entries.
 - No real preflight, training or model code exists. Nothing here is a result.
 - Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
 
+## 2026-11-29 — T07 canonical candidate windows (Claude Code)
+
+- Added to `wearsense/preprocessing.py`: `CandidateWindow`, `SegmentTail`, `RecordingWindows`, `build_candidate_windows`, `make_window_id`, `write_window_index`. Tests: `tests/test_windows.py`.
+- `window_id` is `<source_file>:<start_row>-<stop_row>` (0-based, stop exclusive). `signal` is a read-only `float64` view of the 18 raw channels; no screening, filling, casting or normalization (T08–T09).
+- VERIFIED on the real files (101–108): 9,414 candidate 11-class windows; 10,712 discarded tail rows; 200 × 9,414 + 10,712 = 1,893,512 allowed rows. Windows (tail rows) per subject: 101 1178 (1445), 102 1244 (1287), 103 866 (1138), 104 1150 (1421), 105 1317 (1309), 106 1243 (1240), 107 1157 (1376), 108 1259 (1496).
+- References: counts summed by hand from the T06 `segments.csv`; every window re-read from the raw files (200 consecutive rows, one allowed activity, valid steps, 18 values, end times); row spans and activities identical to the 11-class rows of the exploratory `results/data_audit/candidate_windows.csv`. The total agrees with the SPEC §6.4 estimate of about 9,414. These are candidates, **not** eligible or retained windows.
+- Subject 104's one-row running segment yields no window (all tail), so subject 104 has no running candidate window (relevant to coverage and D26).
+- No real index file was written: `write_window_index` is exercised on synthetic data only, and the saved audit belongs to T10. Pre-existing `results/data_audit/` files untouched.
+- PENDING: G2 review (Member 1).
+
 ## 2026-11-29 — T06 segmentation and timestamp audit (Claude Code) — COMPLETED on re-run
 
 - UPDATE: generated the audit on re-invocation with `.venv/bin/python -m wearsense.preprocessing --data-root data/PAMAP2_Dataset --out-dir results/data_audit/segmentation`. Output: 8 recordings, 102 segments. Four files were written: `segments.csv`, `timestamp_discontinuities.csv`, `timestamp_step_histogram.csv` and `segmentation_summary.csv`.

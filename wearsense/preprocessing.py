@@ -1,4 +1,7 @@
-"""Segmentation at timestamp, label and recording boundaries (REQ-006, T06).
+"""Segmentation (REQ-006, T06) and candidate windows (REQ-007, T07).
+
+:func:`build_candidate_windows` cuts each segment into raw, nonoverlapping
+candidate windows; missingness screening and cleaning are later stages.
 
 :func:`segment_recording` splits one parsed :class:`~wearsense.data.Recording`
 into contiguous runs of rows with one allowed activity. Rows are taken in
@@ -299,6 +302,143 @@ def audit_cohort(data_root: Path, out_dir: Path, protocol: Protocol) -> list[Seg
     write_segmentation_audit(out_dir, segmentations,
                              protocol["windowing"]["window_length"])
     return segmentations
+
+
+# --- Canonical candidate windows (REQ-007, T07) ------------------------------
+
+WINDOW_COLUMNS = ("window_id", "subject_id", "source_file", "segment_id",
+                  "segment_offset", "start_row", "stop_row", "start_time_s",
+                  "end_time_s", "activity_id", "class_id")
+TAIL_COLUMNS = ("subject_id", "source_file", "segment_id", "activity_id", "class_id",
+                "n_rows", "n_windows", "tail_start_row", "tail_stop_row", "tail_rows")
+INDEX_FILES = ("candidate_window_index.csv", "window_tail_counts.csv")
+
+
+@dataclass(frozen=True, eq=False)
+class CandidateWindow:
+    """One block of consecutive source rows from one segment, before any cleaning.
+
+    ``signal`` is a read-only view of the raw selected channels: missing and
+    infinite readings are still present and eligibility has not been judged.
+    Rows ``start_row`` (inclusive) to ``stop_row`` (exclusive) are 0-based source
+    rows; ``segment_offset`` is ``start_row`` minus the segment's first row.
+    """
+
+    window_id: str
+    subject_id: int
+    source_file: str
+    segment_id: str
+    segment_offset: int
+    start_row: int
+    stop_row: int
+    start_time_s: float
+    end_time_s: float
+    activity_id: int
+    class_id: int
+    signal: np.ndarray  # float64 [window_length, 18], protocol channel order
+
+
+@dataclass(frozen=True)
+class SegmentTail:
+    """Window count of one segment and its unfilled tail ``[tail_start_row, end_row)``.
+
+    A segment shorter than one window has no window and is all tail.
+    """
+
+    segment: Segment
+    n_windows: int
+    tail_start_row: int
+
+    @property
+    def tail_rows(self) -> int:
+        return self.segment.end_row - self.tail_start_row
+
+
+@dataclass(frozen=True)
+class RecordingWindows:
+    """Candidate windows of one recording, in source order, with per-segment tails."""
+
+    segmentation: Segmentation
+    windows: tuple[CandidateWindow, ...]
+    tails: tuple[SegmentTail, ...]  # one per segment, including zero-length tails
+
+
+def make_window_id(source_file: str, start_row: int, stop_row: int) -> str:
+    """ID from the source file and original row span only (no fold or model input)."""
+    return f"{source_file}:{start_row}-{stop_row}"
+
+
+def build_candidate_windows(recording: Recording, protocol: Protocol) -> RecordingWindows:
+    """Cut each segment of ``recording`` at offsets ``0, stride, 2*stride, ...``.
+
+    Segments come from :func:`segment_recording`. Nothing is padded, filled,
+    filtered or normalized, and no window extends past its segment.
+    """
+    if np.any(np.diff(recording.row_index) != 1):
+        raise ValueError(f"{recording.source_file}: row_index is not consecutive")
+    length = protocol["windowing"]["window_length"]
+    stride = protocol["windowing"]["stride"]
+    segmentation = segment_recording(recording, protocol)
+    first_row = int(recording.row_index[0]) if len(recording) else 0
+    windows: list[CandidateWindow] = []
+    tails = []
+    for segment in segmentation.segments:
+        offsets = range(0, segment.n_rows - length + 1, stride)
+        tail_start = segment.start_row
+        for offset in offsets:
+            start_row = segment.start_row + offset
+            stop_row = start_row + length
+            a, b = start_row - first_row, stop_row - first_row
+            signal = recording.signals[a:b]
+            signal.setflags(write=False)
+            windows.append(CandidateWindow(
+                window_id=make_window_id(segment.source_file, start_row, stop_row),
+                subject_id=segment.subject_id,
+                source_file=segment.source_file,
+                segment_id=segment.segment_id,
+                segment_offset=offset,
+                start_row=start_row,
+                stop_row=stop_row,
+                start_time_s=float(recording.timestamp[a]),
+                end_time_s=float(recording.timestamp[b - 1]),
+                activity_id=segment.activity_id,
+                class_id=segment.class_id,
+                signal=signal,
+            ))
+            tail_start = stop_row
+        tails.append(SegmentTail(segment, len(offsets), tail_start))
+    return RecordingWindows(segmentation, tuple(windows), tuple(tails))
+
+
+def _window_row(w: CandidateWindow) -> dict[str, object]:
+    row = {name: getattr(w, name) for name in WINDOW_COLUMNS}
+    row["start_time_s"] = _fmt(w.start_time_s)
+    row["end_time_s"] = _fmt(w.end_time_s)
+    return row
+
+
+def _tail_row(t: SegmentTail) -> dict[str, object]:
+    s = t.segment
+    return {"subject_id": s.subject_id, "source_file": s.source_file,
+            "segment_id": s.segment_id, "activity_id": s.activity_id,
+            "class_id": s.class_id, "n_rows": s.n_rows, "n_windows": t.n_windows,
+            "tail_start_row": t.tail_start_row, "tail_stop_row": s.end_row,
+            "tail_rows": t.tail_rows}
+
+
+def write_window_index(out_dir: Path, results: list[RecordingWindows]) -> None:
+    """Write the window index and tail counts (:data:`INDEX_FILES`); no signals.
+
+    Raises ``ValueError``, writing nothing, if any ``window_id`` occurs twice.
+    """
+    windows = [w for r in results for w in r.windows]
+    if len({w.window_id for w in windows}) != len(windows):
+        raise ValueError("duplicate window_id")
+    index_name, tail_name = INDEX_FILES
+    write_csv_atomic(Path(out_dir) / index_name, WINDOW_COLUMNS,
+                     [_window_row(w) for w in windows])
+    write_csv_atomic(Path(out_dir) / tail_name, TAIL_COLUMNS,
+                     [_tail_row(t) for r in results for t in r.tails])
 
 
 def main(argv: list[str] | None = None) -> int:
