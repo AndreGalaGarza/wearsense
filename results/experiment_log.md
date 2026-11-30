@@ -65,6 +65,15 @@ Updates the 2026-11-24 entries.
 - No real preflight, training or model code exists. Nothing here is a result.
 - Pending: G1 review (Member 1); DEFERRED joint sign-off (Member 2).
 
+## 2026-11-29 — T08 missingness and nonfinite eligibility (Claude Code)
+
+- Added to `wearsense/preprocessing.py`: `screen_signal`, `screen_windows`, `eligible_windows`, `Screening`, `ScreenedWindow`, `screening_row` (`SCREENING_COLUMNS`). Tests: `tests/test_missingness.py`.
+- Rules (SPEC §6.3, limits and precedence from the protocol): reject selected-channel `Inf`, any `NaN` at time step 0 or 199, a per-channel `NaN` run above 5, or more than 36 `NaN` cells; 5 and 36 are accepted. All four flags are stored; the primary reason is the first failed rule in the order above.
+- ENGINEERING CONVENTION (for review): `Inf` is not missing data. It is counted separately, adds nothing to the `NaN` total and ends a `NaN` run.
+- VERIFIED on the real files (101–108): for every one of the 9,414 candidate windows, `NaN` count, longest run, endpoint flag and eligibility equal the exploratory `results/data_audit_missing_runs/window_gap_diagnostics.csv`; no candidate window holds `Inf`. It follows from that file's 11-class rows that 8,437 windows are eligible and 977 rejected, with primary reasons: missing endpoint 194, run limit 122, total limit 661, `Inf` 0. The 8,437 equals the SPEC §6.4 estimate.
+- These are screening counts, **not** final retained windows: interpolation and the output check (T09) can still reject, and the reconciled audit with participant/class coverage is T10. No real audit file was written.
+- PENDING: G2 review (Member 1).
+
 ## 2026-11-29 — T07 canonical candidate windows (Claude Code)
 
 - Added to `wearsense/preprocessing.py`: `CandidateWindow`, `SegmentTail`, `RecordingWindows`, `build_candidate_windows`, `make_window_id`, `write_window_index`. Tests: `tests/test_windows.py`.

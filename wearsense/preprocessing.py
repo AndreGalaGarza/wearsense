@@ -1,7 +1,9 @@
-"""Segmentation (REQ-006, T06) and candidate windows (REQ-007, T07).
+"""Segmentation (T06), candidate windows (T07) and eligibility (T08).
 
-:func:`build_candidate_windows` cuts each segment into raw, nonoverlapping
-candidate windows; missingness screening and cleaning are later stages.
+Covers REQ-006 to REQ-008. :func:`build_candidate_windows` cuts each segment into
+raw, nonoverlapping candidate windows. :func:`screen_windows` judges their
+original missing and infinite readings, and only :func:`eligible_windows` may go
+on to cleaning, which is a later stage. Nothing here fills or changes a value.
 
 :func:`segment_recording` splits one parsed :class:`~wearsense.data.Recording`
 into contiguous runs of rows with one allowed activity. Rows are taken in
@@ -439,6 +441,113 @@ def write_window_index(out_dir: Path, results: list[RecordingWindows]) -> None:
                      [_window_row(w) for w in windows])
     write_csv_atomic(Path(out_dir) / tail_name, TAIL_COLUMNS,
                      [_tail_row(t) for r in results for t in r.tails])
+
+
+# --- Missingness and nonfinite eligibility (REQ-008, T08) --------------------
+
+# Rejection reasons, named as in the protocol's ``rejection_precedence``. The
+# other precedence entries are handled elsewhere: schema errors stop the parser,
+# short segments and tails yield no candidate, and interpolation failure is T09.
+NONFINITE_INF = "nonfinite_inf"
+MISSING_ENDPOINT = "missing_endpoint"
+MISSING_RUN_LIMIT = "missing_run_limit"
+TOTAL_MISSING_LIMIT = "total_missing_limit"
+SCREENING_REASONS = (NONFINITE_INF, MISSING_ENDPOINT, MISSING_RUN_LIMIT,
+                     TOTAL_MISSING_LIMIT)
+
+SCREENING_COLUMNS = ("window_id", "subject_id", "source_file", "segment_id",
+                     "start_row", "stop_row", "activity_id", "class_id",
+                     "nan_cells", "max_nan_run", "nan_runs_by_channel",
+                     "endpoint_nan_cells", "inf_cells", *SCREENING_REASONS,
+                     "eligible", "primary_reason")
+
+
+@dataclass(frozen=True)
+class Screening:
+    """Original missingness of one raw window and its rejection flags.
+
+    ``Inf`` is not missing data: it is counted only in ``inf_cells``, adds nothing
+    to ``nan_cells`` and ends a NaN run. Every flag is evaluated independently.
+    """
+
+    nan_cells: int
+    nan_runs_by_channel: tuple[int, ...]  # longest consecutive NaN run per channel
+    endpoint_nan_cells: int               # NaNs in the first or last time step
+    inf_cells: int
+    reasons: tuple[str, ...]              # all failed rules, in precedence order
+
+    @property
+    def max_nan_run(self) -> int:
+        return max(self.nan_runs_by_channel)
+
+    @property
+    def eligible(self) -> bool:
+        return not self.reasons
+
+    @property
+    def primary_reason(self) -> str | None:
+        """The single reason counted for a rejected window; ``None`` if eligible."""
+        return self.reasons[0] if self.reasons else None
+
+
+@dataclass(frozen=True, eq=False)
+class ScreenedWindow:
+    window: CandidateWindow
+    screening: Screening
+
+
+def _longest_true_run(flags: np.ndarray) -> int:
+    edges = np.flatnonzero(np.diff(np.concatenate(([False], flags, [False]))))
+    return int(np.max(edges[1::2] - edges[::2], initial=0))
+
+
+def screen_signal(signal: np.ndarray, protocol: Protocol) -> Screening:
+    """Judge one raw ``(window_length, n_channels)`` block; nothing is modified.
+
+    Raises ``ValueError`` for a wrong shape or a non-floating dtype.
+    """
+    shape = (protocol["windowing"]["window_length"], protocol["sensors"]["n_channels"])
+    if signal.shape != shape or not np.issubdtype(signal.dtype, np.floating):
+        raise ValueError(f"expected a floating {shape} signal, got "
+                         f"{signal.dtype} {signal.shape}")
+    limits = protocol["missingness"]
+    nan = np.isnan(signal)
+    nan_cells = int(nan.sum())
+    runs = tuple(_longest_true_run(nan[:, c]) for c in range(shape[1]))
+    endpoint_cells = int(nan[0].sum() + nan[-1].sum())
+    inf_cells = int(np.isinf(signal).sum())
+    failed = {
+        NONFINITE_INF: inf_cells > 0,
+        MISSING_ENDPOINT: endpoint_cells > 0,
+        MISSING_RUN_LIMIT: max(runs) > limits["max_nan_run_per_channel"],
+        TOTAL_MISSING_LIMIT: nan_cells > limits["max_nan_cells_per_window"],
+    }
+    order = [r for r in limits["rejection_precedence"] if r in failed]
+    return Screening(nan_cells, runs, endpoint_cells, inf_cells,
+                     tuple(r for r in order if failed[r]))
+
+
+def screen_windows(windows: tuple[CandidateWindow, ...],
+                   protocol: Protocol) -> tuple[ScreenedWindow, ...]:
+    """Screen every candidate, keeping rejected ones for the audit."""
+    return tuple(ScreenedWindow(w, screen_signal(w.signal, protocol)) for w in windows)
+
+
+def eligible_windows(screened: tuple[ScreenedWindow, ...]) -> tuple[ScreenedWindow, ...]:
+    """The only windows that later cleaning and model inputs may be built from."""
+    return tuple(s for s in screened if s.screening.eligible)
+
+
+def screening_row(screened: ScreenedWindow) -> dict[str, object]:
+    """One :data:`SCREENING_COLUMNS` audit row, for accepted and rejected windows."""
+    w, s = screened.window, screened.screening
+    row = {name: getattr(w, name) for name in SCREENING_COLUMNS[:8]}
+    row.update(nan_cells=s.nan_cells, max_nan_run=s.max_nan_run,
+               nan_runs_by_channel=";".join(map(str, s.nan_runs_by_channel)),
+               endpoint_nan_cells=s.endpoint_nan_cells, inf_cells=s.inf_cells,
+               eligible=int(s.eligible), primary_reason=s.primary_reason or "")
+    row.update({reason: int(reason in s.reasons) for reason in SCREENING_REASONS})
+    return row
 
 
 def main(argv: list[str] | None = None) -> int:
