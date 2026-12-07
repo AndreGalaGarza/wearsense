@@ -91,8 +91,11 @@ def scaler_path(directory: Path, fold: FoldSpec) -> Path:
     return Path(directory) / f"fold_{fold.test_subject}.json"
 
 
-def save_normalizer(path: Path, normalizer: Normalizer, *, synthetic: bool = False) -> None:
+def save_normalizer(path: Path, normalizer: Normalizer, *, synthetic: bool = False,
+                    source_sha256: dict[str, str] | None = None) -> None:
     payload = asdict(normalizer)
+    if source_sha256 is not None:
+        payload["source_sha256"] = source_sha256  # SPEC 12.3
     if synthetic:
         if "smoke" not in Path(path).resolve().parts:
             raise NormalizationError("synthetic scaler must be under a smoke directory")
@@ -103,6 +106,7 @@ def save_normalizer(path: Path, normalizer: Normalizer, *, synthetic: bool = Fal
 def load_normalizer(path: Path, fold: FoldSpec) -> Normalizer:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     data.pop("scientific_status", None)
+    data.pop("source_sha256", None)
     normalizer = Normalizer(**{k: tuple(v) if isinstance(v, list) else v
                                for k, v in data.items()})
     check_fold(normalizer, fold)
@@ -125,7 +129,9 @@ def main(argv: list[str] | None = None) -> int:
         train = [w for w in cohort.windows if w.subject_id in fold.train_subjects]
         save_normalizer(scaler_path(args.out / "normalization", fold),
                         fit_normalizer(train, fold, protocol),
-                        synthetic=record["synthetic"])
+                        synthetic=record["synthetic"],
+                        source_sha256={k: v for k, v in record["source_sha256"].items()
+                                       if int(k) in fold.train_subjects})
     print(f"saved {len(folds)} fold scalers to {args.out / 'normalization'}")
     return 0
 
