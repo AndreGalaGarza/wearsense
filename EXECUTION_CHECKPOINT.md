@@ -25,4 +25,13 @@ Next action: T18 (CNN), only when the owner asks. Not started.
 Ownership: original PLAN.md. Do not implement T19, T22, T28–T32. No primary runs, no freeze.
 Planned: T18; T20 (Member 1 part); T21 (independent part); T24 (independent part); handoff doc.
 
-Next action: `wearsense/models.py` CNN + `tests/test_cnn.py`.
+| Task | State |
+|---|---|
+| T18 | implemented, tests pass |
+| T20 | Member 1 part done; Member 2 statistics check and T19 pending |
+| T21 | loop ready (CNN + stand-in layout); not accepted until run with real LSTM |
+| T24 | partial: checkpoints, snapshot, freeze writer, fit ledger; no manifest.json/runner wiring |
+| T19, T22 | Member 2; not started here |
+| T23, T25 | blocked on T19, T22 |
+
+Handoff: `HANDOFF_MEMBER2.md`. Next action: full suite, final backup, report. Then wait for Member 2's T19/T22.

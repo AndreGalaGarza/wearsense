@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Dec 7, 2026):** data pipeline, preflight, fold roster, normalization, RF features, scoring and RF selection are implemented (T01–T17). No neural models, primary experiment or scientific results exist yet. Progress: `EXECUTION_CHECKPOINT.md`. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Dec 7, 2026):** data pipeline, preflight, fold roster, normalization, RF features, scoring and RF selection are implemented (T01–T17). On branch `member1/cnn`: CNN, shared training loop and part of the artifact storage (T18, T20–T21, T24 partial). No LSTM, primary experiment or scientific results exist yet. Teammate interfaces: `HANDOFF_MEMBER2.md`. Progress: `EXECUTION_CHECKPOINT.md`. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 
@@ -96,4 +96,4 @@ Ignored: `data/`, `.venv/`, `results/smoke/` (synthetic, non-scientific), `model
 
 ## Team responsibilities
 
-Since Nov 29, 2026, Member 1 may implement and review all tasks because Member 2 is inactive. Teammate reviews are deferred, not approved; see `CLAUDE.md` and `results/experiment_log.md`.
+Since Dec 7, 2026 the original `planning/PLAN.md` ownership applies again (Member 1: CNN; Member 2: LSTM and evaluation). The Nov 29 override is superseded; see `CLAUDE.md` and `results/experiment_log.md`.
