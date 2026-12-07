@@ -1,0 +1,186 @@
+{
+  "channel_groups": {
+    "ankle_acc_x": [
+      48,
+      49,
+      50,
+      51
+    ],
+    "ankle_acc_y": [
+      52,
+      53,
+      54,
+      55
+    ],
+    "ankle_acc_z": [
+      56,
+      57,
+      58,
+      59
+    ],
+    "ankle_gyro_x": [
+      60,
+      61,
+      62,
+      63
+    ],
+    "ankle_gyro_y": [
+      64,
+      65,
+      66,
+      67
+    ],
+    "ankle_gyro_z": [
+      68,
+      69,
+      70,
+      71
+    ],
+    "chest_acc_x": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "chest_acc_y": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "chest_acc_z": [
+      32,
+      33,
+      34,
+      35
+    ],
+    "chest_gyro_x": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "chest_gyro_y": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "chest_gyro_z": [
+      44,
+      45,
+      46,
+      47
+    ],
+    "hand_acc_x": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "hand_acc_y": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "hand_acc_z": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "hand_gyro_x": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "hand_gyro_y": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "hand_gyro_z": [
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "feature_names": [
+    "hand_acc_x__mean",
+    "hand_acc_x__std",
+    "hand_acc_x__min",
+    "hand_acc_x__max",
+    "hand_acc_y__mean",
+    "hand_acc_y__std",
+    "hand_acc_y__min",
+    "hand_acc_y__max",
+    "hand_acc_z__mean",
+    "hand_acc_z__std",
+    "hand_acc_z__min",
+    "hand_acc_z__max",
+    "hand_gyro_x__mean",
+    "hand_gyro_x__std",
+    "hand_gyro_x__min",
+    "hand_gyro_x__max",
+    "hand_gyro_y__mean",
+    "hand_gyro_y__std",
+    "hand_gyro_y__min",
+    "hand_gyro_y__max",
+    "hand_gyro_z__mean",
+    "hand_gyro_z__std",
+    "hand_gyro_z__min",
+    "hand_gyro_z__max",
+    "chest_acc_x__mean",
+    "chest_acc_x__std",
+    "chest_acc_x__min",
+    "chest_acc_x__max",
+    "chest_acc_y__mean",
+    "chest_acc_y__std",
+    "chest_acc_y__min",
+    "chest_acc_y__max",
+    "chest_acc_z__mean",
+    "chest_acc_z__std",
+    "chest_acc_z__min",
+    "chest_acc_z__max",
+    "chest_gyro_x__mean",
+    "chest_gyro_x__std",
+    "chest_gyro_x__min",
+    "chest_gyro_x__max",
+    "chest_gyro_y__mean",
+    "chest_gyro_y__std",
+    "chest_gyro_y__min",
+    "chest_gyro_y__max",
+    "chest_gyro_z__mean",
+    "chest_gyro_z__std",
+    "chest_gyro_z__min",
+    "chest_gyro_z__max",
+    "ankle_acc_x__mean",
+    "ankle_acc_x__std",
+    "ankle_acc_x__min",
+    "ankle_acc_x__max",
+    "ankle_acc_y__mean",
+    "ankle_acc_y__std",
+    "ankle_acc_y__min",
+    "ankle_acc_y__max",
+    "ankle_acc_z__mean",
+    "ankle_acc_z__std",
+    "ankle_acc_z__min",
+    "ankle_acc_z__max",
+    "ankle_gyro_x__mean",
+    "ankle_gyro_x__std",
+    "ankle_gyro_x__min",
+    "ankle_gyro_x__max",
+    "ankle_gyro_y__mean",
+    "ankle_gyro_y__std",
+    "ankle_gyro_y__min",
+    "ankle_gyro_y__max",
+    "ankle_gyro_z__mean",
+    "ankle_gyro_z__std",
+    "ankle_gyro_z__min",
+    "ankle_gyro_z__max"
+  ]
+}
