@@ -12,7 +12,7 @@ git clone https://github.com/AndreGalaGarza/wearsense.git && cd wearsense
 git switch member1/cnn && git switch -c member2/lstm
 # setup: see README (Python 3.11, requirements.txt, PAMAP2 under data/)
 python -m wearsense preflight      # expect PASS, 8437 of 9414 windows
-python -m pytest -q                # about 25 minutes on a 2-core laptop
+python -m pytest -q                # 506 tests; 10 to 25 minutes on a 2-core laptop
 ```
 
 | Commit | Content |
