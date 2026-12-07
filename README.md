@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Nov 29, 2026):** environment setup (T01) and the validated protocol configuration (T02; G1 review pending); see `TASK_STATUS.md`. No preprocessing pipeline, models, or results exist yet. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Dec 7, 2026):** data pipeline, preflight, fold roster, normalization, RF features, scoring and RF selection are implemented (T01–T17). No neural models, primary experiment or scientific results exist yet. Progress: `EXECUTION_CHECKPOINT.md`. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 
@@ -64,13 +64,16 @@ Changing any value requires a reviewed protocol revision (new `protocol_version`
 
 ## Commands
 
-Public commands (SPEC §4.2). T03 added a scaffold: each command shows `--help` and validates the protocol, but every action currently exits nonzero because it is **not implemented**. Nothing writes a PASS or COMPLETE status yet.
+Public commands (SPEC §4.2). `preflight` is implemented and never trains. `run` and `analyze` still exit nonzero (not implemented).
 
 ```bash
 python -m wearsense preflight --data-root data/PAMAP2_Dataset --out results
 python -m wearsense run       --data-root data/PAMAP2_Dataset --out results
 python -m wearsense analyze   --out results
 python -m pytest -q
+
+python -m wearsense.normalization   # rerun preflight, save the eight fold scalers
+python -m wearsense.smoke           # NON-SCIENTIFIC synthetic RF end-to-end check
 ```
 
 ## Repository layout (current)
@@ -81,8 +84,8 @@ scripts/     Preliminary, exploratory 12-class audit scripts (not the canonical 
 results/     data_audit*/ = preliminary 12-class feasibility estimates (not final results);
              experiment_log.md
 configs/     protocol.json (study constants)
-wearsense/   package (currently config.py only)
-tests/       pytest suite (environment and configuration checks)
+wearsense/   package: parsing, preprocessing, splits, preflight, normalization, features, scoring, RF
+tests/       pytest suite (unit, synthetic and real-data checks)
 ```
 
 The preliminary audit outputs in `results/data_audit/` and `results/data_audit_missing_runs/` are **diagnostic estimates only** (they include rope jumping and subject 109). They must not be used as final counts.
