@@ -14,8 +14,8 @@ No primary experiments in this batch. No human gate approval is recorded by this
 | T16 | done | `tests/test_rf.py` |
 | T17 | done | `python -m wearsense.smoke` COMPLETE (NON-SCIENTIFIC); `tests/test_rf_smoke.py` |
 
-Remaining in batch: full-suite result (log `~/backups/wearsense/full_suite_20261207.log`), final backup.
+Batch COMPLETE. Full suite: 474 passed, 0 failed (1227 s). Preflight manifest refreshed afterwards: PASS.
 
 Open: neural smoke-batch loss/gradient check (SPEC 10.3 item 4) needs T18–T21; owner review of G2–G4; Member 2 reviews deferred.
 
-Next action: wait for full suite (or rerun `.venv/bin/python -m pytest -q`), then snapshot. Next task after batch: T18 (not started, not part of this batch).
+Next action: T18 (CNN), only when the owner asks. Not started.
