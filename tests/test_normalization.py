@@ -90,3 +90,16 @@ def test_saved_real_scalers_match_independent_calculation(real_run, protocol) ->
         np.testing.assert_allclose(saved.mean, np.mean(flat, axis=0), rtol=1e-10)
         np.testing.assert_allclose(saved.std, np.std(flat, axis=0), rtol=1e-10)
         assert not any(saved.zero_variance)
+
+
+def test_real_folds_give_finite_normalized_features(real_run, protocol) -> None:
+    """Shared representation on the real windows; no model is fitted."""
+    from wearsense.features import extract_rf_features
+
+    cohort, folds, _ = real_run
+    for fold in folds:
+        scaler = fit_normalizer(_split(cohort, fold, "train"), fold, protocol)
+        for role in ("train", "validation", "test"):
+            windows = _split(cohort, fold, role)
+            features = extract_rf_features(apply_normalizer(windows, scaler))
+            assert features.shape == (len(windows), 72) and np.isfinite(features).all()
