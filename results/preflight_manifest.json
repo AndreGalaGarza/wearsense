@@ -113,21 +113,23 @@
     "data.py": "c6284f087ae7cbdb4071a6c7d62e636dfe1632883075634dcb859ad6c28b03ad",
     "evaluation.py": "2dcbf961823969ceb73ec2eb7c4df660363fb3c07ae9e125532de28a09365d46",
     "features.py": "356fa2dba82787d2d138513858ff553c583733d751776eb6e12b895fa9d18107",
-    "normalization.py": "2184fe6f7d9953a48abb263ee11493c7644b649d928f2cd957f2683438f4409b",
+    "models.py": "516aea579528167087858be18becad2d45a570930272f8fa6c1d95bff6c2dff0",
+    "normalization.py": "1bdeceab869a279b4b49c640b0345d338746a96902dcc86fd5bba7c3ae91b684",
     "preflight.py": "e71b65028f1510fb960e16022cd351a06eb0c27bec2f6efa3d6bf6acd04e06c8",
     "preprocessing.py": "3c8da0bffae68b70c1c026bccb4f75ec364afb3bc4a73c1624964e98f03547a7",
     "rf.py": "fbd334aa70b3d8a5e98d66d6ce2946b30115f1edad2ef9408c45f4172c52fe2d",
     "smoke.py": "2f994550be4dd9f90d6a06dfa52f97b6a972ce796440f8aaf814c7ed672f5139",
     "splits.py": "80e179b21cbd29fbb756774b452f7c5f5b255c2c2bc86ae7ca3d570d0a48a4ed",
-    "storage.py": "c7ad675b6ca5279f9d6f55e6d1685ffb9c65bb53f7152332896440e49afa4baf",
-    "synthetic.py": "a652b3bf1470f79c4b4f6339d21dbc8b21b70f4362a7a1e99eef7d0008bad93d"
+    "storage.py": "2fb27e76f4026dfece6279a6e8bccc8a230a1123de9ccdaf03f554b62b2359ba",
+    "synthetic.py": "a652b3bf1470f79c4b4f6339d21dbc8b21b70f4362a7a1e99eef7d0008bad93d",
+    "training.py": "045d057532f42a96b38f7d4d58003074260669c90d1e06cd3c754ceabc7664f9"
   },
   "counts": {
     "candidate_windows": 9414,
     "eligible_windows": 8437,
     "rejected_windows": 977
   },
-  "created_utc": "2026-12-07T16:12:14+00:00",
+  "created_utc": "2026-12-07T19:09:40+00:00",
   "data_root": "data/PAMAP2_Dataset",
   "environment": {
     "joblib": "1.6.0",
