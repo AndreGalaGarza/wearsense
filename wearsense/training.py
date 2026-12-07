@@ -34,6 +34,9 @@ EPOCH_COLUMNS = ("fold", "family", "candidate_id", "epoch", "train_loss",
                  "checkpoint_saved", "stop_reason")
 
 
+NEURAL_THREADS = 1  # determinism convention, see seed_everything
+
+
 class TrainingError(RuntimeError):
     """Invalid inputs or a nonfinite loss, logit or gradient."""
 
@@ -54,7 +57,13 @@ def class_weights(train_labels) -> torch.Tensor:
 
 
 def seed_everything(seed: int) -> dict[str, object]:
-    """Seed Python, NumPy and PyTorch; return the determinism record for the fit."""
+    """Seed Python, NumPy and PyTorch; return the determinism record for the fit.
+
+    Also sets PyTorch to one CPU thread. With two threads the oneDNN convolution
+    backward gave different weights on identical seeded runs (observed
+    2026-12-07, torch 2.15.0+cpu); one thread gave identical runs.
+    """
+    torch.set_num_threads(NEURAL_THREADS)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

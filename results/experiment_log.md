@@ -171,3 +171,8 @@ Updates the 2026-11-24 entries.
 - Supersedes the 2026-11-29 ownership and review override going forward. Joint approval is required again at G5.
 - For Member 2 to review: under the override, AI-assisted implementation already covered T11 and T15 (Member 2 owner in PLAN) and the shared T14, T16, T17. These are not Member 2 work and are not Member 2 approved.
 - Member 1 development branch: `member1/cnn`, from `main` at `b2356b7`.
+
+## 2026-12-07 — T18, T20 (Member 1 part), T21 (independent part) (Claude Code, branch `member1/cnn`)
+
+- DEVIATION/ENGINEERING CONVENTION (pending Member 2 review): neural training uses 1 PyTorch CPU thread. With 2 threads, identical seeded CNN-1 runs ended with different weights (max difference 3.8e-05 after two epochs of 200 synthetic windows); 1 thread, or oneDNN disabled, gave identical results over 6 runs. 1 thread was faster than disabling oneDNN. The failing repeatability test was fixed at the cause, not loosened. LSTM determinism is not yet tested.
+- Seeding point: `seed_everything(42)` immediately before constructing each fold/candidate model; loader generator seeded 42. Not added to `configs/protocol.json`.

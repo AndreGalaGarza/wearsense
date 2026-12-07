@@ -38,8 +38,8 @@ def _mini_run(protocol, candidate: str):
     model = make_cnn(candidate, protocol)
     initial = [p.clone() for p in model.parameters()]
     generator = torch.Generator().manual_seed(1)
-    x = torch.randn(70, 18, 200, generator=generator)
-    y = np.arange(70) % 11
+    x = torch.randn(200, 18, 200, generator=generator)
+    y = np.arange(200) % 11
     loader = make_loader(x, y, protocol, train=True, seed=42)
     loss = train_epoch(model, loader, make_optimizer(model, protocol), class_weights(y),
                        protocol)
@@ -56,3 +56,4 @@ def test_repeatable_and_independent_of_candidate_order(protocol) -> None:
     assert all(map(torch.equal, final, final2))
     assert record["seed"] == 42 and record["device"] == "cpu"
     assert record["deterministic_algorithms"] == "warn_only"
+    assert record["torch_threads"] == 1
