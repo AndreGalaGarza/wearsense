@@ -1,0 +1,9 @@
+fold,test_subject,initial_validation_subject,validation_subject,train_subjects,validation_replaced,reason,n_train_windows,n_validation_windows,n_test_windows,train_min_class_windows,validation_min_class_windows,test_classes_present
+1,101,105,105,102;103;104;106;107;108,0,scheduled validation covers all classes,6176,1185,1076,167,62,11
+2,102,106,106,101;103;104;105;107;108,0,scheduled validation covers all classes,6247,1157,1033,247,55,11
+3,103,108,108,101;102;104;105;106;107,0,scheduled validation covers all classes,6502,1120,815,279,47,8
+4,104,101,101,102;103;105;106;107;108,0,scheduled validation covers all classes,6357,1076,1004,272,60,10
+5,105,108,108,101;102;103;104;106;107,0,scheduled validation covers all classes,6132,1120,1185,174,47,11
+6,106,105,105,101;102;103;104;107;108,0,scheduled validation covers all classes,6095,1185,1157,159,62,11
+7,107,101,101,102;103;104;105;106;108,0,scheduled validation covers all classes,6314,1076,1047,263,60,11
+8,108,106,106,101;102;103;104;105;107,0,scheduled validation covers all classes,6160,1157,1120,201,55,11
