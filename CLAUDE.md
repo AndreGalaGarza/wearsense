@@ -28,6 +28,10 @@ Member 2 is currently inactive. This section supersedes every Member 1/Member 2/
 - Scientific requirements, mandatory tests, data-quality and leakage controls, experimental procedures, release criteria and course requirements are unchanged. An unmet technical or scientific criterion still blocks; only unavailable teammate approval is deferred. The owner's explicit approval is still required wherever a human gate applies.
 - Member 2's understanding of the project, presentation participation and review of the final deliverables remain outstanding.
 
+### Superseding record (owner instruction, December 7, 2026)
+
+The override above is **no longer in force**. Member 2 has confirmed participation and asked to follow the original `PLAN.md` task ownership (as reported by the owner). Member 1 is the CNN lead. Do not implement Member 2 tasks (T19 LSTM, T22 selection/fit logs, T28–T32) or change Member 2 contributions without coordination. Shared files (`wearsense/models.py`, `wearsense/training.py`) need coordination. G5 and later joint gates need genuine approval from both students before primary training. Work already done under the override (including T11 and T15) stays recorded as such and is open to Member 2 review.
+
 ## Scientific invariants
 
 - Immutable PAMAP2 Protocol subjects 101–108, exclude 109. Original activity IDs `[1,2,3,4,5,6,7,12,13,16,17]` → `0..10`; excluded rows (including 0/24) are hard boundaries. Exactly 18 approved IMU channels in SPEC order; 200 original samples, stride 200, no padding or overlap. No crossing recording/person/label/gap boundaries. Positive timestamp increments ≤0.02 s + 1e-6 tolerance; reject NaN endpoints, >5 consecutive NaNs/channel, >36 NaNs/window or Inf; bounded interior interpolation using actual timestamps only.

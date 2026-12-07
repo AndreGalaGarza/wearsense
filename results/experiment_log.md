@@ -164,3 +164,10 @@ Updates the 2026-11-24 entries.
 - `tests/test_cli.py`: assertions that preflight is an unimplemented stub were replaced by assertions on its FAIL behavior, because T12 implemented the command. `run` and `analyze` refusals unchanged.
 - OPEN: SPEC §10.3 item 4 (neural smoke minibatch loss and gradient) cannot run before T18–T21; required before G5. The preflight manifest records code hashes but is not the freeze (T24–T25).
 - PENDING: owner review of G2–G4 evidence. DEFERRED (pending Member 2): split, preprocessing and metric cross-review.
+
+## 2026-12-07 — Team ownership restored (owner instruction)
+
+- Reported by Member 1: Member 2 confirmed participation, asked to follow original PLAN.md ownership and will implement the LSTM and other assigned tasks independently. No written statement from Member 2 is stored in the repository.
+- Supersedes the 2026-11-29 ownership and review override going forward. Joint approval is required again at G5.
+- For Member 2 to review: under the override, AI-assisted implementation already covered T11 and T15 (Member 2 owner in PLAN) and the shared T14, T16, T17. These are not Member 2 work and are not Member 2 approved.
+- Member 1 development branch: `member1/cnn`, from `main` at `b2356b7`.

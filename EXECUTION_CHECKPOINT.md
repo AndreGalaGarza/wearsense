@@ -19,3 +19,10 @@ Batch COMPLETE. Full suite: 474 passed, 0 failed (1227 s). Preflight manifest re
 Open: neural smoke-batch loss/gradient check (SPEC 10.3 item 4) needs T18–T21; owner review of G2–G4; Member 2 reviews deferred.
 
 Next action: T18 (CNN), only when the owner asks. Not started.
+
+## Batch 2 (2026-12-07): Member 1 work on branch `member1/cnn`
+
+Ownership: original PLAN.md. Do not implement T19, T22, T28–T32. No primary runs, no freeze.
+Planned: T18; T20 (Member 1 part); T21 (independent part); T24 (independent part); handoff doc.
+
+Next action: `wearsense/models.py` CNN + `tests/test_cnn.py`.
