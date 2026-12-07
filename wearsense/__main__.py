@@ -1,9 +1,8 @@
 """Public command entry point: ``python -m wearsense {preflight,run,analyze}``.
 
-T03 scaffold. Each action validates the frozen protocol and then refuses to do
-work it cannot yet perform. Nothing here reads raw data, fits a model, or
-writes a PASS or COMPLETE status, so a scaffold cannot be mistaken for a result.
-Every action exits nonzero (argparse usage errors also exit 2).
+Every action validates the frozen protocol first. ``preflight`` runs the data
+gates (T12) and never fits a model. ``run`` and ``analyze`` are not implemented:
+they exit nonzero so a scaffold cannot be mistaken for a result.
 """
 
 from __future__ import annotations
@@ -38,9 +37,18 @@ def cmd_preflight(args: argparse.Namespace) -> int:
     problem = _check_protocol(args.protocol)
     if problem is not None:
         return problem
-    return _refuse(
-        "preflight is not implemented yet (T03 scaffold). No data were read and no "
-        "PASS manifest was written. The data gates arrive in T04-T12.")
+    from wearsense.preflight import run_preflight  # numerical stack, loaded on demand
+
+    try:
+        _, folds, record = run_preflight(args.data_root, args.out, args.protocol)
+    except Exception as error:  # noqa: BLE001 - recorded in the FAIL manifest
+        return _refuse(f"preflight FAIL: {error}")
+    counts = record["counts"]
+    label = " (SYNTHETIC, NON-SCIENTIFIC)" if record["synthetic"] else ""
+    print(f"preflight PASS{label}: {counts['eligible_windows']} of "
+          f"{counts['candidate_windows']} candidate windows eligible, {len(folds)} folds; "
+          f"wrote {args.out / storage.PREFLIGHT_MANIFEST}")
+    return 0
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -82,16 +90,15 @@ def _add_common(parser: argparse.ArgumentParser, *, data: bool) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m wearsense",
-        description="WearSense command interface (SPEC §4.2). T03 scaffold: every "
-                    "action currently exits nonzero because it is not implemented.")
+        description="WearSense command interface (SPEC §4.2). preflight is "
+                    "implemented; run and analyze are not.")
     sub = parser.add_subparsers(dest="command", metavar="{preflight,run,analyze}",
                                 required=True)
 
     pre = sub.add_parser(
-        "preflight", help="check raw data and protocol gates; never trains (not yet implemented)",
-        description="Planned: verify the eight Protocol files, schema, windows and split "
-                    "coverage, then write preflight_manifest.json with PASS or FAIL. "
-                    "Currently exits 1 and writes nothing.")
+        "preflight", help="check raw data and protocol gates; never trains",
+        description="Verify the eight Protocol files, schema, windows and split "
+                    "coverage, then write OUT/preflight_manifest.json with PASS or FAIL.")
     _add_common(pre, data=True)
     pre.set_defaults(handler=cmd_preflight)
 

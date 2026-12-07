@@ -58,7 +58,7 @@ def test_unknown_option_is_a_usage_error() -> None:
     assert result.returncode == 2
 
 
-@pytest.mark.parametrize("args", [["preflight"], ["run"], ["analyze"]])
+@pytest.mark.parametrize("args", [["run"], ["analyze"]])
 def test_every_action_refuses_and_exits_nonzero(args: list[str], tmp_path: Path) -> None:
     result = _run(*args, "--out", str(tmp_path / "out"))
     assert result.returncode == 1
@@ -67,11 +67,12 @@ def test_every_action_refuses_and_exits_nonzero(args: list[str], tmp_path: Path)
     assert "COMPLETE" not in result.stdout + result.stderr
 
 
-def test_preflight_writes_nothing(tmp_path: Path) -> None:
+def test_preflight_on_missing_data_records_fail(tmp_path: Path) -> None:
     out = tmp_path / "out"
-    result = _run("preflight", "--out", str(out))
+    result = _run("preflight", "--data-root", str(tmp_path / "none"), "--out", str(out))
     assert result.returncode == 1
-    assert not out.exists(), "a preflight scaffold must not create result files"
+    assert "preflight FAIL" in result.stderr
+    assert storage.read_status(out / storage.PREFLIGHT_MANIFEST)["status"] == "FAIL"
 
 
 def test_run_refuses_when_no_preflight_manifest(tmp_path: Path) -> None:
@@ -123,7 +124,7 @@ def test_command_imports_no_numerical_or_training_stack(tmp_path: Path) -> None:
     code = (
         "import sys\n"
         "import wearsense.__main__ as m\n"
-        "rc = m.main(['preflight', '--out', sys.argv[1]])\n"
+        "rc = m.main(['analyze', '--out', sys.argv[1]])\n"
         "bad = [n for n in ('numpy', 'pandas', 'torch', 'sklearn', 'joblib', "
         "'matplotlib') if n in sys.modules]\n"
         "print(rc, bad)\n"
