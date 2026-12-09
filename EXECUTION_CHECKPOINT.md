@@ -54,3 +54,8 @@ Integrated suite: 570 passed, 0 failed (2026-12-08). Preflight PASS.
 Release `066cfe4`; watcher running in tmux `wearsense`; Windows keepalive `wsl.exe ... sleep 259200`. G5 not approved; no primary fit.
 Restart after reboot: `tmux new -d -s wearsense "$HOME/backups/wearsense/runs/bin/g5_watch_and_launch.sh 066cfe48a8f3f905016d0a5d3c4d233b92e42581"` and keep a WSL terminal open.
 After a COMPLETE run (from the main repo, `OUT=~/projects/wearsense-run/results`): `python -m wearsense.efficiency --out $OUT`, `python -m wearsense.attribution --out $OUT`, `python -m wearsense.reporting --out $OUT`.
+
+## PRIMARY TRAINING RUNNING (since 2026-12-08 22:12 EST)
+G5 approved verbally by both (experiment_log). Freeze/run ID `ff1a7a24e9cd4f56`, release `066cfe4`, tmux `wearsense`, run dir `~/projects/wearsense-run` (do not edit), mirror `~/backups/wearsense/runs/`.
+Status: `scripts/primary_status.sh`. Resume after a stop: `tmux new -d -s wearsense ~/backups/wearsense/runs/bin/launch_approved.sh` (supersedes the earlier restart command).
+Avoid heavy work on this laptop while it trains (recorded fit times).
