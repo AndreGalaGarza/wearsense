@@ -1,0 +1,58 @@
+{
+  "family": "cnn",
+  "final_steps": 32,
+  "convergence_passed": true,
+  "thresholds": {
+    "completeness_rel_error": {
+      "median_max": 0.05,
+      "p95_max": 0.25
+    },
+    "map_rel_l1_change": {
+      "median_max": 0.05,
+      "p95_max": 0.2
+    },
+    "profile_pearson_r": {
+      "median_min": 0.99,
+      "p05_min": 0.9
+    },
+    "class_mean_profile_rel_l1_change": {
+      "median_max": 0.03,
+      "max_max": 0.1
+    }
+  },
+  "subset_rule": "<= 8 windows per class per fold at evenly spaced ranks in window order",
+  "history": [
+    {
+      "family": "cnn",
+      "steps": 32,
+      "compared_with": 64,
+      "n_windows": 672,
+      "stats": {
+        "completeness_rel_error": {
+          "median": 0.002385735628195107,
+          "p95": 0.01329459846019744
+        },
+        "map_rel_l1_change": {
+          "median": 0.0018104120390489697,
+          "p95": 0.005407411279156799
+        },
+        "profile_pearson_r": {
+          "median": 0.9999961853027344,
+          "p05": 0.999972152709961
+        },
+        "class_mean_profile_rel_l1_change": {
+          "median": 0.0010011638514697552,
+          "max": 0.005360724404454231
+        }
+      },
+      "checks": {
+        "completeness_rel_error": true,
+        "map_rel_l1_change": true,
+        "profile_pearson_r": true,
+        "class_mean_profile_rel_l1_change": true
+      },
+      "passed": true
+    }
+  ],
+  "median_completeness_abs_error_all_windows": 0.010130557231605053
+}

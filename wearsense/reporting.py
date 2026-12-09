@@ -95,6 +95,45 @@ def validation_f1_curves(out_dir: Path, family: str) -> Path:
     return target
 
 
+def ig_heatmaps(out_dir: Path) -> Path:
+    """Channel x true-class heatmaps of Integrated Gradients, one panel per network.
+
+    Per fold and class the 18 mean-|attribution| values are divided by their sum (so each
+    column is a share of that class's total and the two networks' logit scales do not
+    matter), then averaged over the folds whose test subject has that class. Exploratory,
+    noncausal; not comparable with RF permutation importance. Same ordering and colour scale.
+    """
+    import numpy as np
+    out = Path(out_dir)
+    figure = Figure(figsize=(13, 6.5), layout="constrained")
+    axes = figure.subplots(1, 2, sharey=True)
+    image = None
+    for axis, family in zip(axes, ("cnn", "lstm")):
+        rows = _rows(out / "interpretability" / f"{family}_integrated_gradients.csv")
+        channels = list(dict.fromkeys(r["channel"] for r in rows))
+        grid = np.zeros((len(channels), 11))
+        for class_id in range(11):
+            shares = []
+            for fold in sorted({int(r["fold"]) for r in rows}):
+                part = {r["channel"]: float(r["mean_abs_attribution"]) for r in rows
+                        if int(r["fold"]) == fold and int(r["class_id"]) == class_id}
+                if part:
+                    total = sum(part.values())
+                    shares.append([part[c] / total for c in channels])
+            grid[:, class_id] = np.mean(shares, axis=0)
+        image = axis.imshow(grid, aspect="auto", cmap="viridis", vmin=0, vmax=0.25)
+        axis.set_xticks(range(11), [str(i) for i in range(11)])
+        axis.set_xlabel("True class (0-10, SPEC order)")
+        axis.set_title(f"{family.upper()}: mean share of |attribution|")
+        axis.set_yticks(range(len(channels)), channels)
+    figure.colorbar(image, ax=axes, label="Share of class total (mean over folds)")
+    figure.suptitle("Integrated Gradients (exploratory, noncausal): selected networks, "
+                    "all held-out windows")
+    target = out / "plots" / "integrated_gradients_heatmaps.png"
+    figure.savefig(target, dpi=200)
+    return target
+
+
 def efficiency_figure(out_dir: Path) -> Path:
     out = Path(out_dir)
     rows = _rows(out / "efficiency" / "efficiency.csv")
@@ -123,6 +162,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     written = [learning_curves(args.out, family) for family in ("cnn", "lstm")]
     written += [validation_f1_curves(args.out, family) for family in ("cnn", "lstm")]
+    if all((args.out / "interpretability" / f"{f}_integrated_gradients.csv").is_file()
+           for f in ("cnn", "lstm")):
+        written.append(ig_heatmaps(args.out))
     if (args.out / "efficiency" / "efficiency.csv").is_file():
         written.append(efficiency_figure(args.out))
     print(*written, sep="\n")

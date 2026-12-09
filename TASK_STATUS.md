@@ -6756,3 +6756,8 @@ Corrects the "settings not agreed" wording above; see `results/experiment_log.md
 # Addendum 2026-12-09 (fifth): Member 2 written confirmation received (via Member 1)
 
 Verbatim text and scope: `results/experiment_log.md` ("Member 2 written confirmation received"). It satisfies the requirement for Member 2's written confirmation of the 2026-12-08 launch approval (replaces "not received" above). It confirms approval and the IG protocol agreement only. It does not complete or verify any task, review or gate (G6-G9, T29-T32, `analyze`, runner and T33 reviews remain open). Off-laptop backup: still **not established**.
+
+## 2026-12-09 pause checkpoint (Member 1 Phase 2)
+- CNN IG + convergence: COMPLETE (PASS at 32 steps). LSTM IG: IN PROGRESS/BLOCKED on convergence failure through 256 vs 512 steps (see experiment_log "PAUSE checkpoint"); no LSTM table. IG heatmap and provenance JSON: code written, NOT run/tested.
+- T33: numbers complete (24 selected models, 72 fits); added `results/efficiency/summary_by_family.csv`; Member 2 timing-denominator review still pending; within-model timing spread up to 2.8x (noise on a shared laptop).
+- T35: existing audit/clean-clone evidence reused; README not yet updated; final recheck after IG code NOT done. Loss curves: verified (`scripts/verify_loss_curves.py` PASS), validation-F1 curves added.

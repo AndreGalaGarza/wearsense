@@ -1,0 +1,149 @@
+{
+ "status": "INCOMPLETE: LSTM convergence NOT achieved up to 256 vs 512 steps; all-window LSTM IG run was stopped before starting/finishing (no LSTM attribution table exists). Derived from lstm_ig_convergence_windows.csv; thresholds unchanged.",
+ "thresholds": {
+  "completeness_rel_error": {
+   "median_max": 0.05,
+   "p95_max": 0.25
+  },
+  "map_rel_l1_change": {
+   "median_max": 0.05,
+   "p95_max": 0.2
+  },
+  "profile_pearson_r": {
+   "median_min": 0.99,
+   "p05_min": 0.9
+  },
+  "class_mean_profile_rel_l1_change": {
+   "median_max": 0.03,
+   "max_max": 0.1
+  }
+ },
+ "per_steps": {
+  "32": {
+   "n_windows": 672,
+   "completeness_rel_error": {
+    "median": 0.5103582143783569,
+    "p95": 4.340967607498155,
+    "max": 152.54095458984375,
+    "pass": false
+   },
+   "map_rel_l1_change": {
+    "median": 0.20886050909757614,
+    "p95": 2.7973713278770225,
+    "max": 217.3348388671875,
+    "pass": false
+   },
+   "profile_pearson_r": {
+    "median": 0.989297091960907,
+    "p05": 0.6768527030944824,
+    "pass": false
+   },
+   "frac_completeness_rel_error_gt_0.25": 0.6800595238095238,
+   "median_completeness_by_fold": {
+    "1": 0.45450881123542786,
+    "2": 0.5533679723739624,
+    "3": 0.1769067496061325,
+    "4": 0.8108383119106293,
+    "5": 0.3801080733537674,
+    "6": 0.5095119029283524,
+    "7": 0.4446467310190201,
+    "8": 0.7949931919574738
+   }
+  },
+  "64": {
+   "n_windows": 672,
+   "completeness_rel_error": {
+    "median": 0.4495501071214676,
+    "p95": 3.490609359741207,
+    "max": 122.06197357177734,
+    "pass": false
+   },
+   "map_rel_l1_change": {
+    "median": 0.18475402146577835,
+    "p95": 1.9027081310749037,
+    "max": 123.58855438232422,
+    "pass": false
+   },
+   "profile_pearson_r": {
+    "median": 0.992270439863205,
+    "p05": 0.7350895345211029,
+    "pass": false
+   },
+   "frac_completeness_rel_error_gt_0.25": 0.6369047619047619,
+   "median_completeness_by_fold": {
+    "1": 0.40182437002658844,
+    "2": 0.3961627930402756,
+    "3": 0.10499550774693489,
+    "4": 0.7106607556343079,
+    "5": 0.36236047744750977,
+    "6": 0.3881906569004059,
+    "7": 0.35681024193763733,
+    "8": 0.7833885550498962
+   }
+  },
+  "128": {
+   "n_windows": 672,
+   "completeness_rel_error": {
+    "median": 0.35138924419879913,
+    "p95": 3.1966917276382443,
+    "max": 64.07644653320312,
+    "pass": false
+   },
+   "map_rel_l1_change": {
+    "median": 0.13954836875200272,
+    "p95": 1.6285952210426324,
+    "max": 28.065088272094727,
+    "pass": false
+   },
+   "profile_pearson_r": {
+    "median": 0.9960097968578339,
+    "p05": 0.7620556950569153,
+    "pass": false
+   },
+   "frac_completeness_rel_error_gt_0.25": 0.5610119047619048,
+   "median_completeness_by_fold": {
+    "1": 0.2868580222129822,
+    "2": 0.26908840239048004,
+    "3": 0.1473185047507286,
+    "4": 0.38297218084335327,
+    "5": 0.3294904828071594,
+    "6": 0.2881031036376953,
+    "7": 0.16008338332176208,
+    "8": 0.8651129603385925
+   }
+  },
+  "256": {
+   "n_windows": 672,
+   "completeness_rel_error": {
+    "median": 0.3013427406549454,
+    "p95": 2.3337892174720762,
+    "max": 53.94607162475586,
+    "pass": false
+   },
+   "map_rel_l1_change": {
+    "median": 0.09810446575284004,
+    "p95": 1.4629057466983793,
+    "max": 40.56474304199219,
+    "pass": false
+   },
+   "profile_pearson_r": {
+    "median": 0.9977300763130188,
+    "p05": 0.7691151142120362,
+    "pass": false
+   },
+   "frac_completeness_rel_error_gt_0.25": 0.5372023809523809,
+   "median_completeness_by_fold": {
+    "1": 0.20015640556812286,
+    "2": 0.2823646366596222,
+    "3": 0.019236895255744457,
+    "4": 0.5609500110149384,
+    "5": 0.2922312766313553,
+    "6": 0.2564768046140671,
+    "7": 0.07801113650202751,
+    "8": 0.5607666671276093
+   }
+  }
+ },
+ "note": "Class-mean profile stability (4th criterion) was computed in-process only; not recoverable from this CSV.",
+ "recommended_next": "Diagnose before spending more compute: completeness error does not shrink with steps (median rel. error 0.51->0.30 over 32->256), pointing to non-smooth/saturating LSTM gates or a path where F(x)-F(0) is small, not just coarse quadrature. Check per-window error vs |F(x)-F(0)| and absolute error; consider whether the relative-error denominator floor (1.0) is the issue or the LSTM needs a different, pre-declared diagnostic. Any criterion change must be recorded as a protocol amendment BEFORE rerun and approved by both students; do not relax thresholds to obtain a pass."
+}

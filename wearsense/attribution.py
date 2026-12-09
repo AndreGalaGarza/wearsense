@@ -226,6 +226,31 @@ def run_family(family, data_root, out_dir, run_root, protocol_path, start_steps=
     return final
 
 
+def write_provenance(out_dir: Path, run_root: Path, protocol_path: Path) -> Path:
+    """Record what the IG outputs were computed from (hashes of model, scaler, protocol)."""
+    run_root = Path(run_root)
+    manifest = json.loads((run_root / "manifest.json").read_text(encoding="utf-8"))
+    run_dir = run_root / manifest["run_directory"]
+    protocol = load_protocol(protocol_path)
+    models = {}
+    for family in ("cnn", "lstm"):
+        for fold in range(1, 9):
+            unit = json.loads((run_dir / "units" / f"fold{fold}_{family}.json").read_text())
+            models[f"fold{fold}_{family}"] = {
+                "candidate": unit["selected"], "model_sha256": unit["model_sha256"],
+                "file_sha256_verified": storage.file_sha256(run_dir / unit["model_path"])
+                == unit["model_sha256"]}
+    record = {"run_id": manifest["run_id"], "protocol_sha256": storage.file_sha256(protocol_path),
+              "torch": torch.__version__, "torch_threads": 2, "device": "cpu",
+              "convergence": {f: json.loads((Path(out_dir) / "interpretability" /
+                                             f"{f}_ig_convergence.json").read_text())["final_steps"]
+                              for f in ("cnn", "lstm")},
+              "models": models, "protocol_version": protocol.get("protocol_version")}
+    target = Path(out_dir) / "interpretability" / "ig_provenance.json"
+    storage.write_json_atomic(target, record)
+    return target
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m wearsense.attribution")
     parser.add_argument("--family", choices=("cnn", "lstm", "both"), default="both")
@@ -234,7 +259,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-root", type=Path, default=None,
                         help="directory holding manifest.json and the run (default: --out)")
     parser.add_argument("--protocol", type=Path, default=Path("configs/protocol.json"))
+    parser.add_argument("--provenance-only", action="store_true")
     args = parser.parse_args(argv)
+    if args.provenance_only:
+        print(write_provenance(args.out, args.run_root or args.out, args.protocol))
+        return 0
     for family in (("cnn", "lstm") if args.family == "both" else (args.family,)):
         result = run_family(family, args.data_root, args.out, args.run_root or args.out, args.protocol)
         print(json.dumps({k: result[k] for k in ("family", "final_steps", "convergence_passed")}))
