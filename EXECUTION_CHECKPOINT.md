@@ -68,3 +68,5 @@ Share files: `~/backups/wearsense/share/` (RF models archive, code ZIP). Snapsho
 G5, T22 and supplementary IG (CNN and LSTM) approved by both (Dec 9, reported by Member 1). See `REMAINING_WORK.md`. No new training or attribution run in this step.
 
 ## 2026-12-09: ownership agreement recorded (documentation only). Next steps per `REMAINING_WORK.md`.
+
+## 2026-12-09: numerical IG protocol approval recorded (documentation only); LSTM IG and convergence checks not yet implemented.

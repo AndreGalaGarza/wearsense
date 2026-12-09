@@ -322,3 +322,25 @@ Recorded by Claude Code from Member 1's message on 2026-12-09. No separate writt
 **Discrepancy to resolve (not decided here):** the message above refers to a "previously jointly approved" numerical IG protocol. The repository's 2026-12-09 record shows approval of the **scope** only. The CNN settings exist as implemented (all test windows, true-class logit, zero baseline, 32 midpoint steps, per-channel mean absolute attribution) and the LSTM settings are a proposed default, with two open points: the convergence check and the attribution target. Until the students identify where the numerical protocol was agreed, the implemented CNN settings plus the proposed LSTM default stand as the working protocol, and the open points stay open.
 
 **Earlier tasks not covered by this agreement (still required, nothing reopened):** T33 efficiency (computed; Member 2 review of timing denominators pending); G6, G7, G8 and G9 sign-offs; Member 2's review of the T23/T25 runner and Member 1's review of T29/T30-T32 outputs, both per the PLAN cross-review; T36-T38 review gates; official-requirement check against the Canvas instructions on 2026-12-11.
+
+## 2026-12-09 — CORRECTION: numerical Integrated Gradients protocol approved (communicated by Member 1 for both students)
+
+Corrects the earlier entries of 2026-12-09 ("IG settings: what exists and what is NOT yet agreed" and "Discrepancy to resolve"), which stay in place as the historical record. Member 1 later on 2026-12-09 stated that both students explicitly approved the complete numerical protocol on 2026-12-09. Recorded by Claude Code from that statement; **no direct statement from Member 2 exists in the repository**, and the approval is dated 2026-12-09 (after training), not earlier. The discrepancy is closed: the earlier remark that the repository showed scope-only approval described the repository at that time.
+
+**Approved protocol (supplementary, exploratory, noncausal):**
+1. Both CNN and LSTM; all eight selected checkpoints per architecture.
+2. All held-out test windows of each fold (deterministic; no sampling).
+3. Target: the true-class pre-softmax logit.
+4. Baseline: zeros in standardized (fold-scaled) input space.
+5. 32 integration steps initially.
+6. Convergence check: 32 versus 64 steps on a deterministic, representative subset.
+7. Scientifically justified numerical completeness and attribution-stability diagnostics; raise the step count if material convergence problems appear.
+8. Consistent aggregation and visualization across both architectures.
+9. Reuse existing valid CNN results (the 32-step run in `results/interpretability/`, completeness error median 0.010, maximum 0.055).
+10. No additional primary training unless a verified defect requires it; no influence on model selection, tuning or sensors; not comparable with RF permutation importance.
+
+Target choice and convergence protocol are **no longer pending approval**. Details delegated to implementation, to be fixed in code and recorded before any run: the definition of the "representative subset" (must be deterministic), the stability metrics and thresholds, and the aggregation formula (the CNN summary is the mean absolute attribution per channel, summed over time, per fold and true class).
+
+**Status (approval is not implementation or verification):** CNN 32-step results exist; their convergence check against 64 steps has **not** been run, so they are not yet confirmed valid under the approved protocol. LSTM IG: not implemented, not run. Convergence and stability diagnostics: not implemented.
+
+**Still outstanding (verification, not methodology):** Member 2's T29 audit, T30-T32, `analyze`; Member 2's review of `runner.py` and the T33 timing; G6-G9 sign-offs by both; Member 2's written confirmation of the 2026-12-08 launch; instructor repository access; off-laptop backup; report, slides and AI-use disclosure; Canvas submission.

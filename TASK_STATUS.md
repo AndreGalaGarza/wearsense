@@ -6748,3 +6748,7 @@ Actual evidence is in `results/experiment_log.md`. Nothing below is a signature.
 - Assigned (not completed): Member 2 owns T29 audit, T30, T31, T32 and the `analyze` command including its verification. Member 1 owns RF-file delivery, T34 remaining figures, CNN and LSTM IG, T35 except `analyze`, and T33. This supersedes the PLAN assignment of `analyze` (T35 "Member 1 drives") and of T32 ("Shared RF").
 - Still open and not covered by the agreement: T33 review, G6-G9, runner review, T36-T38.
 - Member 2 written confirmation of the 2026-12-08 launch: **not received**. Off-laptop backup: **not established**.
+
+# Addendum 2026-12-09 (fourth): numerical IG protocol approved (communicated by Member 1 for both)
+
+Corrects the "settings not agreed" wording above; see `results/experiment_log.md` ("CORRECTION"). Approved 2026-12-09, no direct statement from Member 2 in the repo. Approval only: CNN IG 32-step results exist but the 32-versus-64 convergence check is not run; LSTM IG not implemented; diagnostics not implemented. G6-G9, T29 (Member 2), T33 review and the other reviews remain outstanding.

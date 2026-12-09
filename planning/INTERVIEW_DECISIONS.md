@@ -393,3 +393,5 @@ Wrist-only sensor ablation; Integrated Gradients; more class sets; alternative w
 ## Addendum 2026-12-09 (appended; earlier decisions D01-D29 unchanged)
 
 Division of responsibilities for the post-training work was communicated by Member 1 on behalf of both students. Full text and open items: `results/experiment_log.md`, section "Final division of responsibilities and sequence". It changes ownership of T32 (now Member 2) and of the `analyze` command (now Member 2). It changes no scientific decision.
+
+**Addendum 2026-12-09 (second):** the numerical Integrated Gradients protocol (CNN and LSTM, all test windows, true-class logit, zero baseline in standardized space, 32 steps with a 32-versus-64 convergence check) was approved by both students on 2026-12-09, as communicated by Member 1. Text: `results/experiment_log.md`, section "CORRECTION". It affects no primary-study decision.

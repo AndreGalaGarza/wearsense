@@ -16,8 +16,10 @@ Deadline: Fri 2026-12-11, 3:30 PM Eastern. Primary run `ff1a7a24e9cd4f56` is COM
 - [ ] **M2** `analyze` command and its verification (moved from Member 1)
 
 ## Supplementary Integrated Gradients (approved scope, both networks; exploratory)
-- [x] CNN IG implemented and run (`wearsense/attribution.py`, `results/interpretability/`), settings not yet jointly agreed
-- [ ] **M1+M2** Agree/locate one attribution protocol for CNN **and** LSTM (baseline, target, steps, convergence check, aggregation)
+- [x] CNN IG implemented and run at 32 steps (`wearsense/attribution.py`, `results/interpretability/`); **numerical protocol approved by both 2026-12-09**; convergence check (32 vs 64 steps) not yet run
+- [x] Numerical IG protocol approved (CNN and LSTM; see `results/experiment_log.md` "CORRECTION"). Approval only, not implementation
+- [ ] **M1** Fix in code, then record, the delegated details: deterministic representative subset for 32 vs 64 steps, stability metrics and thresholds, aggregation formula
+- [ ] **M1** Convergence check (32 vs 64) for CNN and LSTM; raise steps if material problems
 - [ ] **M1** Generalize `attribution.py` to the LSTM and add tests (LSTM gradients need train-mode-off cuDNN-free CPU run; check completeness)
 - [ ] **M1** Run LSTM IG on the 8 selected LSTM checkpoints; rerun CNN only if the agreed protocol differs
 - [ ] **M1** IG figures for both networks (channel x class heatmap per network; no side-by-side numeric comparison with RF importance)

@@ -19,3 +19,6 @@ For T32 you only need the 8 RF files: `rf-models-ff1a7a24e9cd4f56.tar.gz` (29 MB
 
 ## Ownership agreed 2026-12-09 (Member 1 on behalf of both; see `results/experiment_log.md`)
 Yours: T29 audit, T30, T31, T32, and the **`analyze` command with its verification** (moved from Member 1). Member 1: RF file delivery, T34 figures, CNN and LSTM IG, T35 excluding `analyze`, T33. Both: report, slides, AI-use disclosure. Still wanted from you: written confirmation of the 2026-12-08 launch approval. Checklist: `REMAINING_WORK.md`.
+
+## Correction 2026-12-09 (later): IG numerical protocol approved
+Member 1 reports that both of you approved the complete numerical IG protocol on 2026-12-09 (target = true-class logit, zero baseline, 32 steps with a 32-versus-64 convergence check, all windows, both networks). It is recorded in `results/experiment_log.md` ("CORRECTION"). This replaces the earlier "settings still need to be agreed" lines above. Not yet done: LSTM IG, the convergence check, the diagnostics. No direct statement from you is in the repo.
