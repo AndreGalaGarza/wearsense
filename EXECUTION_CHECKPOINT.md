@@ -59,3 +59,7 @@ After a COMPLETE run (from the main repo, `OUT=~/projects/wearsense-run/results`
 G5 approved verbally by both (experiment_log). Freeze/run ID `ff1a7a24e9cd4f56`, release `066cfe4`, tmux `wearsense`, run dir `~/projects/wearsense-run` (do not edit), mirror `~/backups/wearsense/runs/`.
 Status: `scripts/primary_status.sh`. Resume after a stop: `tmux new -d -s wearsense ~/backups/wearsense/runs/bin/launch_approved.sh` (supersedes the earlier restart command).
 Avoid heavy work on this laptop while it trains (recorded fit times).
+
+## 2026-12-09 afternoon
+Run `ff1a7a24e9cd4f56` COMPLETE and audited (Member 1 side PASS). Done: T29 Member 1 part, T33, supplementary IG, loss-curve/efficiency figures, docs reconciled, ZIP script, handoff `HANDOFF_POSTRUN_MEMBER2.md`. Waiting on Member 2: T29 audit, T30-T32, `analyze`, IG agreement, G5 written confirmation. Students: T36-T38.
+Share files: `~/backups/wearsense/share/` (RF models archive, code ZIP). Snapshots: `~/backups/wearsense/2026*`.

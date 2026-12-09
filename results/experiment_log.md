@@ -282,3 +282,7 @@ Runner exit 0 at 00:27 EST. manifest.json: COMPLETE, 72 fits, 24 selected, no pr
 - Supplementary CNN Integrated Gradients (`results/interpretability/`): rule fixed in `wearsense/attribution.py` before running (all test windows, true-class logit, zero baseline in normalized space, 32 steps). Median completeness error 0.010, maximum 0.055 (per-window absolute, summed attribution). Attribution is not causal importance. **Not agreed by Member 2.**
 - T34 partial: loss curves for selected CNN and LSTM and an efficiency figure in `results/plots/`. Performance, confusion, paired and importance figures wait for T30-T32 (Member 2).
 - Snapshot `~/backups/wearsense/20261209T154920Z` (repo bundle, worktree, run results with models; restore diffed).
+
+## 2026-12-09 — Clean-clone reproducibility check (T35, partial; Member 1 side)
+
+Fresh clone of `integration/primary` at `aa4b946`, new virtualenv from `requirements.txt` (system **Python 3.11.9**, not the pinned-tested 3.11.18: a deviation), real-data `preflight` PASS (8,437 of 9,414), `pytest`: 579 passed, 2 failed. Both failures (`test_raw_data_is_git_ignored`, `test_writing_under_raw_data_tree_is_refused`) came from my setup, which symlinked `data/`; both pass with a real `data/` directory. Log: `results/audit/clean_env_check_aa4b946.log`. Not done: `analyze` from frozen logs (not implemented; T30-T32), independent run by Member 2, tamper tests on the real run.

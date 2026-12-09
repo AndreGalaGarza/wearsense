@@ -1,0 +1,8 @@
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /tmp/claude-1002/s/895454606553/scratchpad/clean/v/bin/python3 -m pip install --upgrade pip
+Python 3.11.9
+preflight PASS: 8437 of 9414 candidate windows eligible, 8 folds; wrote results/preflight_manifest.json
+FAILED tests/test_environment.py::test_raw_data_is_git_ignored - AssertionErr...
+FAILED tests/test_synthetic_fixtures.py::test_writing_under_raw_data_tree_is_refused
+2 failed, 579 passed in 1089.80s (0:18:09)
+aa4b946
