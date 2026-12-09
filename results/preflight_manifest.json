@@ -113,7 +113,7 @@
     "data.py": "c6284f087ae7cbdb4071a6c7d62e636dfe1632883075634dcb859ad6c28b03ad",
     "evaluation.py": "2dcbf961823969ceb73ec2eb7c4df660363fb3c07ae9e125532de28a09365d46",
     "features.py": "356fa2dba82787d2d138513858ff553c583733d751776eb6e12b895fa9d18107",
-    "models.py": "516aea579528167087858be18becad2d45a570930272f8fa6c1d95bff6c2dff0",
+    "models.py": "857330e974cccf65d8f3383a81058afb0888992a974174c26df7f4e240f39547",
     "normalization.py": "1bdeceab869a279b4b49c640b0345d338746a96902dcc86fd5bba7c3ae91b684",
     "preflight.py": "e71b65028f1510fb960e16022cd351a06eb0c27bec2f6efa3d6bf6acd04e06c8",
     "preprocessing.py": "3c8da0bffae68b70c1c026bccb4f75ec364afb3bc4a73c1624964e98f03547a7",
@@ -129,7 +129,7 @@
     "eligible_windows": 8437,
     "rejected_windows": 977
   },
-  "created_utc": "2026-12-07T19:09:40+00:00",
+  "created_utc": "2026-12-08T14:18:05+00:00",
   "data_root": "data/PAMAP2_Dataset",
   "environment": {
     "joblib": "1.6.0",

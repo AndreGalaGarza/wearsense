@@ -41,3 +41,6 @@ models/
 # IDE settings
 .vscode/
 .idea/
+
+# macOS Finder metadata
+.DS_Store
