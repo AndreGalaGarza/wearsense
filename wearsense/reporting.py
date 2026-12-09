@@ -63,6 +63,38 @@ def learning_curves(out_dir: Path, family: str) -> Path:
     return target
 
 
+def validation_f1_curves(out_dir: Path, family: str) -> Path:
+    """Validation macro-F1 per epoch of each fold's selected network (SPEC: loss AND F1 curves)."""
+    out = Path(out_dir)
+    epochs = _rows(out / "neural_epochs.csv")
+    chosen = {int(r["fold"]): r for r in _rows(out / "selection.csv")
+              if r["family"] == family and r["selected"] == "True"}
+    figure = Figure(figsize=(14, 6.5), layout="constrained")
+    axes = figure.subplots(2, 4, sharex=True, sharey=True).ravel()
+    for axis, fold in zip(axes, range(1, 9)):
+        if fold not in chosen:
+            axis.set_title(f"Fold {fold}: not available")
+            continue
+        candidate = chosen[fold]["candidate_id"]
+        history = [r for r in epochs if int(r["fold"]) == fold and r["candidate_id"] == candidate]
+        axis.plot([int(r["epoch"]) for r in history],
+                  [float(r["validation_macro_f1"]) for r in history], color="#009E73")
+        axis.axvline(int(chosen[fold]["best_epoch"]), color="0.5", linewidth=1, linestyle=":",
+                     label="Kept epoch")
+        axis.set_title(f"Fold {fold}: {candidate}")
+        axis.set_ylim(0, 1)
+    for axis in axes[4:]:
+        axis.set_xlabel("Epoch")
+    for axis in axes[::4]:
+        axis.set_ylabel("Validation macro-F1")
+    axes[0].legend(frameon=False)
+    figure.suptitle(f"Selected {family.upper()}: validation macro-F1 (validation subject only)"
+                    + _label(_rows(out / "training_runs.csv")))
+    target = out / "plots" / f"validation_f1_curves_{family}.png"
+    figure.savefig(target, dpi=200)
+    return target
+
+
 def efficiency_figure(out_dir: Path) -> Path:
     out = Path(out_dir)
     rows = _rows(out / "efficiency" / "efficiency.csv")
@@ -90,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args(argv)
     written = [learning_curves(args.out, family) for family in ("cnn", "lstm")]
+    written += [validation_f1_curves(args.out, family) for family in ("cnn", "lstm")]
     if (args.out / "efficiency" / "efficiency.csv").is_file():
         written.append(efficiency_figure(args.out))
     print(*written, sep="\n")
