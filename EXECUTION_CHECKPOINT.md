@@ -35,3 +35,8 @@ Planned: T18; T20 (Member 1 part); T21 (independent part); T24 (independent part
 | T23, T25 | blocked on T19, T22 |
 
 Handoff: `HANDOFF_MEMBER2.md`. Batch 2 COMPLETE: full suite 506 passed. Next action: wait for Member 2 T19/T22 branch, then integrate (T23, T25).
+
+## Batch 3 (2026-12-08, branch `integration/primary`)
+
+Teammate T19/T22/reviews integrated (fast-forward from `member2/lstm` 478fb6c). G5 NOT approved. No primary fits.
+Next: runner (`wearsense/runner.py`: T23 rehearsal, T25), freeze/launch tooling, full suite, preflight, approval request.

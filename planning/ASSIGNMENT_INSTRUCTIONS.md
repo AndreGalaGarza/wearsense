@@ -20,6 +20,12 @@ The professor has explicitly stated that AI may be used on this project, provide
 
 This extends the permission above beyond AI-generated code for WearSense. It does not cover other assignments or waive disclosure requirements.
 
+### Decisions of December 8, 2026
+
+*Reported by Member 1 after speaking with the professor.*
+
+AI-generated implementation and figure-generation code are permitted if the students understand and can explain the work. Direct neural-network interpretability is preferred. Using 11 rather than 12 activity classes and omitting the optional sensor comparison are acceptable. Linking to the original UCI dataset instead of including it is acceptable; include the GitHub repository link in the submission. The proposal was received and approved. No answer was given about a contingency if not all primary fits finish. Nothing here authorizes AI-written report prose or presentation content.
+
 ## Deliverables
 
 Submit your final report (PDF) file, your presentation slides, an optional supplementary PDF, and a compressed ZIP folder of any code and data that you used. Large data files (> 1 GB) should be excluded from the ZIP folder, and instead you should provide a link in your report to a repository of your choosing (e.g., Google Drive, Dropbox). All files will be submitted on Canvas.

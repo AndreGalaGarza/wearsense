@@ -62,15 +62,21 @@ def seed_everything(seed: int) -> dict[str, object]:
     Also sets PyTorch to one CPU thread. With two threads the oneDNN convolution
     backward gave different weights on identical seeded runs (observed
     2026-12-07, torch 2.15.0+cpu); one thread gave identical runs.
+
+    It also flushes denormal floats (magnitude below about 1.2e-38) to zero.
+    Without this, LSTM training on this CPU was about 15 times slower
+    (observed 2026-12-08, random data).
     """
     torch.set_num_threads(NEURAL_THREADS)
+    flush = torch.set_flush_denormal(True)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     # warn_only: an operation without a deterministic kernel warns, never silently.
     torch.use_deterministic_algorithms(True, warn_only=True)
     return {"seed": seed, "device": "cpu", "deterministic_algorithms": "warn_only",
-            "torch_threads": torch.get_num_threads(), "torch": torch.__version__,
+            "torch_threads": torch.get_num_threads(), "flush_denormal": bool(flush),
+            "torch": torch.__version__,
             "numpy": np.__version__, "python": platform.python_version(),
             "machine": platform.machine()}
 

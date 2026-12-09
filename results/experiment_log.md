@@ -228,3 +228,20 @@ Updates the 2026-11-24 entries.
 - Evidence (pinned container): without data, 9 passed, 1 skipped (real-data test); with real data, **10 passed** (299 s). Three deliberately broken copies of `training.py` (evaluation in train mode, no PyTorch seed, step before clip) failed 4, 3 and 1 tests; the unchanged copy passed. `wearsense/training.py` and `wearsense/models.py` unchanged.
 - Hashes: `tests/test_lstm_training.py` `2fc9a06d869130833876038e78bc34f9302cefd6ddf0332c949e52996d5fb874`; reviewed `wearsense/training.py` `045d057532f42a96b38f7d4d58003074260669c90d1e06cd3c754ceabc7664f9`, `tests/test_training.py` `ba8ddc411d923c1b4ac5d8c06119c1d10c456f251dbfe284a0fb37a922bfc760`, `tests/test_loss_seed.py` `8f9c0fd0feef5929d2dc6494d7ccf7ec266c44dcfdc861e50921110e8827a300`; `wearsense/models.py` `857330e9…` (T19, unchanged).
 - T22 conditions: the Member 2 T20/T21 reviews are now done. Member 1's T22 review is still PENDING. Not a G5 sign-off.
+
+## 2026-12-08 — Integration and pre-freeze engineering (Claude Code for Member 1, branch `integration/primary`)
+
+- `integration/primary` created from `member2/lstm` at `478fb6c` (contains `member1/cnn` `d7a17f3`). Member branches and PR #1 left unchanged. This is not Member 1's T22 review.
+- ENGINEERING CONVENTION (needs both students' acceptance at G5): `seed_everything` now calls `torch.set_flush_denormal(True)`. Random-data timing, 1 thread: LSTM-128 about 2.0 s per 64-window batch without and 0.13 s with it; LSTM-64 0.56 vs 0.046 s; LSTM-32 0.18 vs 0.016 s. Only values below the float32 normal range are affected. Changes `training.py` after Member 2's T20/T21 review hash.
+
+## 2026-12-08 — Instructor decisions (reported by Member 1 from a conversation with the professor)
+
+1. AI-generated implementation and figure-generation code are permitted if the students understand and can explain the work.
+2. Direct neural-network interpretability is preferred.
+3. 11 instead of 12 activity classes is acceptable.
+4. Omitting the optional sensor comparison is acceptable.
+5. Linking to the original UCI dataset instead of including it is acceptable; include the GitHub repository link in the submission.
+6. The original proposal was received and approved.
+7. No answer was given about a contingency if all primary fits cannot be completed.
+
+Not covered: AI-written report prose or slides, and disclosure format.
