@@ -6737,3 +6737,8 @@ Actual evidence is in `results/experiment_log.md`. Nothing below is a signature.
 - T23/T25 runner (`wearsense/runner.py`): not line-by-line reviewed by either student.
 - T26-T28: run `ff1a7a24e9cd4f56` COMPLETE (72 fits, 24 selected). T29: Member 1 audit PASS; **Member 2 independent audit PENDING; G6 not recorded.**
 - T33 computed, review PENDING (Member 2 reviews timing denominators). T34: loss-curve and efficiency figures only. T30-T32, T35 (analyze), T36-T38: open.
+
+# Addendum 2026-12-09 (second, written by Claude Code from Member 1's report)
+
+- **G5, T22, supplementary IG for CNN and LSTM: confirmed and approved by both students on 2026-12-09** (reported by Member 1; no written record from Member 2 in the repo). This is a later, separate confirmation; the run was launched under the 2026-12-08 verbal approval above.
+- Approval is not completion. IG for CNN: implemented and run (before approval). IG for LSTM: **not implemented, not run.** T22 review artifact: none beyond this record. G6, G7 not recorded.

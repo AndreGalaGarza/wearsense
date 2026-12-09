@@ -286,3 +286,19 @@ Runner exit 0 at 00:27 EST. manifest.json: COMPLETE, 72 fits, 24 selected, no pr
 ## 2026-12-09 — Clean-clone reproducibility check (T35, partial; Member 1 side)
 
 Fresh clone of `integration/primary` at `aa4b946`, new virtualenv from `requirements.txt` (system **Python 3.11.9**, not the pinned-tested 3.11.18: a deviation), real-data `preflight` PASS (8,437 of 9,414), `pytest`: 579 passed, 2 failed. Both failures (`test_raw_data_is_git_ignored`, `test_writing_under_raw_data_tree_is_refused`) came from my setup, which symlinked `data/`; both pass with a real `data/` directory. Log: `results/audit/clean_env_check_aa4b946.log`. Not done: `analyze` from frozen logs (not implemented; T30-T32), independent run by Member 2, tamper tests on the real run.
+
+## 2026-12-09 — Joint approvals recorded (G5, T22, supplementary Integrated Gradients for CNN and LSTM)
+
+Reported by Member 1 on 2026-12-09 (afternoon, after training finished): **both** students reviewed and confirmed the experimental methodology and explicitly approved (1) G5, (2) T22, and (3) supplementary Integrated Gradients (IG) for **both CNN and LSTM**. Recorded by Claude Code from that report; no separate written statement from Member 2 exists in the repository.
+
+- **Timing is not changed.** These confirmations date from 2026-12-09. The primary run `ff1a7a24e9cd4f56` (2026-12-08 22:12 to 2026-12-09 00:27 EST) was launched under the verbal approval recorded on 2026-12-08. The 12-08 record stays as written.
+- **Approved:** the frozen methodology as run (11 classes, subjects 101-108, 8 LOSO folds 6/1/1, 18 channels, 200-sample windows, seed 42, three configurations per family, validation-only selection, strict-best checkpoint, no refit). T22 (`wearsense/selection.py`) as implemented, including its two interpretations (partial candidate failure selects among completed ones; patience reached at the epoch cap is recorded as `patience`) and keeping it separate from `training.py`.
+- **Interpretability scope now:** RF grouped permutation importance (primary, 8x18x5 = 720 repeats, unchanged); CNN IG (supplementary); LSTM IG (supplementary). IG is exploratory, not causal, and its scores are not comparable with RF permutation importance scores. IG never feeds model selection, tuning or sensor choice.
+- **Approval is not implementation or completion.** Not recorded as done: LSTM IG (not implemented, not run); any T30-T32 output; Member 2's T29 audit; line-by-line review of `runner.py`.
+
+### IG settings: what exists and what is NOT yet agreed
+
+The approval covers the analysis scope. The numerical settings below were **not** separately agreed.
+- **CNN IG, as implemented and already run** (`wearsense/attribution.py`, `results/interpretability/`; rule written by Claude Code, run 2026-12-09 before this approval): every held-out test window of each fold; target = logit of the true class; baseline = zeros in normalized space (training-set channel means); 32 midpoint steps on the straight path; summary = mean absolute attribution per channel, summed over 200 time steps, per fold and true class; completeness error recorded (median 0.010, max 0.055).
+- **LSTM IG: proposed default, not implemented:** the same rule on each fold's selected LSTM checkpoint, so the two networks are treated alike. Open points to settle before running: the LSTM's completeness error and step count (convergence check, e.g. compare 32 vs 64 steps), and whether to report true-class or predicted-class target.
+- Sample selection is deterministic (all windows), so no sampling seed is involved.

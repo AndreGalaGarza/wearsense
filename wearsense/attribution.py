@@ -2,7 +2,7 @@
 
 Added after the instructor's December 8 preference for direct neural
 interpretability. Not part of model selection; run only after the primary run.
-Needs Member 2's agreement before it is reported.
+Scope (CNN and LSTM IG) approved by both students 2026-12-09; the numerical settings below are not yet jointly agreed. This module implements the CNN only.
 
 Rule fixed before any primary result exists (no sample picking):
 * model: each fold's validation-selected CNN checkpoint;

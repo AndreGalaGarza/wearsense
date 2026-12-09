@@ -63,3 +63,6 @@ Avoid heavy work on this laptop while it trains (recorded fit times).
 ## 2026-12-09 afternoon
 Run `ff1a7a24e9cd4f56` COMPLETE and audited (Member 1 side PASS). Done: T29 Member 1 part, T33, supplementary IG, loss-curve/efficiency figures, docs reconciled, ZIP script, handoff `HANDOFF_POSTRUN_MEMBER2.md`. Waiting on Member 2: T29 audit, T30-T32, `analyze`, IG agreement, G5 written confirmation. Students: T36-T38.
 Share files: `~/backups/wearsense/share/` (RF models archive, code ZIP). Snapshots: `~/backups/wearsense/2026*`.
+
+## 2026-12-09 evening: approvals recorded
+G5, T22 and supplementary IG (CNN and LSTM) approved by both (Dec 9, reported by Member 1). See `REMAINING_WORK.md`. No new training or attribution run in this step.

@@ -12,6 +12,7 @@ For T32 you only need the 8 RF files: `rf-models-ff1a7a24e9cd4f56.tar.gz` (29 MB
 - **T29 independent audit** (G6). Member 1's version for comparison: `python -m wearsense.run_audit --out <run results dir>` (read-only, needs the models). Result `results/audit/audit_member1.json`: PASS.
 - **T30-T32** metrics, paired comparisons, 720-repeat grouped RF permutation importance; `analyze` is still not implemented.
 - **T33 review** of timing denominators (`results/efficiency/`; one thread, one laptop, a background audit may have run just before).
-- **Supplementary CNN Integrated Gradients** (`wearsense/attribution.py`, `results/interpretability/`): rule fixed before running (all test windows, true-class logit, zero baseline, 32 steps). Not agreed by you yet; report as agreed only if you agree.
-- Confirm the G5 verbal approval in writing, and the T22 questions in `G5_APPROVAL_REQUEST.md`.
+- **Update 2026-12-09:** G5, T22 and supplementary IG for **both CNN and LSTM** are recorded as approved by both of you (see `results/experiment_log.md`). Open: agree the attribution settings and implement/run LSTM IG (`REMAINING_WORK.md`).
+- **Supplementary CNN Integrated Gradients** (`wearsense/attribution.py`, `results/interpretability/`): rule fixed before running (all test windows, true-class logit, zero baseline, 32 steps). Scope approved; the numerical settings still need to be agreed.
+- Optional: a short written confirmation of the 2026-12-09 approvals (none exists from you in the repo).
 - T34 figures that need your tables: performance, paired, confusion, importance.
