@@ -260,3 +260,13 @@ Not covered: AI-written report prose or slides, and disclosure format.
 - Release candidate `066cfe4`: real preflight PASS (8,437 of 9,414 windows), 570 tests passed, `pip check` clean. Launch path rehearsed in a scratch worktree with TEST-FIXTURE names up to the first unit; nothing was fitted; worktree removed.
 - Approval watcher started 21:45 (tmux `wearsense`). G5 still NOT APPROVED.
 - Added after the release commit, not part of it: `wearsense/{efficiency,attribution,reporting}.py`, `tests/test_postrun.py` (3 passed; tools also ran on a NON-SCIENTIFIC synthetic run). The full suite was not rerun after adding them. Integrated Gradients is supplementary and needs Member 2's agreement.
+
+## 2026-12-08 (about 22:10 EST) — G5 APPROVED (verbal), release `066cfe4`
+
+Recorded by Claude Code from Member 1's answers in the session. No GitHub comment, review or signature exists for G5.
+
+- **Member 1:** approved freezing and launching release `066cfe4`, and stated that the T22 (`selection.py`) review and the G1/G2 data reviews are done, accepting: all fits on Member 1's laptop, flush-to-zero of denormals, the new runner, the frozen protocol.
+- **Member 2:** gave verbal approval in person. **As reported by Member 1**, it covers those same four points: all 72 fits including T28 LSTM on Member 1's laptop; denormal flush; the new runner; freezing the protocol (11 classes, 8 folds, 3 configurations per family, preflight 8,437 of 9,414 windows). Member 2 has not confirmed this in writing; a written confirmation is recommended.
+- Not claimed: a line-by-line code review of `runner.py` by either student.
+- Instructor AI-use disposition: see the Dec 8 decisions above.
+- The GitHub-comment requirement in `G5_APPROVAL_REQUEST.md` was a tooling choice, not a SPEC/PLAN rule; PLAN G5 says "Both students sign freeze" without prescribing a form.
