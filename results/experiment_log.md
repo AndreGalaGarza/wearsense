@@ -254,3 +254,9 @@ Not covered: AI-written report prose or slides, and disclosure format.
 - Interrupted neural candidates restart from epoch 1 (no mid-fit resume); finished fits are skipped after hash verification.
 - Compute estimate from random-data timing (1 thread, denormals flushed): per epoch CNN about 3/6/15 s, LSTM about 2/5/14 s; about 3 h for all fits at 30 epochs, 6 h at 60. Actual epochs unknown.
 - **G5: NOT APPROVED.** Request: `G5_APPROVAL_REQUEST.md`. `scripts/g5_watch_and_launch.sh` freezes and launches only on both students' own approval comments.
+
+## 2026-12-08 (night) — release candidate and post-run tools
+
+- Release candidate `066cfe4`: real preflight PASS (8,437 of 9,414 windows), 570 tests passed, `pip check` clean. Launch path rehearsed in a scratch worktree with TEST-FIXTURE names up to the first unit; nothing was fitted; worktree removed.
+- Approval watcher started 21:45 (tmux `wearsense`). G5 still NOT APPROVED.
+- Added after the release commit, not part of it: `wearsense/{efficiency,attribution,reporting}.py`, `tests/test_postrun.py` (3 passed; tools also ran on a NON-SCIENTIFIC synthetic run). The full suite was not rerun after adding them. Integrated Gradients is supplementary and needs Member 2's agreement.

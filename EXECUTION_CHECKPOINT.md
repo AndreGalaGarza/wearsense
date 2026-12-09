@@ -49,3 +49,8 @@ Resume after interruption: rerun the same tmux command; finished fits are skippe
 After training: T29 audit, T30-T32 (Member 2), T33 (Member 1), T34, interpretability.
 
 Integrated suite: 570 passed, 0 failed (2026-12-08). Preflight PASS.
+
+## State at 2026-12-08 ~22:00
+Release `066cfe4`; watcher running in tmux `wearsense`; Windows keepalive `wsl.exe ... sleep 259200`. G5 not approved; no primary fit.
+Restart after reboot: `tmux new -d -s wearsense "$HOME/backups/wearsense/runs/bin/g5_watch_and_launch.sh 066cfe48a8f3f905016d0a5d3c4d233b92e42581"` and keep a WSL terminal open.
+After a COMPLETE run (from the main repo, `OUT=~/projects/wearsense-run/results`): `python -m wearsense.efficiency --out $OUT`, `python -m wearsense.attribution --out $OUT`, `python -m wearsense.reporting --out $OUT`.
