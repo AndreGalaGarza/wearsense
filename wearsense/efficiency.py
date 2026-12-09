@@ -111,12 +111,49 @@ def measure_run(data_root: Path, out_dir: Path, protocol_path: Path) -> list[dic
     return rows
 
 
+SUMMARY_COLUMNS = ("family", "n_folds", "median_ms_per_window", "min_ms_per_window",
+                   "max_ms_per_window", "median_pass_max_over_min", "median_size_mb",
+                   "total_selected_fit_seconds", "total_search_fit_seconds")
+
+
+def summarize(out_dir: Path) -> list[dict]:
+    """Per-family descriptive summary of results/efficiency/efficiency.csv (no re-measurement).
+
+    ``median_pass_max_over_min`` is the within-model spread of the five timed passes: a noise
+    indicator for this one shared laptop, not a result.
+    """
+    import csv
+    path = Path(out_dir) / "efficiency" / "efficiency.csv"
+    with path.open(encoding="utf-8") as handle:
+        table = list(csv.DictReader(handle))
+    rows = []
+    for family in ("rf", "cnn", "lstm"):
+        part = [r for r in table if r["family"] == family]
+        ms = [float(r["median_ms_per_window"]) for r in part]
+        spread = [max(map(float, r["timed_pass_seconds"].split(";")))
+                  / min(map(float, r["timed_pass_seconds"].split(";"))) for r in part]
+        rows.append({
+            "family": family, "n_folds": len(part),
+            "median_ms_per_window": statistics.median(ms), "min_ms_per_window": min(ms),
+            "max_ms_per_window": max(ms), "median_pass_max_over_min": statistics.median(spread),
+            "median_size_mb": statistics.median(float(r["size_mb"]) for r in part),
+            "total_selected_fit_seconds": sum(float(r["selected_fit_seconds"]) for r in part),
+            "total_search_fit_seconds": sum(float(r["search_fit_seconds"]) for r in part)})
+    write_log_csv(Path(out_dir) / "efficiency" / "summary_by_family.csv", SUMMARY_COLUMNS, rows)
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m wearsense.efficiency")
     parser.add_argument("--data-root", type=Path, default=Path("data/PAMAP2_Dataset"))
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--protocol", type=Path, default=Path("configs/protocol.json"))
+    parser.add_argument("--summarize-only", action="store_true",
+                        help="write summary_by_family.csv from the existing efficiency.csv")
     args = parser.parse_args(argv)
+    if args.summarize_only:
+        print(f"summarized {len(summarize(args.out))} families -> {args.out / 'efficiency'}")
+        return 0
     rows = measure_run(args.data_root, args.out, args.protocol)
     print(f"measured {len(rows)} selected models -> {args.out / 'efficiency'}")
     return 0
