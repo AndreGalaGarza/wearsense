@@ -15,7 +15,7 @@ SHA=$(git -C "$REPO" rev-parse --verify "$1^{commit}") || { say "unknown commit 
 
 say "waiting for 'G5 APPROVE ${SHA:0:12}' from both students"
 until URLS=$(gh api --paginate "repos/$SLUG/issues/comments" 2>>"$LOG" \
-             | "$PY" "$REPO/scripts/g5_approval.py" "$SHA"); do
+             | "$PY" "$(dirname "$0")/g5_approval.py" "$SHA"); do
   sleep 120
 done
 U1=$(sed -n 1p <<<"$URLS"); U2=$(sed -n 2p <<<"$URLS")

@@ -40,3 +40,10 @@ Handoff: `HANDOFF_MEMBER2.md`. Batch 2 COMPLETE: full suite 506 passed. Next act
 
 Teammate T19/T22/reviews integrated (fast-forward from `member2/lstm` 478fb6c). G5 NOT approved. No primary fits.
 Next: runner (`wearsense/runner.py`: T23 rehearsal, T25), freeze/launch tooling, full suite, preflight, approval request.
+
+Done: runner (T23/T25), G5 launcher, approval request. Full suite log: `~/backups/wearsense/full_suite_20261208.log`.
+Next: release commit = HEAD of `integration/primary` after the suite passes; start watcher:
+`tmux new -d -s wearsense ~/backups/wearsense/runs/bin/g5_watch_and_launch.sh <sha>`.
+Training: runs in `~/projects/wearsense-run` (do not edit it). Status: `scripts/primary_status.sh`.
+Resume after interruption: rerun the same tmux command; finished fits are skipped.
+After training: T29 audit, T30-T32 (Member 2), T33 (Member 1), T34, interpretability.

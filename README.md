@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Dec 7, 2026):** data pipeline, preflight, fold roster, normalization, RF features, scoring and RF selection are implemented (T01–T17). On branch `member1/cnn`: CNN, shared training loop and part of the artifact storage (T18, T20–T21, T24 partial). No LSTM, primary experiment or scientific results exist yet. Teammate interfaces: `HANDOFF_MEMBER2.md`. Progress: `EXECUTION_CHECKPOINT.md`. The binding technical contract is [`planning/SPEC.md`](planning/SPEC.md); the task order is [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Dec 8, 2026):** data pipeline, RF, CNN, LSTM, selection and the primary runner are implemented on `integration/primary`. The protocol is **not yet frozen** and no primary experiment or scientific result exists until G5 is approved. See `EXECUTION_CHECKPOINT.md` and `G5_APPROVAL_REQUEST.md`. Contract: [`planning/SPEC.md`](planning/SPEC.md); task order: [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 
@@ -64,7 +64,7 @@ Changing any value requires a reviewed protocol revision (new `protocol_version`
 
 ## Commands
 
-Public commands (SPEC §4.2). `preflight` is implemented and never trains. `run` and `analyze` still exit nonzero (not implemented).
+Public commands (SPEC §4.2). `preflight` never trains. `freeze` records both students' G5 approval; `run` refuses without a matching freeze and is resumable. `analyze` is not implemented yet.
 
 ```bash
 python -m wearsense preflight --data-root data/PAMAP2_Dataset --out results

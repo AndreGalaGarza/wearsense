@@ -245,3 +245,12 @@ Updates the 2026-11-24 entries.
 7. No answer was given about a contingency if all primary fits cannot be completed.
 
 Not covered: AI-written report prose or slides, and disclosure format.
+
+## 2026-12-08 — T23, T25, G5 preparation (Claude Code for Member 1)
+
+- `wearsense/runner.py`, `freeze` and `run` commands, `tests/test_full_smoke.py`. Synthetic (NON-SCIENTIFIC) eight-fold rehearsal: 72 fit keys, 24 selections, identical OOF window sets; interruption and resume reproduce the uninterrupted predictions. T23/T25 are shared tasks: **neither student has reviewed this code**.
+- T24: `results/manifest.json` is assembled by the runner. Member 2 provenance validation is still open.
+- `tests/test_cli.py`: the "run is not implemented" assertion became "run refuses without a freeze".
+- Interrupted neural candidates restart from epoch 1 (no mid-fit resume); finished fits are skipped after hash verification.
+- Compute estimate from random-data timing (1 thread, denormals flushed): per epoch CNN about 3/6/15 s, LSTM about 2/5/14 s; about 3 h for all fits at 30 epochs, 6 h at 60. Actual epochs unknown.
+- **G5: NOT APPROVED.** Request: `G5_APPROVAL_REQUEST.md`. `scripts/g5_watch_and_launch.sh` freezes and launches only on both students' own approval comments.
