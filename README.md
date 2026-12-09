@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Dec 8, 2026):** data pipeline, RF, CNN, LSTM, selection and the primary runner are implemented on `integration/primary`. The protocol is **not yet frozen** and no primary experiment or scientific result exists until G5 is approved. See `EXECUTION_CHECKPOINT.md` and `G5_APPROVAL_REQUEST.md`. Contract: [`planning/SPEC.md`](planning/SPEC.md); task order: [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Dec 9, 2026):** the frozen primary run `ff1a7a24e9cd4f56` (release `066cfe4`, 72 fits, 24 selected models) is COMPLETE; Member 1's audit passed (`results/audit/`). Pooled metrics, paired comparisons and RF importance (T30–T32, Member 2) and the independent audit are **not done yet**. No result has been interpreted. Dataset: https://doi.org/10.24432/C5NW2H. Repository: https://github.com/AndreGalaGarza/wearsense. Contract: [`planning/SPEC.md`](planning/SPEC.md); tasks: [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 

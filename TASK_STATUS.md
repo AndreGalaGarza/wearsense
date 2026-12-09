@@ -6727,3 +6727,13 @@ Member 2 is inactive. Member 1 may implement and review all tasks. Teammate-depe
 
 - AI statement date/channel, attribution and disclosure questions (owner: Member 1; `AI_USE_LOG.md` §1).
 - `do-all` requires two distinct names for G5; resolve before T26.
+
+# Addendum 2026-12-09 (written by Claude Code for Member 1; supplements the generated snapshots above, which end 2026-11-29)
+
+Actual evidence is in `results/experiment_log.md`. Nothing below is a signature.
+- G5: approved **verbally** on 2026-12-08 for release `066cfe4` by Member 1 (in session) and by Member 2 (in person, as reported by Member 1). No GitHub or written record from Member 2. Recommended: Member 2 confirms in writing.
+- T22: Member 1 states the review is done; no written review artifact exists. Member 2 authored it.
+- G1/G2 data-stage reviews: Member 1 states done; not otherwise recorded.
+- T23/T25 runner (`wearsense/runner.py`): not line-by-line reviewed by either student.
+- T26-T28: run `ff1a7a24e9cd4f56` COMPLETE (72 fits, 24 selected). T29: Member 1 audit PASS; **Member 2 independent audit PENDING; G6 not recorded.**
+- T33 computed, review PENDING (Member 2 reviews timing denominators). T34: loss-curve and efficiency figures only. T30-T32, T35 (analyze), T36-T38: open.

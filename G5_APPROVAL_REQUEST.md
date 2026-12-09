@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-08.** G5 was approved verbally by both students for release `066cfe4` (see `results/experiment_log.md`). The GitHub-comment procedure below was not used.
+
 # G5 approval request — launch the 72 primary fits
 
 Release commit: the 12-character ID sent with this request (branch `integration/primary`).
