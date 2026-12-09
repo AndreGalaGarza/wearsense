@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/epochs/fold5_LSTM-3.csv": "53541f7e05c4d4150cf8f02a82e046d75c7647b24a50c54d447aecc99ba5c6c6",
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/models/fold5_LSTM-3.json": "2464d1adfcd859fae8f4959dbee17158968c814fb653f977890fed3b16aad744",
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/models/fold5_LSTM-3.pt": "28128bdb054459c497134b133d99c1dcbd01b718fd4bb64a96c92e5ebb59642e",
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/results/fold5_lstm_LSTM-3.json": "9110b3691b370e314e40d98003d1fc3d71c7a89d093545ae84cb758ed2fda60b"
+  },
+  "candidate_id": "LSTM-3",
+  "error": "",
+  "family": "lstm",
+  "fold": 5,
+  "run_id": "ff1a7a24e9cd4f56",
+  "status": "COMPLETE"
+}

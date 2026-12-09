@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/results/fold7_rf_RF-3.json": "54eb9afea17d980c2d6ed6643dfdd90a36d43678f908ffd6157294df0c1abaa2"
+  },
+  "candidate_id": "RF-3",
+  "family": "rf",
+  "fold": 7,
+  "run_id": "ff1a7a24e9cd4f56",
+  "status": "COMPLETE"
+}

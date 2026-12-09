@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/epochs/fold5_CNN-2.csv": "1cc8a989fec6e86744d206da0c05005451b5398f9c1edb8a8e679edf38ccd007",
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/models/fold5_CNN-2.json": "37e491807878d0da091679ecdca654bdc14b437867395d3d27af78befcc46f3f",
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/models/fold5_CNN-2.pt": "75188cbe9e0a3ff90d35fc4c2ef701a1d85bcbad5aac1cd4a8a5bde8fac73216",
+    "/home/asgala/projects/wearsense-run/results/primary/ff1a7a24e9cd4f56/results/fold5_cnn_CNN-2.json": "be51dbac85e33935d61f1f04805565b369d2e0cfe70abaf8f4ea70d4624dc22e"
+  },
+  "candidate_id": "CNN-2",
+  "error": "",
+  "family": "cnn",
+  "fold": 5,
+  "run_id": "ff1a7a24e9cd4f56",
+  "status": "COMPLETE"
+}

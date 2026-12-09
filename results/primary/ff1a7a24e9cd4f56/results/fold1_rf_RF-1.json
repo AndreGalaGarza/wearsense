@@ -1,0 +1,35 @@
+{
+  "record": {
+    "candidate_id": "RF-1",
+    "family": "rf",
+    "fit_seconds": 5.817567289000181,
+    "max_depth": 10,
+    "n_estimators": 200,
+    "n_train": 6176,
+    "n_validation": 1185,
+    "seed": 42,
+    "validation_macro_f1": 0.8887907888607596
+  },
+  "row": {
+    "best_epoch": null,
+    "best_validation_macro_f1": 0.8887907888607596,
+    "candidate_id": "RF-1",
+    "checkpoint_sha256": "",
+    "config_sha256": "fd78795bac9788d3f94f103b05576388adf9b9761a3a0412318c77e1bd8bab31",
+    "device": "cpu",
+    "epochs_run": 1,
+    "error": "",
+    "family": "rf",
+    "fit_seconds": 5.817567289000181,
+    "fold": 1,
+    "n_train": 6176,
+    "n_validation": 1185,
+    "protocol_sha256": "3f3699db18e98d18e71327ec9d79f98bf2fa8afcb498768e7e96a281f9069012",
+    "scientific_status": "primary",
+    "seed": 42,
+    "status": "COMPLETE",
+    "stop_reason": "single_fit",
+    "train_subjects": "102;103;104;106;107;108",
+    "validation_subject": 105
+  }
+}

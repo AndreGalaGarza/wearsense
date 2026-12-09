@@ -1,0 +1,9 @@
+2026-12-08 21:45:07 waiting for 'G5 APPROVE 066cfe48a8f3' from both students
+2026-12-08 22:11:44 approvals recorded outside GitHub for 066cfe48a8f3
+Preparing worktree (detached HEAD 066cfe4)
+HEAD is now at 066cfe4 G5 release candidate: preflight PASS, 570 tests passed
+preflight PASS: 8437 of 9414 candidate windows eligible, 8 folds; wrote results/preflight_manifest.json
+protocol frozen: run ff1a7a24e9cd4f56
+2026-12-08 22:12:45 training started
+2026-12-09 00:27:11 runner attempt 1 exit 0
+2026-12-09 00:27:15 finished with exit 0; results backup /home/asgala/backups/wearsense/runs/results-20261209T052711Z.tar.gz

@@ -270,3 +270,7 @@ Recorded by Claude Code from Member 1's answers in the session. No GitHub commen
 - Not claimed: a line-by-line code review of `runner.py` by either student.
 - Instructor AI-use disposition: see the Dec 8 decisions above.
 - The GitHub-comment requirement in `G5_APPROVAL_REQUEST.md` was a tooling choice, not a SPEC/PLAN rule; PLAN G5 says "Both students sign freeze" without prescribing a form.
+
+## 2026-12-09 — Primary run ff1a7a24e9cd4f56 finished
+
+Runner exit 0 at 00:27 EST. manifest.json: COMPLETE, 72 fits, 24 selected, no problems. Tables, ledger, scalers, histories, predictions and logs committed. Model files (171 MB, hashes in manifest.json) are not committed: ~/backups/wearsense/runs/primary/ and ~/backups/wearsense/runs/results-20261209T052711Z.tar.gz. Not yet audited (T29); no results interpreted.

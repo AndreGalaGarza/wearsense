@@ -1,0 +1,64 @@
+{
+  "approvals": {
+    "member1": "Andre Gala-Garza",
+    "member2": "Shirley Toribio"
+  },
+  "frozen_utc": "2026-12-09T03:12:45+00:00",
+  "run_id": "ff1a7a24e9cd4f56",
+  "snapshot": {
+    "approval_evidence": {
+      "member1": "Approved in Claude Code session 2026-12-08; results/experiment_log.md (commit a2e6ace)",
+      "member2": "Verbal, in person, as reported by Member 1 on 2026-12-08; results/experiment_log.md (commit a2e6ace)"
+    },
+    "environment": {
+      "joblib": "1.6.0",
+      "machine": "x86_64",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "python": "3.11.18",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu"
+    },
+    "files": {
+      "configs/loso_folds.csv": "4fd5033130bea1e1a87d26aa3ef5d358eaf300527248a0ebd9db80f13cb2748f",
+      "configs/protocol.json": "700a11cc4f871cc780c82320ebf15baeace1774fc256ed83c1987d3c97705425",
+      "requirements.txt": "837b01b1550f6ecc994b44eb44d6e3f183d0f9f03a6e4f3e4e31c6c567c505d0",
+      "wearsense/__init__.py": "d635f8a9c06b356f106a57b37ccf6104fd48e0205dc7fbe461345fba63317fe2",
+      "wearsense/__main__.py": "e6babc8d06ce17ba339e66b30cb00c0f7154e8f85c4239edd3107485934ef96b",
+      "wearsense/audit.py": "dfdd9d055ed2e54a797b27132ab4b1002c0153f51625d4d0f2bb7dd0ec8c252b",
+      "wearsense/config.py": "f5f13139fb2c93a9bc78001476af168b40b423b95024dfad4c3617fdb0f30c11",
+      "wearsense/data.py": "c6284f087ae7cbdb4071a6c7d62e636dfe1632883075634dcb859ad6c28b03ad",
+      "wearsense/evaluation.py": "2dcbf961823969ceb73ec2eb7c4df660363fb3c07ae9e125532de28a09365d46",
+      "wearsense/features.py": "356fa2dba82787d2d138513858ff553c583733d751776eb6e12b895fa9d18107",
+      "wearsense/models.py": "857330e974cccf65d8f3383a81058afb0888992a974174c26df7f4e240f39547",
+      "wearsense/normalization.py": "1bdeceab869a279b4b49c640b0345d338746a96902dcc86fd5bba7c3ae91b684",
+      "wearsense/preflight.py": "e71b65028f1510fb960e16022cd351a06eb0c27bec2f6efa3d6bf6acd04e06c8",
+      "wearsense/preprocessing.py": "3c8da0bffae68b70c1c026bccb4f75ec364afb3bc4a73c1624964e98f03547a7",
+      "wearsense/rf.py": "fbd334aa70b3d8a5e98d66d6ce2946b30115f1edad2ef9408c45f4172c52fe2d",
+      "wearsense/runner.py": "aa0d7c501d455f9800e17f6fe9a7262db59e714dd1f58918762fe72ad7476d8f",
+      "wearsense/selection.py": "5ac5e07d59ca387cfad14d349177f2687522868ceb70e6a084c12fb69b256d87",
+      "wearsense/smoke.py": "2f994550be4dd9f90d6a06dfa52f97b6a972ce796440f8aaf814c7ed672f5139",
+      "wearsense/splits.py": "80e179b21cbd29fbb756774b452f7c5f5b255c2c2bc86ae7ca3d570d0a48a4ed",
+      "wearsense/storage.py": "2fb27e76f4026dfece6279a6e8bccc8a230a1123de9ccdaf03f554b62b2359ba",
+      "wearsense/synthetic.py": "a652b3bf1470f79c4b4f6339d21dbc8b21b70f4362a7a1e99eef7d0008bad93d",
+      "wearsense/training.py": "fede4abbba044d6bbcef40299b40260e5f03c0aaa9340b9a7c0c418ede615a37"
+    },
+    "git_commit": "066cfe48a8f3f905016d0a5d3c4d233b92e42581",
+    "hardware": {
+      "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+      "logical_cpus": 4,
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+    },
+    "preflight_signal_sha256": "2ed5e17bece6e0c0387aa343b2fc7d2bea7ec09b5c011fa69a1d5891ee24ba9b",
+    "sources": {
+      "subject101.dat": "80b3fffd089c236ae88098df3b906b8d3c67a858023fe4f75045d78612147266",
+      "subject102.dat": "468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632",
+      "subject103.dat": "5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0",
+      "subject104.dat": "7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994",
+      "subject105.dat": "7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6",
+      "subject106.dat": "0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2",
+      "subject107.dat": "a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020",
+      "subject108.dat": "81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc"
+    }
+  }
+}

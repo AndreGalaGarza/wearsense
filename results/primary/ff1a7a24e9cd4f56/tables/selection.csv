@@ -1,0 +1,73 @@
+fold,family,candidate_id,status,best_validation_macro_f1,best_epoch,selected,family_status,reason,checkpoint_sha256
+1,rf,RF-1,COMPLETE,0.8887907888607596,,False,COMPLETE,not selected: lower validation macro-F1,
+1,rf,RF-2,COMPLETE,0.8934791535946114,,True,COMPLETE,highest validation macro-F1,
+1,rf,RF-3,COMPLETE,0.8895347536037963,,False,COMPLETE,not selected: lower validation macro-F1,
+1,cnn,CNN-1,COMPLETE,0.8555464396130287,44,True,COMPLETE,highest validation macro-F1,e4eec21c44122c46abc0fde1176245ea08f6399c3d140afe68a1b909c66caba2
+1,cnn,CNN-2,COMPLETE,0.855436088907923,5,False,COMPLETE,not selected: lower validation macro-F1,1df23f21faa3c197f9836621ae623e855e00cadace85bbe9a9489ebb103c8415
+1,cnn,CNN-3,COMPLETE,0.8523894569247813,5,False,COMPLETE,not selected: lower validation macro-F1,2d9a4376899effdd767083d4bb7fadd837153b9d5db27ad9bfad60bfc1e79005
+1,lstm,LSTM-1,COMPLETE,0.7324902628360245,16,False,COMPLETE,not selected: lower validation macro-F1,0e351a5d9baa48f7bb4138e6f387fc5960dedec40b2be7776579fd5c9b4bc970
+1,lstm,LSTM-2,COMPLETE,0.7886918132402506,27,True,COMPLETE,highest validation macro-F1,5ff17566261a80f3f9d96f9e459bef5e034b4cbe375b0ac09c5ec0f5da5fa0bc
+1,lstm,LSTM-3,COMPLETE,0.7639355533339103,5,False,COMPLETE,not selected: lower validation macro-F1,a0cc75ef31b4e7227b4e1a74fb19198d11ca411943b54dd0ecca8bb4be4a003c
+2,rf,RF-1,COMPLETE,0.85808763789138,,False,COMPLETE,not selected: lower validation macro-F1,
+2,rf,RF-2,COMPLETE,0.8630425798137477,,True,COMPLETE,highest validation macro-F1,
+2,rf,RF-3,COMPLETE,0.862347073477806,,False,COMPLETE,not selected: lower validation macro-F1,
+2,cnn,CNN-1,COMPLETE,0.8818261891415954,22,False,COMPLETE,not selected: lower validation macro-F1,cdff26a4b1581c4cd734e8e59baf58a4f4532127630cd8b548f04d80a7c5529c
+2,cnn,CNN-2,COMPLETE,0.9109147161783284,37,True,COMPLETE,highest validation macro-F1,6a08fb7dc34fd43db77a85c7edf7404b85e7e773c8cc150e35b9937140d175ad
+2,cnn,CNN-3,COMPLETE,0.8931391394575156,10,False,COMPLETE,not selected: lower validation macro-F1,652a9095ac2872456314db8d3e896c7c70ba3ac52f68712b14dce527b34da719
+2,lstm,LSTM-1,COMPLETE,0.8177550902331596,12,False,COMPLETE,not selected: lower validation macro-F1,fadb2b54627cb95132c08e0056c3406adc2637f1c61f32bef287abb279d24590
+2,lstm,LSTM-2,COMPLETE,0.8656951779806387,18,False,COMPLETE,not selected: lower validation macro-F1,6b0ad6e8b986738fc70d5b14a7f16aa0f711b9a7773ea5311a2a8296a0b3f420
+2,lstm,LSTM-3,COMPLETE,0.8660999738252457,13,True,COMPLETE,highest validation macro-F1,84a7c81da4fb529889b6fe1c8d7af5f7e267019c2529b7e949a1a146312ca6e1
+3,rf,RF-1,COMPLETE,0.7924007216439217,,False,COMPLETE,not selected: lower validation macro-F1,
+3,rf,RF-2,COMPLETE,0.8602029621403869,,True,COMPLETE,highest validation macro-F1,
+3,rf,RF-3,COMPLETE,0.8244061132581301,,False,COMPLETE,not selected: lower validation macro-F1,
+3,cnn,CNN-1,COMPLETE,0.518094563288119,6,True,COMPLETE,highest validation macro-F1,c1ec30f0ba02f26addcb29d8b43def15fd1f2bb53062fd9fda4b6c976c24992e
+3,cnn,CNN-2,COMPLETE,0.4518736350089594,2,False,COMPLETE,not selected: lower validation macro-F1,a2060586827358198e4c0a94b5f92a16a2908746659556c428aca57bdbc3b105
+3,cnn,CNN-3,COMPLETE,0.49114391165048105,2,False,COMPLETE,not selected: lower validation macro-F1,01ef68f7cf3a70da8a7e7384aed9ac5b52b5e16ad4d5c3de4b8c62c6c97bba17
+3,lstm,LSTM-1,COMPLETE,0.33544648523471565,4,False,COMPLETE,not selected: lower validation macro-F1,a8d267e875014a9a67a10d02dbecc4c8218a95548c85670c87b1f1e1fb498ea5
+3,lstm,LSTM-2,COMPLETE,0.3254731956035373,5,False,COMPLETE,not selected: lower validation macro-F1,15aebcb6cea3c5b07a89aae21cc2f990a6f504b7a60b0eda874aecbd459bed25
+3,lstm,LSTM-3,COMPLETE,0.42992117389728274,10,True,COMPLETE,highest validation macro-F1,098d5da20c0c21241326de9e41c9693b9ff768ea6fdf4a7b963384c8d43f6b95
+4,rf,RF-1,COMPLETE,0.8346525229307421,,False,COMPLETE,not selected: lower validation macro-F1,
+4,rf,RF-2,COMPLETE,0.8372665468318026,,True,COMPLETE,highest validation macro-F1,
+4,rf,RF-3,COMPLETE,0.8363060341027129,,False,COMPLETE,not selected: lower validation macro-F1,
+4,cnn,CNN-1,COMPLETE,0.8136588545809385,10,True,COMPLETE,highest validation macro-F1,8767df48b60d2d2652fb3705492f48222f9fbf082da2a833e1c8c2242025bd7c
+4,cnn,CNN-2,COMPLETE,0.8130387859673146,5,False,COMPLETE,not selected: lower validation macro-F1,0dc6ef53131e826697c0de48b7e4f97b67ae8ec05218f0273c8237ae23d7e8be
+4,cnn,CNN-3,COMPLETE,0.7960719027965197,2,False,COMPLETE,not selected: lower validation macro-F1,1eb720f7ba2ea9b7bc15d830c6b4cbb60d2dbe5af16b8671b183fea9707a673f
+4,lstm,LSTM-1,COMPLETE,0.7682754796230988,16,False,COMPLETE,not selected: lower validation macro-F1,383de9af444f65dfb9146bbbdf0010d736249cf1b2539ce913f3ad56470f6fe8
+4,lstm,LSTM-2,COMPLETE,0.8179599858671266,24,True,COMPLETE,highest validation macro-F1,3078dfb6b98f0224ba8b3f07e7c487b218e2da55714c199c862e82b308791c8a
+4,lstm,LSTM-3,COMPLETE,0.7800578407406747,6,False,COMPLETE,not selected: lower validation macro-F1,560962cc56ce12627c3a83807eeae191926fb2ea64ad00cde9711355d8145043
+5,rf,RF-1,COMPLETE,0.7920460295595618,,False,COMPLETE,not selected: lower validation macro-F1,
+5,rf,RF-2,COMPLETE,0.8221165674798475,,False,COMPLETE,not selected: lower validation macro-F1,
+5,rf,RF-3,COMPLETE,0.8382190193405689,,True,COMPLETE,highest validation macro-F1,
+5,cnn,CNN-1,COMPLETE,0.469498520026552,6,True,COMPLETE,highest validation macro-F1,27f97f93d13e8e3e0ce5ed7e27d43ffd36bcb024f8a80d1657799efc260a0722
+5,cnn,CNN-2,COMPLETE,0.42951661843272704,6,False,COMPLETE,not selected: lower validation macro-F1,75188cbe9e0a3ff90d35fc4c2ef701a1d85bcbad5aac1cd4a8a5bde8fac73216
+5,cnn,CNN-3,COMPLETE,0.4046481014109558,2,False,COMPLETE,not selected: lower validation macro-F1,83cd907659957953ae0f66cd5a653c0a0ea0e9a46527c7a3450e59ae44df8ee5
+5,lstm,LSTM-1,COMPLETE,0.34358056163455797,11,False,COMPLETE,not selected: lower validation macro-F1,38a84c5d8ba1d4677928f65b9f0ebaad6b399cde4037762eca5dc62fa7834183
+5,lstm,LSTM-2,COMPLETE,0.38572200881972746,11,True,COMPLETE,highest validation macro-F1,4b5b23e7a43b30e531ff2bc55d8fbf5f61a5abb2f2fb210858d7ffc2f16ebd78
+5,lstm,LSTM-3,COMPLETE,0.3695674355649734,2,False,COMPLETE,not selected: lower validation macro-F1,28128bdb054459c497134b133d99c1dcbd01b718fd4bb64a96c92e5ebb59642e
+6,rf,RF-1,COMPLETE,0.875580091100877,,False,COMPLETE,not selected: lower validation macro-F1,
+6,rf,RF-2,COMPLETE,0.8840490763854649,,True,COMPLETE,highest validation macro-F1,
+6,rf,RF-3,COMPLETE,0.8826589694441577,,False,COMPLETE,not selected: lower validation macro-F1,
+6,cnn,CNN-1,COMPLETE,0.8416205852235789,18,False,COMPLETE,not selected: lower validation macro-F1,38adb514b24889190083708f55c67db239aa80dcaa94856de59fe30ba73d265e
+6,cnn,CNN-2,COMPLETE,0.8493310126461768,17,True,COMPLETE,highest validation macro-F1,2058c1146bf55a78065971ef5265793cc0002ea0eae59be6fcf1041c25b2952c
+6,cnn,CNN-3,COMPLETE,0.8470033231648185,22,False,COMPLETE,not selected: lower validation macro-F1,91ecea08d18d80b2e27267e9b333f153dcbed6e38da1b587d71fac929657d7ae
+6,lstm,LSTM-1,COMPLETE,0.7418139182570959,45,False,COMPLETE,not selected: lower validation macro-F1,1a402d45e3ac3226186dc6d30aba9b18022682fa3ef75bfb95326c339a51ab2b
+6,lstm,LSTM-2,COMPLETE,0.759110214227178,9,False,COMPLETE,not selected: lower validation macro-F1,8a481b8f3104bca90c92d4a8bd39071d638b0c32970d718a0e244fef1cf5ca8a
+6,lstm,LSTM-3,COMPLETE,0.797879053155595,38,True,COMPLETE,highest validation macro-F1,14bd48f580dc9156a636a1f5aa389419efa86ae6c20ad5cdb579942d87436e9f
+7,rf,RF-1,COMPLETE,0.8327343218195131,,False,COMPLETE,not selected: lower validation macro-F1,
+7,rf,RF-2,COMPLETE,0.8327033137824416,,False,COMPLETE,not selected: lower validation macro-F1,
+7,rf,RF-3,COMPLETE,0.8339411305588783,,True,COMPLETE,highest validation macro-F1,
+7,cnn,CNN-1,COMPLETE,0.8188470751471251,11,True,COMPLETE,highest validation macro-F1,10dbe5938b2300ae6bbcf85ed65f2bdbb9d464f7b164be1c9a220a9a7c47a1e1
+7,cnn,CNN-2,COMPLETE,0.8169043361634972,4,False,COMPLETE,not selected: lower validation macro-F1,0007593e0e8aea144bac9cc8a2f0e56b6cbbc58e3e6bf58408f25d3baecb960d
+7,cnn,CNN-3,COMPLETE,0.8129599556657439,7,False,COMPLETE,not selected: lower validation macro-F1,355e87f1f547040ea17538dd277184a9b76aaf6a21e21ff97e6d3990a0740988
+7,lstm,LSTM-1,COMPLETE,0.7850858549579255,27,False,COMPLETE,not selected: lower validation macro-F1,b047e81d29f63c153f22552d59cf3ae04109d81b643fd45851e5048763c5b7cd
+7,lstm,LSTM-2,COMPLETE,0.7923221656061726,14,False,COMPLETE,not selected: lower validation macro-F1,e8dcb738d70026503ec8a9728b5dae7b740e893cfa58b1cffad59e82a8c03d14
+7,lstm,LSTM-3,COMPLETE,0.7950655196296877,8,True,COMPLETE,highest validation macro-F1,ed5621d531cd02bd3a1da43e4d41644760cfe981eeb27304f49ea954417a91ac
+8,rf,RF-1,COMPLETE,0.8506281367651233,,False,COMPLETE,not selected: lower validation macro-F1,
+8,rf,RF-2,COMPLETE,0.8548929179178512,,True,COMPLETE,highest validation macro-F1,
+8,rf,RF-3,COMPLETE,0.8486912292449312,,False,COMPLETE,not selected: lower validation macro-F1,
+8,cnn,CNN-1,COMPLETE,0.8683713780125472,7,False,COMPLETE,not selected: lower validation macro-F1,cd65c6a9404874ee3eddd39c5d4cb1eafcf1953cebe9155b0a49c5d21254010b
+8,cnn,CNN-2,COMPLETE,0.8911564846362429,28,False,COMPLETE,not selected: lower validation macro-F1,feb268ed49acbc590df7d9a789bd531a0a5944df6f47c40a207ee899a1545d7b
+8,cnn,CNN-3,COMPLETE,0.892405521065929,21,True,COMPLETE,highest validation macro-F1,b4d2909f8f5348401e00e435ad8ee31b178b4dd44823a1fe2b3dbdb029a17ef1
+8,lstm,LSTM-1,COMPLETE,0.821442534269356,23,False,COMPLETE,not selected: lower validation macro-F1,8bd222c11c57147c90ddddbfcbc7f8c69ce3ad839a924f09fed6121739543f4e
+8,lstm,LSTM-2,COMPLETE,0.8766300367521076,26,True,COMPLETE,highest validation macro-F1,4ffedfc1a5de6e0b1be1256c17c58101b62d72b96ef7fa3feaf4d4286d69c64e
+8,lstm,LSTM-3,COMPLETE,0.851398323758075,16,False,COMPLETE,not selected: lower validation macro-F1,5ab9d85995007e969dd1f47d8a739ea9785914446d3c22ee3893d386c4a44099

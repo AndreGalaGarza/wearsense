@@ -1,0 +1,280 @@
+{
+  "assembled_utc": "2026-12-09T05:27:04+00:00",
+  "freeze": {
+    "approvals": {
+      "member1": "Andre Gala-Garza",
+      "member2": "Shirley Toribio"
+    },
+    "frozen_utc": "2026-12-09T03:12:45+00:00",
+    "run_id": "ff1a7a24e9cd4f56",
+    "snapshot": {
+      "approval_evidence": {
+        "member1": "Approved in Claude Code session 2026-12-08; results/experiment_log.md (commit a2e6ace)",
+        "member2": "Verbal, in person, as reported by Member 1 on 2026-12-08; results/experiment_log.md (commit a2e6ace)"
+      },
+      "environment": {
+        "joblib": "1.6.0",
+        "machine": "x86_64",
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "python": "3.11.18",
+        "scikit-learn": "1.9.1",
+        "torch": "2.15.0+cpu"
+      },
+      "files": {
+        "configs/loso_folds.csv": "4fd5033130bea1e1a87d26aa3ef5d358eaf300527248a0ebd9db80f13cb2748f",
+        "configs/protocol.json": "700a11cc4f871cc780c82320ebf15baeace1774fc256ed83c1987d3c97705425",
+        "requirements.txt": "837b01b1550f6ecc994b44eb44d6e3f183d0f9f03a6e4f3e4e31c6c567c505d0",
+        "wearsense/__init__.py": "d635f8a9c06b356f106a57b37ccf6104fd48e0205dc7fbe461345fba63317fe2",
+        "wearsense/__main__.py": "e6babc8d06ce17ba339e66b30cb00c0f7154e8f85c4239edd3107485934ef96b",
+        "wearsense/audit.py": "dfdd9d055ed2e54a797b27132ab4b1002c0153f51625d4d0f2bb7dd0ec8c252b",
+        "wearsense/config.py": "f5f13139fb2c93a9bc78001476af168b40b423b95024dfad4c3617fdb0f30c11",
+        "wearsense/data.py": "c6284f087ae7cbdb4071a6c7d62e636dfe1632883075634dcb859ad6c28b03ad",
+        "wearsense/evaluation.py": "2dcbf961823969ceb73ec2eb7c4df660363fb3c07ae9e125532de28a09365d46",
+        "wearsense/features.py": "356fa2dba82787d2d138513858ff553c583733d751776eb6e12b895fa9d18107",
+        "wearsense/models.py": "857330e974cccf65d8f3383a81058afb0888992a974174c26df7f4e240f39547",
+        "wearsense/normalization.py": "1bdeceab869a279b4b49c640b0345d338746a96902dcc86fd5bba7c3ae91b684",
+        "wearsense/preflight.py": "e71b65028f1510fb960e16022cd351a06eb0c27bec2f6efa3d6bf6acd04e06c8",
+        "wearsense/preprocessing.py": "3c8da0bffae68b70c1c026bccb4f75ec364afb3bc4a73c1624964e98f03547a7",
+        "wearsense/rf.py": "fbd334aa70b3d8a5e98d66d6ce2946b30115f1edad2ef9408c45f4172c52fe2d",
+        "wearsense/runner.py": "aa0d7c501d455f9800e17f6fe9a7262db59e714dd1f58918762fe72ad7476d8f",
+        "wearsense/selection.py": "5ac5e07d59ca387cfad14d349177f2687522868ceb70e6a084c12fb69b256d87",
+        "wearsense/smoke.py": "2f994550be4dd9f90d6a06dfa52f97b6a972ce796440f8aaf814c7ed672f5139",
+        "wearsense/splits.py": "80e179b21cbd29fbb756774b452f7c5f5b255c2c2bc86ae7ca3d570d0a48a4ed",
+        "wearsense/storage.py": "2fb27e76f4026dfece6279a6e8bccc8a230a1123de9ccdaf03f554b62b2359ba",
+        "wearsense/synthetic.py": "a652b3bf1470f79c4b4f6339d21dbc8b21b70f4362a7a1e99eef7d0008bad93d",
+        "wearsense/training.py": "fede4abbba044d6bbcef40299b40260e5f03c0aaa9340b9a7c0c418ede615a37"
+      },
+      "git_commit": "066cfe48a8f3f905016d0a5d3c4d233b92e42581",
+      "hardware": {
+        "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+        "logical_cpus": 4,
+        "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+      },
+      "preflight_signal_sha256": "2ed5e17bece6e0c0387aa343b2fc7d2bea7ec09b5c011fa69a1d5891ee24ba9b",
+      "sources": {
+        "subject101.dat": "80b3fffd089c236ae88098df3b906b8d3c67a858023fe4f75045d78612147266",
+        "subject102.dat": "468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632",
+        "subject103.dat": "5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0",
+        "subject104.dat": "7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994",
+        "subject105.dat": "7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6",
+        "subject106.dat": "0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2",
+        "subject107.dat": "a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020",
+        "subject108.dat": "81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc"
+      }
+    }
+  },
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+    "logical_cpus": 4,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "models": [
+    {
+      "family": "rf",
+      "fold": 1,
+      "model_bytes": 20379041,
+      "model_path": "models/fold1_rf_selected.joblib",
+      "model_sha256": "87f898fcf827f999177ec186c80a5a623f7c3538a4e3f360326f6817d6fccfa4",
+      "selected": "RF-2"
+    },
+    {
+      "family": "cnn",
+      "fold": 1,
+      "model_bytes": 62579,
+      "model_path": "models/fold1_CNN-1.pt",
+      "model_sha256": "e4eec21c44122c46abc0fde1176245ea08f6399c3d140afe68a1b909c66caba2",
+      "selected": "CNN-1"
+    },
+    {
+      "family": "lstm",
+      "fold": 1,
+      "model_bytes": 91541,
+      "model_path": "models/fold1_LSTM-2.pt",
+      "model_sha256": "5ff17566261a80f3f9d96f9e459bef5e034b4cbe375b0ac09c5ec0f5da5fa0bc",
+      "selected": "LSTM-2"
+    },
+    {
+      "family": "rf",
+      "fold": 2,
+      "model_bytes": 20427025,
+      "model_path": "models/fold2_rf_selected.joblib",
+      "model_sha256": "cc6fe7b1173567152c458aeed7cdcca27a8676a11bc2c3a56377f6a72e8e7770",
+      "selected": "RF-2"
+    },
+    {
+      "family": "cnn",
+      "fold": 2,
+      "model_bytes": 201715,
+      "model_path": "models/fold2_CNN-2.pt",
+      "model_sha256": "6a08fb7dc34fd43db77a85c7edf7404b85e7e773c8cc150e35b9937140d175ad",
+      "selected": "CNN-2"
+    },
+    {
+      "family": "lstm",
+      "fold": 2,
+      "model_bytes": 311445,
+      "model_path": "models/fold2_LSTM-3.pt",
+      "model_sha256": "84a7c81da4fb529889b6fe1c8d7af5f7e267019c2529b7e949a1a146312ca6e1",
+      "selected": "LSTM-3"
+    },
+    {
+      "family": "rf",
+      "fold": 3,
+      "model_bytes": 21953329,
+      "model_path": "models/fold3_rf_selected.joblib",
+      "model_sha256": "3fb04d954171216a07e19f28f8a1f659a77dbedb47f0273393bc1d2478b5d027",
+      "selected": "RF-2"
+    },
+    {
+      "family": "cnn",
+      "fold": 3,
+      "model_bytes": 62579,
+      "model_path": "models/fold3_CNN-1.pt",
+      "model_sha256": "c1ec30f0ba02f26addcb29d8b43def15fd1f2bb53062fd9fda4b6c976c24992e",
+      "selected": "CNN-1"
+    },
+    {
+      "family": "lstm",
+      "fold": 3,
+      "model_bytes": 311445,
+      "model_path": "models/fold3_LSTM-3.pt",
+      "model_sha256": "098d5da20c0c21241326de9e41c9693b9ff768ea6fdf4a7b963384c8d43f6b95",
+      "selected": "LSTM-3"
+    },
+    {
+      "family": "rf",
+      "fold": 4,
+      "model_bytes": 20932849,
+      "model_path": "models/fold4_rf_selected.joblib",
+      "model_sha256": "7583e557d874b0b7a9c637cedd11b35229e7c9786a533c88d79725fb91dd21bc",
+      "selected": "RF-2"
+    },
+    {
+      "family": "cnn",
+      "fold": 4,
+      "model_bytes": 62579,
+      "model_path": "models/fold4_CNN-1.pt",
+      "model_sha256": "8767df48b60d2d2652fb3705492f48222f9fbf082da2a833e1c8c2242025bd7c",
+      "selected": "CNN-1"
+    },
+    {
+      "family": "lstm",
+      "fold": 4,
+      "model_bytes": 91541,
+      "model_path": "models/fold4_LSTM-2.pt",
+      "model_sha256": "3078dfb6b98f0224ba8b3f07e7c487b218e2da55714c199c862e82b308791c8a",
+      "selected": "LSTM-2"
+    },
+    {
+      "family": "rf",
+      "fold": 5,
+      "model_bytes": 20733457,
+      "model_path": "models/fold5_rf_selected.joblib",
+      "model_sha256": "6d8022df45566746ea02edcabc59f16f1bdf6ded6c60506dd6f5fe557adbd10f",
+      "selected": "RF-3"
+    },
+    {
+      "family": "cnn",
+      "fold": 5,
+      "model_bytes": 62579,
+      "model_path": "models/fold5_CNN-1.pt",
+      "model_sha256": "27f97f93d13e8e3e0ce5ed7e27d43ffd36bcb024f8a80d1657799efc260a0722",
+      "selected": "CNN-1"
+    },
+    {
+      "family": "lstm",
+      "fold": 5,
+      "model_bytes": 91541,
+      "model_path": "models/fold5_LSTM-2.pt",
+      "model_sha256": "4b5b23e7a43b30e531ff2bc55d8fbf5f61a5abb2f2fb210858d7ffc2f16ebd78",
+      "selected": "LSTM-2"
+    },
+    {
+      "family": "rf",
+      "fold": 6,
+      "model_bytes": 20095361,
+      "model_path": "models/fold6_rf_selected.joblib",
+      "model_sha256": "f7c7a504da5b48f2370409c2fdf45e84e2f4f5c06940ad0631bf27753013f945",
+      "selected": "RF-2"
+    },
+    {
+      "family": "cnn",
+      "fold": 6,
+      "model_bytes": 201715,
+      "model_path": "models/fold6_CNN-2.pt",
+      "model_sha256": "2058c1146bf55a78065971ef5265793cc0002ea0eae59be6fcf1041c25b2952c",
+      "selected": "CNN-2"
+    },
+    {
+      "family": "lstm",
+      "fold": 6,
+      "model_bytes": 311445,
+      "model_path": "models/fold6_LSTM-3.pt",
+      "model_sha256": "14bd48f580dc9156a636a1f5aa389419efa86ae6c20ad5cdb579942d87436e9f",
+      "selected": "LSTM-3"
+    },
+    {
+      "family": "rf",
+      "fold": 7,
+      "model_bytes": 21717137,
+      "model_path": "models/fold7_rf_selected.joblib",
+      "model_sha256": "08c44e753caba3147184ca320833e3a357849132ece3a99b968dbd75862b5986",
+      "selected": "RF-3"
+    },
+    {
+      "family": "cnn",
+      "fold": 7,
+      "model_bytes": 62579,
+      "model_path": "models/fold7_CNN-1.pt",
+      "model_sha256": "10dbe5938b2300ae6bbcf85ed65f2bdbb9d464f7b164be1c9a220a9a7c47a1e1",
+      "selected": "CNN-1"
+    },
+    {
+      "family": "lstm",
+      "fold": 7,
+      "model_bytes": 311445,
+      "model_path": "models/fold7_LSTM-3.pt",
+      "model_sha256": "ed5621d531cd02bd3a1da43e4d41644760cfe981eeb27304f49ea954417a91ac",
+      "selected": "LSTM-3"
+    },
+    {
+      "family": "rf",
+      "fold": 8,
+      "model_bytes": 20479537,
+      "model_path": "models/fold8_rf_selected.joblib",
+      "model_sha256": "de2ef0bf2cac88e7daf1bc3aeb250bf4244113bb8e124464529655c6f9f19822",
+      "selected": "RF-2"
+    },
+    {
+      "family": "cnn",
+      "fold": 8,
+      "model_bytes": 725811,
+      "model_path": "models/fold8_CNN-3.pt",
+      "model_sha256": "b4d2909f8f5348401e00e435ad8ee31b178b4dd44823a1fe2b3dbdb029a17ef1",
+      "selected": "CNN-3"
+    },
+    {
+      "family": "lstm",
+      "fold": 8,
+      "model_bytes": 91541,
+      "model_path": "models/fold8_LSTM-2.pt",
+      "model_sha256": "4ffedfc1a5de6e0b1be1256c17c58101b62d72b96ef7fa3feaf4d4286d69c64e",
+      "selected": "LSTM-2"
+    }
+  ],
+  "n_fits": 72,
+  "n_selected": 24,
+  "problems": [],
+  "protocol_sha256": "3f3699db18e98d18e71327ec9d79f98bf2fa8afcb498768e7e96a281f9069012",
+  "run_directory": "primary/ff1a7a24e9cd4f56",
+  "run_id": "ff1a7a24e9cd4f56",
+  "status": "COMPLETE",
+  "synthetic": false,
+  "tables_sha256": {
+    "neural_epochs.csv": "161dda9ac9ff9e0a44f6f927a27a11789a2a50d8019b152250c45c1b90fb04dd",
+    "oof_predictions.csv": "f161a56be3c4436d24424245f7641d01c85a7412195d3c60401db9a453ee8207",
+    "selection.csv": "66b81e533787974c3a3df699af15b0fae3336dd049f38995a7ce535e3c440f8b",
+    "training_runs.csv": "07c34fb5340a14af775d7e95833135efd85eccba54ee8843c73718c8ad1bb920"
+  }
+}
