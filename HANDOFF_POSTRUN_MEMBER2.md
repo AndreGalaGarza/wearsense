@@ -14,7 +14,7 @@ For T32 you only need the 8 RF files: `rf-models-ff1a7a24e9cd4f56.tar.gz` (29 MB
 - **T33 review** of timing denominators (`results/efficiency/`; one thread, one laptop, a background audit may have run just before).
 - **Update 2026-12-09:** G5, T22 and supplementary IG for **both CNN and LSTM** are recorded as approved by both of you (see `results/experiment_log.md`). Open: agree the attribution settings and implement/run LSTM IG (`REMAINING_WORK.md`).
 - **Supplementary CNN Integrated Gradients** (`wearsense/attribution.py`, `results/interpretability/`): rule fixed before running (all test windows, true-class logit, zero baseline, 32 steps). Scope approved; the numerical settings still need to be agreed.
-- Optional: a short written confirmation of the 2026-12-09 approvals (none exists from you in the repo).
+- Written confirmation: received 2026-12-09 via Member 1 and recorded in `results/experiment_log.md`. Nothing further needed for it.
 - T34 figures that need your tables: performance, paired, confusion, importance.
 
 ## Ownership agreed 2026-12-09 (Member 1 on behalf of both; see `results/experiment_log.md`)
@@ -22,3 +22,6 @@ Yours: T29 audit, T30, T31, T32, and the **`analyze` command with its verificati
 
 ## Correction 2026-12-09 (later): IG numerical protocol approved
 Member 1 reports that both of you approved the complete numerical IG protocol on 2026-12-09 (target = true-class logit, zero baseline, 32 steps with a 32-versus-64 convergence check, all windows, both networks). It is recorded in `results/experiment_log.md` ("CORRECTION"). This replaces the earlier "settings still need to be agreed" lines above. Not yet done: LSTM IG, the convergence check, the diagnostics. No direct statement from you is in the repo.
+
+## Update 2026-12-09 (latest)
+Your written confirmation of the 2026-12-08 launch approval and of the IG protocol agreement is recorded verbatim in `results/experiment_log.md`. Your technical tasks and reviews are unchanged.

@@ -6752,3 +6752,7 @@ Actual evidence is in `results/experiment_log.md`. Nothing below is a signature.
 # Addendum 2026-12-09 (fourth): numerical IG protocol approved (communicated by Member 1 for both)
 
 Corrects the "settings not agreed" wording above; see `results/experiment_log.md` ("CORRECTION"). Approved 2026-12-09, no direct statement from Member 2 in the repo. Approval only: CNN IG 32-step results exist but the 32-versus-64 convergence check is not run; LSTM IG not implemented; diagnostics not implemented. G6-G9, T29 (Member 2), T33 review and the other reviews remain outstanding.
+
+# Addendum 2026-12-09 (fifth): Member 2 written confirmation received (via Member 1)
+
+Verbatim text and scope: `results/experiment_log.md` ("Member 2 written confirmation received"). It satisfies the requirement for Member 2's written confirmation of the 2026-12-08 launch approval (replaces "not received" above). It confirms approval and the IG protocol agreement only. It does not complete or verify any task, review or gate (G6-G9, T29-T32, `analyze`, runner and T33 reviews remain open). Off-laptop backup: still **not established**.

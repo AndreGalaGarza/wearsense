@@ -6,7 +6,7 @@ Deadline: Fri 2026-12-11, 3:30 PM Eastern. Primary run `ff1a7a24e9cd4f56` is COM
 
 ## Handoff and written confirmation
 - [ ] **M1** send the 8 RF files and artifacts to Member 2 (archive ready in `~/backups/wearsense/share/`)
-- [ ] **M2** written confirmation of approval of the 2026-12-08 launch (not received)
+- [x] **M2** written confirmation of approval of the 2026-12-08 launch: received 2026-12-09 via Member 1 (verbatim in `results/experiment_log.md`)
 
 ## Analysis (Member 2 leads T29-T32)
 - [ ] **M2** T29 independent audit (Member 1 side done: `results/audit/audit_member1.json`, PASS) -> G6

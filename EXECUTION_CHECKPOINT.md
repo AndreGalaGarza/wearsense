@@ -70,3 +70,5 @@ G5, T22 and supplementary IG (CNN and LSTM) approved by both (Dec 9, reported by
 ## 2026-12-09: ownership agreement recorded (documentation only). Next steps per `REMAINING_WORK.md`.
 
 ## 2026-12-09: numerical IG protocol approval recorded (documentation only); LSTM IG and convergence checks not yet implemented.
+
+## 2026-12-09: Member 2 written confirmation recorded (documentation only).

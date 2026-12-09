@@ -344,3 +344,13 @@ Target choice and convergence protocol are **no longer pending approval**. Detai
 **Status (approval is not implementation or verification):** CNN 32-step results exist; their convergence check against 64 steps has **not** been run, so they are not yet confirmed valid under the approved protocol. LSTM IG: not implemented, not run. Convergence and stability diagnostics: not implemented.
 
 **Still outstanding (verification, not methodology):** Member 2's T29 audit, T30-T32, `analyze`; Member 2's review of `runner.py` and the T33 timing; G6-G9 sign-offs by both; Member 2's written confirmation of the 2026-12-08 launch; instructor repository access; off-laptop backup; report, slides and AI-use disclosure; Canvas submission.
+
+## 2026-12-09 — Member 2 written confirmation received (G5 launch approval and IG protocol)
+
+Member 1 provided on 2026-12-09 the following written confirmation, stated to have been received directly from Member 2. Recorded verbatim by Claude Code; it reached this repository through Member 1, not from Member 2's own account.
+
+> I confirm that I reviewed and verbally approved the WearSense experimental methodology and training launch on December 8, 2026. I also confirm our subsequent agreement on the implementation decisions, including the Integrated Gradients protocol for both CNN and LSTM.
+
+- **Received:** 2026-12-09, about the verbal approval given 2026-12-08. Dates are not changed: the launch (2026-12-08 22:12 EST) was made under the verbal approval, and the later approvals (G5/T22/IG scope and numerical IG protocol) remain dated 2026-12-09.
+- **Satisfied:** the requirement for Member 2's written confirmation of the 2026-12-08 launch approval. Superseded wording: "not received" in the 2026-12-09 `TASK_STATUS.md` and handoff entries.
+- **Not implied by this statement:** completion of any review or task. Still outstanding: Member 2's T29 audit, T30-T32 and `analyze`, review of `runner.py` and T33 timing, G6-G9 sign-offs, IG implementation and convergence verification, report, slides, AI-use disclosure, instructor access, off-laptop backup, submission.
