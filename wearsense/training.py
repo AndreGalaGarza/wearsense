@@ -14,6 +14,7 @@ depend on the order in which candidates are fitted.
 
 from __future__ import annotations
 
+import logging
 import math
 import platform
 import random
@@ -34,6 +35,7 @@ EPOCH_COLUMNS = ("fold", "family", "candidate_id", "epoch", "train_loss",
                  "checkpoint_saved", "stop_reason")
 
 
+LOGGER = logging.getLogger(__name__)
 NEURAL_THREADS = 1  # determinism convention, see seed_everything
 
 
@@ -200,4 +202,7 @@ def run_epoch(epoch: int, model: nn.Module, train_loader: DataLoader,
                          time.perf_counter() - started)
     if not all(map(math.isfinite, (record.train_loss, record.validation_loss))):
         raise TrainingError("nonfinite epoch loss")
+    LOGGER.info("epoch %d train_loss %.4f val_loss %.4f val_f1 %.4f %.1fs", epoch,
+                record.train_loss, record.validation_loss, record.validation_macro_f1,
+                record.seconds)
     return record

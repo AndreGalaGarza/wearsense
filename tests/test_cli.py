@@ -90,11 +90,11 @@ def test_run_refuses_non_pass_preflight(tmp_path: Path, status: str) -> None:
     assert f"status is {status}, not PASS" in result.stderr
 
 
-def test_run_with_pass_still_does_not_train(tmp_path: Path) -> None:
+def test_run_with_pass_but_no_freeze_does_not_train(tmp_path: Path) -> None:
     storage.write_status(tmp_path / storage.PREFLIGHT_MANIFEST, "PASS")
     result = _run("run", "--out", str(tmp_path))
     assert result.returncode == 1
-    assert "not implemented" in result.stderr
+    assert "no protocol freeze" in result.stderr
     assert "No model was trained" in result.stderr
 
 

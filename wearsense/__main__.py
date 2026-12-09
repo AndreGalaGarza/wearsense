@@ -1,8 +1,8 @@
 """Public command entry point: ``python -m wearsense {preflight,run,analyze}``.
 
 Every action validates the frozen protocol first. ``preflight`` runs the data
-gates (T12) and never fits a model. ``run`` and ``analyze`` are not implemented:
-they exit nonzero so a scaffold cannot be mistaken for a result.
+gates (T12) and never fits a model. ``run`` (T25) trains only behind a matching
+freeze. ``analyze`` is not implemented and exits nonzero.
 """
 
 from __future__ import annotations
@@ -60,7 +60,39 @@ def cmd_run(args: argparse.Namespace) -> int:
     except storage.StorageError as error:
         return _refuse(f"run refused: {error}. A matching PASS preflight is required "
                        "before any training (REQ-011).")
-    return _refuse("run is not implemented yet (T03 scaffold). No model was trained.")
+    if not (args.out / "primary" / "freeze.json").is_file():
+        return _refuse("run refused: no protocol freeze. Both students must approve G5 "
+                       "and record it with the freeze command. No model was trained.")
+    import logging
+
+    from wearsense.runner import run_study  # training stack, loaded on demand
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    try:
+        manifest = run_study(args.data_root, args.out, args.protocol, mirror=args.mirror)
+    except Exception as error:  # noqa: BLE001 - nonzero exit; finished fits are kept
+        logging.exception("run stopped")
+        return _refuse(f"run stopped: {error}")
+    print(f"run {manifest['status']}: {manifest['n_fits']} fits, "
+          f"{manifest['n_selected']} selected models")
+    return 0 if manifest["status"] == "COMPLETE" else 1
+
+
+def cmd_freeze(args: argparse.Namespace) -> int:
+    problem = _check_protocol(args.protocol)
+    if problem is not None:
+        return problem
+    from wearsense.runner import create_freeze
+
+    try:
+        run_id = create_freeze(
+            args.data_root, args.out, args.protocol,
+            {"member1": args.member1, "member2": args.member2},
+            {"member1": args.member1_evidence, "member2": args.member2_evidence})
+    except Exception as error:  # noqa: BLE001
+        return _refuse(f"freeze refused: {error}")
+    print(f"protocol frozen: run {run_id}")
+    return 0
 
 
 def cmd_analyze(args: argparse.Namespace) -> int:
@@ -91,8 +123,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m wearsense",
         description="WearSense command interface (SPEC §4.2). preflight is "
-                    "implemented; run and analyze are not.")
-    sub = parser.add_subparsers(dest="command", metavar="{preflight,run,analyze}",
+                    "implemented, as are run and freeze; analyze is not.")
+    sub = parser.add_subparsers(dest="command", metavar="{preflight,run,freeze,analyze}",
                                 required=True)
 
     pre = sub.add_parser(
@@ -103,11 +135,23 @@ def build_parser() -> argparse.ArgumentParser:
     pre.set_defaults(handler=cmd_preflight)
 
     run = sub.add_parser(
-        "run", help="primary 72-fit run; refused without a matching PASS preflight (not yet implemented)",
-        description="Planned: refuse to start unless OUT/preflight_manifest.json has "
-                    "status PASS and the frozen protocol matches. Currently always exits 1.")
+        "run", help="primary 72-fit run; needs a PASS preflight and a freeze",
+        description="Resumable. Refuses without OUT/preflight_manifest.json PASS and a "
+                    "matching OUT/primary/freeze.json.")
     _add_common(run, data=True)
+    run.add_argument("--mirror", type=Path, default=None,
+                     help="backup folder that receives a copy of every finished file")
     run.set_defaults(handler=cmd_run)
+
+    frz = sub.add_parser(
+        "freeze", help="record the pre-test freeze after both students approved G5",
+        description="Writes OUT/primary/freeze.json once. Enter only approvals that "
+                    "were actually given, with a reference to where.")
+    _add_common(frz, data=True)
+    for name in ("member1", "member2"):
+        frz.add_argument(f"--{name}", required=True, help="approver name")
+        frz.add_argument(f"--{name}-evidence", required=True, help="where it was given")
+    frz.set_defaults(handler=cmd_freeze)
 
     ana = sub.add_parser(
         "analyze", help="metrics from saved OOF predictions, without training (not yet implemented)",
