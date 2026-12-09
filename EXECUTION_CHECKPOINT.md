@@ -47,3 +47,5 @@ Next: release commit = HEAD of `integration/primary` after the suite passes; sta
 Training: runs in `~/projects/wearsense-run` (do not edit it). Status: `scripts/primary_status.sh`.
 Resume after interruption: rerun the same tmux command; finished fits are skipped.
 After training: T29 audit, T30-T32 (Member 2), T33 (Member 1), T34, interpretability.
+
+Integrated suite: 570 passed, 0 failed (2026-12-08). Preflight PASS.
