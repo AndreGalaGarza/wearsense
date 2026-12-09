@@ -274,3 +274,11 @@ Recorded by Claude Code from Member 1's answers in the session. No GitHub commen
 ## 2026-12-09 — Primary run ff1a7a24e9cd4f56 finished
 
 Runner exit 0 at 00:27 EST. manifest.json: COMPLETE, 72 fits, 24 selected, no problems. Tables, ledger, scalers, histories, predictions and logs committed. Model files (171 MB, hashes in manifest.json) are not committed: ~/backups/wearsense/runs/primary/ and ~/backups/wearsense/runs/results-20261209T052711Z.tar.gz. Not yet audited (T29); no results interpreted.
+
+## 2026-12-09 — Post-run evidence (Claude Code for Member 1; nothing here modifies primary outputs)
+
+- T29 Member 1 part (`wearsense/run_audit.py`): **PASS**. 72 fit rows COMPLETE, one selection per fold and family, 8 scalers equal fresh training-only fits, 24 selected artifacts match manifest hashes and reproduce the saved held-out predictions, OOF has 25,311 rows = 3 x 8,437 identical window IDs with labels equal to the cohort. Freeze re-verified against the frozen source in `~/projects/wearsense-run`. Member 2's independent audit is still required for G6.
+- T33 (`wearsense/efficiency.py`): `results/efficiency/`. 1 CPU thread, one warm-up and five timed passes, single laptop. The audit ran just before and may have left some background load; treat timings as descriptive.
+- Supplementary CNN Integrated Gradients (`results/interpretability/`): rule fixed in `wearsense/attribution.py` before running (all test windows, true-class logit, zero baseline in normalized space, 32 steps). Median completeness error 0.010, maximum 0.055 (per-window absolute, summed attribution). Attribution is not causal importance. **Not agreed by Member 2.**
+- T34 partial: loss curves for selected CNN and LSTM and an efficiency figure in `results/plots/`. Performance, confusion, paired and importance figures wait for T30-T32 (Member 2).
+- Snapshot `~/backups/wearsense/20261209T154920Z` (repo bundle, worktree, run results with models; restore diffed).

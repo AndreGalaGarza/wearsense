@@ -1,0 +1,10 @@
+{
+  "auditor": "Member 1 side (Claude Code); independent Member 2 audit still required",
+  "n_artifacts_checked": 24,
+  "n_eligible_windows": 8437,
+  "n_fit_rows": 72,
+  "n_oof_rows": 25311,
+  "problems": [],
+  "run_id": "ff1a7a24e9cd4f56",
+  "status": "PASS"
+}
