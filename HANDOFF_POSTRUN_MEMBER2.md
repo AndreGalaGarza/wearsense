@@ -16,3 +16,6 @@ For T32 you only need the 8 RF files: `rf-models-ff1a7a24e9cd4f56.tar.gz` (29 MB
 - **Supplementary CNN Integrated Gradients** (`wearsense/attribution.py`, `results/interpretability/`): rule fixed before running (all test windows, true-class logit, zero baseline, 32 steps). Scope approved; the numerical settings still need to be agreed.
 - Optional: a short written confirmation of the 2026-12-09 approvals (none exists from you in the repo).
 - T34 figures that need your tables: performance, paired, confusion, importance.
+
+## Ownership agreed 2026-12-09 (Member 1 on behalf of both; see `results/experiment_log.md`)
+Yours: T29 audit, T30, T31, T32, and the **`analyze` command with its verification** (moved from Member 1). Member 1: RF file delivery, T34 figures, CNN and LSTM IG, T35 excluding `analyze`, T33. Both: report, slides, AI-use disclosure. Still wanted from you: written confirmation of the 2026-12-08 launch approval. Checklist: `REMAINING_WORK.md`.

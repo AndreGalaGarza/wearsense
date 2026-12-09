@@ -386,3 +386,10 @@ Wrist-only sensor ablation; Integrated Gradients; more class sets; alternative w
 **Decision source:** the project's 29-step **WearSense Grilling Interview**, confirmed interactively by the project owner through Decision 29. The later interview's confirmed design supersedes conflicting earlier *proposals* while remaining subordinate to newer instructor instructions.
 
 **Change-control note:** This document should be placed under version control. After the preprocessing quality gate passes, preserve a dated, immutable experiment-config snapshot. Subsequent editorial updates to this narrative must not silently change the executed protocol.
+
+
+---
+
+## Addendum 2026-12-09 (appended; earlier decisions D01-D29 unchanged)
+
+Division of responsibilities for the post-training work was communicated by Member 1 on behalf of both students. Full text and open items: `results/experiment_log.md`, section "Final division of responsibilities and sequence". It changes ownership of T32 (now Member 2) and of the `analyze` command (now Member 2). It changes no scientific decision.

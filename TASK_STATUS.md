@@ -6742,3 +6742,9 @@ Actual evidence is in `results/experiment_log.md`. Nothing below is a signature.
 
 - **G5, T22, supplementary IG for CNN and LSTM: confirmed and approved by both students on 2026-12-09** (reported by Member 1; no written record from Member 2 in the repo). This is a later, separate confirmation; the run was launched under the 2026-12-08 verbal approval above.
 - Approval is not completion. IG for CNN: implemented and run (before approval). IG for LSTM: **not implemented, not run.** T22 review artifact: none beyond this record. G6, G7 not recorded.
+
+# Addendum 2026-12-09 (third): ownership update (communicated by Member 1 for both; details in `results/experiment_log.md`)
+
+- Assigned (not completed): Member 2 owns T29 audit, T30, T31, T32 and the `analyze` command including its verification. Member 1 owns RF-file delivery, T34 remaining figures, CNN and LSTM IG, T35 except `analyze`, and T33. This supersedes the PLAN assignment of `analyze` (T35 "Member 1 drives") and of T32 ("Shared RF").
+- Still open and not covered by the agreement: T33 review, G6-G9, runner review, T36-T38.
+- Member 2 written confirmation of the 2026-12-08 launch: **not received**. Off-laptop backup: **not established**.
