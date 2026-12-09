@@ -1,0 +1,100 @@
+"""T34 (part): figures drawn only from saved run files. No fitting.
+
+Learning curves of each fold's selected CNN and LSTM, and the efficiency
+overview. Performance, confusion and importance figures wait for the T30-T32
+tables (Member 2).
+
+Usage: ``python -m wearsense.reporting --out results``
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+
+from matplotlib.figure import Figure
+
+
+def _rows(path: Path) -> list[dict[str, str]]:
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _label(rows: list[dict[str, str]]) -> str:
+    synthetic = any(r.get("scientific_status") == "NON-SCIENTIFIC" for r in rows)
+    return " (NON-SCIENTIFIC synthetic)" if synthetic else ""
+
+
+def learning_curves(out_dir: Path, family: str) -> Path:
+    out = Path(out_dir)
+    epochs = _rows(out / "neural_epochs.csv")
+    selection = _rows(out / "selection.csv")
+    chosen = {int(r["fold"]): r for r in selection
+              if r["family"] == family and r["selected"] == "True"}
+    figure = Figure(figsize=(14, 6.5), layout="constrained")
+    axes = figure.subplots(2, 4, sharex=True, sharey=True).ravel()
+    for axis, fold in zip(axes, range(1, 9)):
+        axis.set_title(f"Fold {fold}")
+        if fold not in chosen:
+            axis.set_title(f"Fold {fold}: not available")
+            continue
+        candidate = chosen[fold]["candidate_id"]
+        history = [r for r in epochs
+                   if int(r["fold"]) == fold and r["candidate_id"] == candidate]
+        x = [int(r["epoch"]) for r in history]
+        axis.plot(x, [float(r["train_loss"]) for r in history], color="#0072B2",
+                  label="Training")
+        axis.plot(x, [float(r["validation_loss"]) for r in history], color="#D55E00",
+                  linestyle="--", label="Validation")
+        axis.axvline(int(chosen[fold]["best_epoch"]), color="0.5", linewidth=1,
+                     linestyle=":", label="Kept epoch")
+        axis.set_title(f"Fold {fold}: {candidate}")
+    for axis in axes[4:]:
+        axis.set_xlabel("Epoch")
+    for axis in axes[::4]:
+        axis.set_ylabel("Weighted cross-entropy")
+    axes[0].legend(frameon=False)
+    figure.suptitle(f"Selected {family.upper()}: training and validation loss"
+                    + _label(_rows(out / "training_runs.csv")))
+    target = out / "plots" / f"loss_curves_{family}.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(target, dpi=200)
+    return target
+
+
+def efficiency_figure(out_dir: Path) -> Path:
+    out = Path(out_dir)
+    rows = _rows(out / "efficiency" / "efficiency.csv")
+    families = ("rf", "cnn", "lstm")
+    panels = (("search_fit_seconds", "Three-configuration fit time (s)"),
+              ("median_ms_per_window", "CPU inference (ms per window)"),
+              ("size_mb", "Saved model size (MB)"))
+    figure = Figure(figsize=(12, 3.8), layout="constrained")
+    for axis, (column, title) in zip(figure.subplots(1, 3), panels):
+        for position, family in enumerate(families):
+            values = [float(r[column]) for r in rows if r["family"] == family]
+            axis.scatter([position] * len(values), values, color="#0072B2", alpha=0.7)
+        axis.set_xticks(range(3), [f.upper() for f in families])
+        axis.set_title(title)
+        axis.set_ylim(bottom=0)
+    figure.suptitle("Cost per fold (each point is one held-out subject)" + _label(rows))
+    target = out / "plots" / "efficiency.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(target, dpi=200)
+    return target
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m wearsense.reporting")
+    parser.add_argument("--out", type=Path, default=Path("results"))
+    args = parser.parse_args(argv)
+    written = [learning_curves(args.out, family) for family in ("cnn", "lstm")]
+    if (args.out / "efficiency" / "efficiency.csv").is_file():
+        written.append(efficiency_figure(args.out))
+    print(*written, sep="\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
