@@ -139,6 +139,7 @@ def ig_heatmaps(out_dir: Path) -> Path:
     figure.suptitle("Integrated Gradients (exploratory, noncausal): selected networks, "
                     "all held-out windows")
     target = out / "plots" / "integrated_gradients_heatmaps.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(target, dpi=200)
     return target
 
