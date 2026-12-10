@@ -2,7 +2,8 @@
 
 Every action validates the frozen protocol first. ``preflight`` runs the data
 gates (T12) and never fits a model. ``run`` (T25) trains only behind a matching
-freeze. ``analyze`` is not implemented and exits nonzero.
+freeze. ``analyze`` (T30) recomputes the metrics from a finished run's saved OOF
+predictions only (no training, no raw data) and writes them to OUT/metrics/.
 """
 
 from __future__ import annotations
@@ -96,12 +97,24 @@ def cmd_freeze(args: argparse.Namespace) -> int:
 
 
 def cmd_analyze(args: argparse.Namespace) -> int:
-    problem = _check_protocol(args.protocol)
-    if problem is not None:
-        return problem
-    return _refuse(
-        "analyze is not implemented yet. It needs saved OOF predictions from a "
-        "completed run. Nothing was computed.")
+    problem = _check_protocol(args.protocol)  # frozen protocol must be valid first
+    if problem is not None:  # invalid or missing protocol
+        return problem  # already reported
+    for name in ("manifest.json", "oof_predictions.csv"):  # inputs of a finished run
+        if not (args.out / name).is_file():  # checked before loading the numerical stack
+            return _refuse(f"analyze refused: {args.out / name} not found. analyze needs a "
+                           "finished run's manifest.json and oof_predictions.csv. "
+                           "Nothing was computed.")  # actionable message, exit 1
+    import json  # printing the summary
+
+    from wearsense.analysis import AnalysisError, analyze  # T30 metrics, loaded on demand
+
+    try:  # every refusal becomes a clear message and exit 1
+        summary = analyze(args.out, args.protocol)  # validate OOF, score, write OUT/metrics/
+    except (AnalysisError, OSError, KeyError, ValueError) as error:  # bad or inconsistent inputs
+        return _refuse(f"analyze refused: {error}")  # nonzero exit
+    print(json.dumps(summary, indent=2))  # pooled scores and output fingerprints
+    return 0  # success
 
 
 def _add_common(parser: argparse.ArgumentParser, *, data: bool) -> None:
@@ -122,8 +135,8 @@ def _add_common(parser: argparse.ArgumentParser, *, data: bool) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m wearsense",
-        description="WearSense command interface (SPEC §4.2). preflight is "
-                    "implemented, as are run and freeze; analyze is not.")
+        description="WearSense command interface (SPEC §4.2): preflight, run, freeze "
+                    "and analyze.")  # all four commands implemented
     sub = parser.add_subparsers(dest="command", metavar="{preflight,run,freeze,analyze}",
                                 required=True)
 
@@ -154,9 +167,12 @@ def build_parser() -> argparse.ArgumentParser:
     frz.set_defaults(handler=cmd_freeze)
 
     ana = sub.add_parser(
-        "analyze", help="metrics from saved OOF predictions, without training (not yet implemented)",
-        description="Planned: compute metrics and figures from saved predictions and logs "
-                    "only. Currently exits 1.")
+        "analyze", help="metrics from saved OOF predictions; never trains or reads raw data",
+        description="Reads OUT/manifest.json and OUT/oof_predictions.csv of a COMPLETE, "
+                    "non-synthetic run (the OOF hash must match the manifest) and writes "
+                    "OUT/metrics/: pooled.csv, by_subject.csv, by_class.csv, raw and "
+                    "row-normalized confusion CSVs per model, analysis_manifest.json. "
+                    "Exits 1 with a reason if the inputs are missing or inconsistent.")  # inputs, outputs, failure
     _add_common(ana, data=False)
     ana.set_defaults(handler=cmd_analyze)
     return parser

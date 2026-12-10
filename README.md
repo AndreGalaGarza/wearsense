@@ -64,12 +64,13 @@ Changing any value requires a reviewed protocol revision (new `protocol_version`
 
 ## Commands
 
-Primary run: `ff1a7a24e9cd4f56` (72 fits COMPLETE; do not rerun). `freeze` records the G5 approval; `run` refuses without a matching freeze and is resumable. `analyze` is not implemented yet (Member 2).
+Primary run: `ff1a7a24e9cd4f56` (72 fits COMPLETE; do not rerun). `freeze` records the G5 approval; `run` refuses without a matching freeze and is resumable. `analyze` (Member 2) recomputes the T30 metrics (pooled, per-participant and per-class scores, confusion matrices) from the run's saved `oof_predictions.csv` only, never training or reading raw data, and writes them to `<out>/metrics/`; it refuses unless the run is COMPLETE and the OOF file matches its manifest hash.
 
 ```bash
 python -m wearsense preflight --data-root data/PAMAP2_Dataset --out results
 python -m wearsense freeze    --help
 python -m wearsense run       --data-root data/PAMAP2_Dataset --out results
+python -m wearsense analyze   --out results                       # T30 metrics from saved OOF -> results/metrics/ (only after G6)
 python -m wearsense.run_audit --out <results dir of the run>      # read-only audit of a finished run
 python -m wearsense.efficiency --out <run results>                # T33 measurements (CPU, 5 timed passes)
 python -m wearsense.efficiency --summarize-only --out results     # per-family summary, no re-measurement

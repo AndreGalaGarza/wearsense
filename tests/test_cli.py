@@ -1,7 +1,9 @@
 """T03 CLI scaffold tests (REQ-011, REQ-038 support).
 
-The scaffold must show help, reject bad arguments, refuse every action it cannot
-perform, never write PASS or COMPLETE, and import no numerical or training stack.
+The CLI must show help, reject bad arguments, refuse every action whose inputs or
+gates are not met, never write PASS or COMPLETE when refusing, and import no
+numerical or training stack before a refusal. ``analyze`` (T30) succeeds only on a
+finished run's saved OOF predictions.
 """
 
 from __future__ import annotations
@@ -58,13 +60,73 @@ def test_unknown_option_is_a_usage_error() -> None:
     assert result.returncode == 2
 
 
-@pytest.mark.parametrize("args", [["run"], ["analyze"]])
-def test_every_action_refuses_and_exits_nonzero(args: list[str], tmp_path: Path) -> None:
-    result = _run(*args, "--out", str(tmp_path / "out"))
+def test_run_refuses_and_exits_nonzero(tmp_path: Path) -> None:
+    result = _run("run", "--out", str(tmp_path / "out"))
     assert result.returncode == 1
     assert result.stderr.startswith("error:")
-    assert "not implemented" in result.stderr or "refused" in result.stderr
+    assert "refused" in result.stderr
     assert "COMPLETE" not in result.stdout + result.stderr
+
+
+def test_analyze_without_a_finished_run_refuses(tmp_path: Path) -> None:
+    result = _run("analyze", "--out", str(tmp_path / "out"))  # empty results folder
+    assert result.returncode == 1  # nothing to analyze
+    assert result.stderr.startswith("error: analyze refused:")  # clear reason
+    assert "manifest.json not found" in result.stderr  # names the missing input
+    assert "not implemented" not in result.stderr  # analyze is implemented now
+    assert not (tmp_path / "out" / "metrics").exists()  # nothing written
+
+
+_ACTIVITY = [1, 2, 3, 4, 5, 6, 7, 12, 13, 16, 17]  # class ID -> original activity ID
+
+
+def _finished_run(folder: Path, *, oof_hash: str | None = None) -> Path:
+    """Tiny OOF table (3 models, 2 participants) plus a matching COMPLETE manifest."""
+    import hashlib  # manifest fingerprint
+    import json  # manifest file
+
+    folder.mkdir(parents=True)  # results folder
+    lines = ["model,fold,test_subject,window_id,true_class,pred_class,"  # OOF header
+             "original_true_id,original_pred_id,selected_config"]
+    configs = {"rf": "RF-1", "cnn": "CNN-1", "lstm": "LSTM-1"}  # selected per model
+    for model, config in configs.items():  # each model
+        for fold, subject, pairs in ((1, 101, [(0, 0), (0, 1), (1, 1)]), (2, 102, [(1, 0), (2, 2)])):  # (true, pred)
+            for i, (t, p) in enumerate(pairs):  # each window
+                lines.append(f"{model},{fold},{subject},Protocol/subject{subject}.dat:{200 * i}-{200 * i + 200},"
+                             f"{t},{p},{_ACTIVITY[t]},{_ACTIVITY[p]},{config}")  # one prediction
+    oof = folder / "oof_predictions.csv"  # OOF path
+    oof.write_text("\n".join(lines) + "\n", encoding="utf-8")  # write it
+    digest = oof_hash or hashlib.sha256(oof.read_bytes()).hexdigest()  # real or deliberately wrong hash
+    (folder / "manifest.json").write_text(json.dumps({  # minimal COMPLETE manifest
+        "status": "COMPLETE", "synthetic": False, "problems": [], "run_id": "cli-fixture",
+        "tables_sha256": {"oof_predictions.csv": digest},
+        "models": [{"fold": f, "family": m, "selected": c} for m, c in configs.items() for f in (1, 2)]}),
+        encoding="utf-8")
+    return folder  # results folder
+
+
+def test_analyze_on_a_finished_run_writes_metrics(tmp_path: Path) -> None:
+    import json  # parse the printed summary
+
+    out = _finished_run(tmp_path / "out")  # valid inputs
+    result = _run("analyze", "--out", str(out))  # the public command
+    assert result.returncode == 0, result.stderr  # success
+    summary = json.loads(result.stdout)  # printed JSON summary
+    assert summary["run_id"] == "cli-fixture" and set(summary["pooled"]) == {"rf", "cnn", "lstm"}  # all models
+    assert summary["pooled"]["rf"]["n_windows"] == 5  # every window once
+    # Pooled rf: class 0 TP=1 FP=1 FN=1 -> 1/2; class 1 TP=1 FP=1 FN=1 -> 1/2; class 2 -> 1; fixed 11 classes.
+    assert summary["pooled"]["rf"]["macro_f1_fixed11"] == pytest.approx(2 / 11)  # hand value
+    names = {"pooled.csv", "by_subject.csv", "by_class.csv", "analysis_manifest.json"}  # main outputs
+    names |= {f"confusion_{m}_{k}.csv" for m in ("rf", "cnn", "lstm") for k in ("raw", "normalized")}  # matrices
+    assert {p.name for p in (out / "metrics").iterdir()} == names  # exactly these files
+
+
+def test_analyze_refuses_a_tampered_oof_table(tmp_path: Path) -> None:
+    out = _finished_run(tmp_path / "out", oof_hash="0" * 64)  # manifest hash does not match
+    result = _run("analyze", "--out", str(out))  # the public command
+    assert result.returncode == 1  # refused
+    assert "analyze refused" in result.stderr and "differs from the hash" in result.stderr  # reason
+    assert not (out / "metrics").exists()  # nothing written
 
 
 def test_preflight_on_missing_data_records_fail(tmp_path: Path) -> None:
