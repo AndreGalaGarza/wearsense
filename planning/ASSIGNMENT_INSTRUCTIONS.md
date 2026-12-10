@@ -61,3 +61,9 @@ To prepare for audience questions, consider the following:
 - How did I properly split train and test sets to not bias my assessments?
 - Why is deep learning necessary or advantageous over a traditional non-deep learning baseline for this dataset?
 - How can I explain the clinical or biological significance of my work?
+
+### Decision reported December 10, 2026
+
+*Reported by the repository owner (Member 1) in the session instructions of 2026-12-10. Date and channel of the professor's statement are not recorded; no written instructor evidence is in the repository.*
+
+The instructor has explicitly permitted AI-generated report and presentation content, provided both students can explain the work themselves. Per the owner, this supersedes the Dec 8 sentence "Nothing here authorizes AI-written report prose or presentation content". It does not waive disclosure or other academic-integrity requirements; the report package therefore carries a truthful AI-use disclosure (`submission/AI_USE_DISCLOSURE.md`). Both students must still be able to explain everything at the Dec 11 presentation.

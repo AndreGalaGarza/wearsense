@@ -6771,3 +6771,13 @@ Verbatim text and scope: `results/experiment_log.md` ("Member 2 written confirma
 - LSTM IG remains "not converged, not interpreted". Option A: Member 1 approved; **Member 2 approval PENDING** (not recorded as given).
 - G7 (both students verify every figure): **NOT recorded**. T34 is technically complete, human-pending.
 - Observation (not interpreted): participant 108 CNN supported-class macro-F1 = 0.21 (RF 0.80); worth Member 2's attention.
+
+# Addendum 2026-12-10 (second): Member 2 approvals and reviews reported by Member 1 (no written Member 2 text in the repository)
+
+Reported by the owner on 2026-12-10; recorded as reported, not independently evidenced:
+- Member 2 **approved LSTM IG Option A** (not converged, not interpreted).
+- Member 2 completed **T30–T32 verification**, **T33 timing review**, the **`runner.py` review** and the **RF portion of T29**.
+- The 16 selected CNN/LSTM checkpoints and 8 fold scalers (with checksums) were shared with Member 2 via Google Drive; **Member 2's independent audit of them is outstanding** (T29 neural part; G6 depends on it).
+- Member 2 created a shared Overleaf project and agreed to the division of responsibilities.
+- Instructor permission for AI-generated report/presentation content: owner-reported, see `planning/ASSIGNMENT_INSTRUCTIONS.md`.
+- G6, G7, G8, G9 sign-offs by both students: **not recorded**; they are personal human acts.
