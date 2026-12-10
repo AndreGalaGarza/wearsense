@@ -329,6 +329,44 @@ def reconcile_oof(oof, expected, roster, chosen, families, activity_of_class):
     return problems, recon, {m: dict(sorted(support[m].items())) for m in families}  # results
 
 
+def neural_reload(artifact: Path, family: str, fold: int, entry: dict, scaler_file: Path, protocol_path: Path,
+                  normalized: np.ndarray, saved: np.ndarray, expected: dict) -> tuple[dict, list[str]]:
+    """Reload one selected CNN/LSTM checkpoint and compare its predictions with the saved OOF ones.
+
+    Uses the run's own loader (``storage.load_checkpoint``: hash, fold and scaler checks) and
+    architecture factories, on CPU with the run's settings (``seed_everything``: one thread).
+    ``expected`` holds what the checkpoint record must say: candidate, seed and the strict-best
+    epoch recomputed by this audit. Exact agreement is required; mismatches are counted, not hidden.
+    """
+    from types import SimpleNamespace  # minimal fold object for the loader
+
+    from wearsense import storage  # checkpoint loader (REQ-035)
+    from wearsense.config import load_protocol  # protocol for the model factories
+    from wearsense.models import make_cnn, make_lstm, model_inputs  # architectures and input layout
+    from wearsense.training import predict, seed_everything  # CPU inference as in the run
+
+    problems = []  # collected problem messages
+    tag = f"fold {fold} {family}"  # prefix for messages
+    protocol = load_protocol(protocol_path)  # validated protocol object
+    factory = {"cnn": make_cnn, "lstm": make_lstm}[family]  # architecture for this family
+    spec = SimpleNamespace(fold=fold, test_subject=entry["test"], train_subjects=entry["train"])  # what the loader checks
+    try:  # the loader refuses changed files, other folds and other scalers
+        model, record = storage.load_checkpoint(artifact, lambda c: factory(c, protocol), spec, sha256(scaler_file))
+    except storage.StorageError as error:  # refused
+        return {"status": "FAIL", "reload": f"refused: {error}"}, [f"{tag}: checkpoint reload refused: {error}"]
+    for field, want in (("family", family), ("candidate_id", expected["candidate"]), ("seed", expected["seed"]),  # identity
+                        ("epoch", expected["best_epoch"]), ("scientific_status", "primary")):  # kept epoch, status
+        if record.get(field) != want:  # record disagrees with the audit
+            problems.append(f"{tag}: checkpoint record {field} {record.get(field)!r}, expected {want!r}")  # report it
+    seed_everything(expected["seed"])  # same CPU settings as the run's prediction pass
+    predicted = np.asarray(predict(model, model_inputs(normalized, family)), dtype=np.int64)  # reload predictions
+    reproduced = int((predicted == np.asarray(saved, dtype=np.int64)).sum())  # windows that agree
+    if reproduced != len(saved):  # any disagreement fails the check
+        problems.append(f"{tag}: reload reproduces {reproduced}/{len(saved)} saved predictions")  # report the count
+    return {"status": "PASS" if not problems else "FAIL", "reload": "ok", "checkpoint_epoch": record.get("epoch"),  # result
+            "reproduced_saved_predictions": reproduced}, problems  # count and problems
+
+
 # ---------------------------------------------------------------- full audit
 
 def _local(run_dir: Path, run_id: str, recorded: str) -> Path:
@@ -519,9 +557,15 @@ def audit_run(out_dir: Path, data_root: Path, protocol_path: Path, roster_path: 
                 problems.append(f"fold {f} {m}: {unit['model_path']} hash MISMATCH")  # report it
                 artifact_rows.append({**row, "status": "FAIL"})  # record it
                 continue  # do not load a changed file
-            if m != "rf":  # neural reload is not implemented in this audit
-                limitations.append(f"fold {f} {m}: hash matched; reload not implemented in the Member 2 audit")  # note it
-                artifact_rows.append({**row, "status": "HASH_ONLY"})  # record it
+            if m != "rf":  # neural: reload the checkpoint and reproduce the saved predictions
+                history = [(int(x["epoch"]), float(x["validation_macro_f1"])) for x in epochs  # this fit's epochs
+                           if _key(x) == (f, m, unit["selected"])]
+                saved_pred = np.array([oof_pred[(m, w.window_id)] for w in test_windows])  # saved OOF predictions
+                result, found = neural_reload(artifact, m, f, e, path, protocol_path, normalized, saved_pred,  # reload
+                                              {"candidate": unit["selected"], "seed": seed,  # expected identity
+                                               "best_epoch": best_epoch(history)[0]})  # strict-best epoch, recomputed
+                problems += found  # add any problems
+                artifact_rows.append({**row, **result})  # record the outcome
                 continue  # next family
             side = json.loads(artifact.with_suffix(".json").read_text(encoding="utf-8"))  # RF provenance record
             if (side["fold"], side["test_subject"], side["validation_subject"], tuple(sorted(side["train_subjects"])),  # fold and people

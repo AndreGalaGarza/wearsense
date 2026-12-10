@@ -6789,3 +6789,14 @@ Reported by the owner on 2026-12-10; recorded as reported, not independently evi
 - **G6:** blocked on Member 2's independent audit of the 16 neural checkpoints (pending). **G7/G8/G9:** not recorded; they require both students.
 - Package: `scripts/make_submission_zip.sh` (code + small results, from committed HEAD) and `scripts/make_overleaf_packages.sh` (Overleaf zips). GitHub repo visibility is PRIVATE: Member 1 must give the instructor access or make it public (not changed by Claude).
 - Full test suite on the final code (working tree, real data present read-only): **674 passed** (1080 s), 2026-12-10.
+
+# Addendum 2026-12-10 (fourth): T29 Member 2 audit complete; T29 and G6 PASS from Member 2
+
+Written by Claude Code under Member 2's direction; details and hashes in `results/experiment_log.md` ("T29 Member 2 audit completed for the CNN/LSTM checkpoints").
+- **T29: COMPLETE.** Member 2's independent audit now covers the 16 selected CNN/LSTM checkpoints: hash match, reload through the run's loader, checkpoint record (candidate, seed, strict-best epoch) and **exact** reproduction of all saved held-out predictions (8,437/8,437 per family). With the 8 RF models: 24/24 selected artifacts PASS. Audit status `PASS`, 0 problems, 0 limitations (`results/audit/audit_member2.json` `5dc6669f…6c76`). Member 1's audit (`audit_member1.json`) also PASS; counts agree (72 fits, 8,437 windows, 25,311 OOF rows, 24 artifacts).
+- **T29 sign-off (Member 2, 2026-12-10): PASS**, given in session. Replaces the 2026-12-09 conditional PASS.
+- **G6: Member 2 PASS (2026-12-10).** Member 1's G6 sign-off: **not recorded**. G6 is complete once Member 1 signs.
+- Tests: `tests/test_audit_member2.py` 39 passed; full suite 682 passed, 1 skipped (container).
+- Code changes (`wearsense/audit_member2.py`, `tests/test_audit_member2.py`) and the regenerated audit files are **not committed**.
+- Not checked: the 32 non-selected CNN/LSTM checkpoints (not on Member 2's machine; not required by G6/REQ-035); archive-level zip hashes (files checked individually instead).
+- G7, G8, G9: unchanged, not recorded.

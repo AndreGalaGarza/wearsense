@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Dec 10, 2026):** the frozen primary run `ff1a7a24e9cd4f56` (release `066cfe4`, 72 fits, 24 selected models) is COMPLETE. T30–T32 tables are generated (`results/metrics/`, `results/interpretability/rf_permutation_*`) and the T34 figures are rendered (`results/plots/`; sources and hashes in `results/plots/figure_sources.csv`). Member 2's review of these outputs (G6/G7) is **pending**; no result has been interpreted. Dataset: https://doi.org/10.24432/C5NW2H. Repository: https://github.com/AndreGalaGarza/wearsense. Contract: [`planning/SPEC.md`](planning/SPEC.md); tasks: [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Dec 10, 2026):** the frozen primary run `ff1a7a24e9cd4f56` (release `066cfe4`, 72 fits, 24 selected models) is COMPLETE. T30–T32 tables are generated (`results/metrics/`, `results/interpretability/rf_permutation_*`) and the T34 figures are rendered (`results/plots/`; sources and hashes in `results/plots/figure_sources.csv`). Member 2's independent T29 audit (all 24 selected models reloaded, saved predictions reproduced exactly) passed on Dec 10 and Member 2 signed G6; Member 1's G6 sign-off and G7 are **pending**; no result has been interpreted. Dataset: https://doi.org/10.24432/C5NW2H. Repository: https://github.com/AndreGalaGarza/wearsense. Contract: [`planning/SPEC.md`](planning/SPEC.md); tasks: [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 

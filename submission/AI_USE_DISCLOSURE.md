@@ -24,7 +24,7 @@ Claude Code (Anthropic), using Claude Opus 5.5, Claude Sonnet 5.5 and Claude Hai
 
 ## 4. What humans did (as recorded; not independently verified here)
 - Set the research design, scientific constants and approvals (D01–D29, G5 freeze); owner-reported approvals by both students are in `TASK_STATUS.md` (e.g., G5 on 2026-12-08/09, Integrated Gradients protocol, LSTM-IG "Option A" approved by both per owner report).
-- Member 2 independently audited the run (RF part and artifacts) and, as reported by Member 1, completed verification of T30–T32, the T33 timing review and a `runner.py` review; the independent audit of the 16 neural checkpoints is **pending** at the time of writing.
+- Member 2 independently audited the run (RF part and artifacts) and, as reported by Member 1, completed verification of T30–T32, the T33 timing review and a `runner.py` review; Member 2's independent audit of the 16 neural checkpoints (hash, reload and exact reproduction of saved predictions, run by Claude Code under Member 2's direction) was completed on Dec 10, 2026, and Member 2 signed T29 and G6 as PASS.
 - Decisions on scope (11 classes, omitted sensor comparison, linking rather than shipping the dataset) came from the students and the instructor (Dec 8 record).
 
 ## 5. Limits of verification (stated plainly)

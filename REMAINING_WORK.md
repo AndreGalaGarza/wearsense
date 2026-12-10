@@ -9,7 +9,7 @@ Deadline: Fri 2026-12-11, 3:30 PM Eastern. Primary run `ff1a7a24e9cd4f56` is COM
 - [x] **M2** written confirmation of approval of the 2026-12-08 launch: received 2026-12-09 via Member 1 (verbatim in `results/experiment_log.md`)
 
 ## Analysis (Member 2 leads T29-T32)
-- [ ] **M2** T29 independent audit (Member 1 side done: `results/audit/audit_member1.json`, PASS) -> G6
+- [x] **M2** T29 independent audit: PASS 2026-12-10, incl. reload of the 16 CNN/LSTM checkpoints (`results/audit/audit_member2.json`); Member 1 side PASS (`audit_member1.json`) -> G6
 - [ ] **M2** T30 pooled/subject/class metrics and confusion matrices
 - [ ] **M2** T31 paired comparisons and top-3 confusions
 - [ ] **M2** T32 RF grouped permutation importance (needs the 8 RF files; 720 repeats)
@@ -48,6 +48,6 @@ Deadline: Fri 2026-12-11, 3:30 PM Eastern. Primary run `ff1a7a24e9cd4f56` is COM
 
 ## Required earlier tasks not covered by the 2026-12-09 agreement
 - [ ] T33 timing-denominator review (computed; M2 reviews)
-- [ ] G6 (after T29 both sides), G7 (figures/statistics), G8 (reproducibility), G9 (package) sign-offs by both
+- [ ] G6 (Member 2 PASS recorded 2026-12-10; **Member 1 sign-off outstanding**), G7 (figures/statistics), G8 (reproducibility), G9 (package) sign-offs by both
 - [ ] Review of `runner.py` (T23/T25) by Member 2, and Member 1's cross-review of T30-T32 outputs
 - [ ] Check Canvas requirements and AI-annotation instructions on 2026-12-11 before submitting

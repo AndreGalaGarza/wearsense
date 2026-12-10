@@ -319,3 +319,80 @@ def test_real_run_audit_finds_no_problems():
     assert report["counts"]["oof_rows"] == 25311 and report["counts"]["eligible_windows"] == 8437  # OOF coverage
     rf = [r for r in report["_artifacts"] if r["family"] == "rf"]  # RF artifact rows
     assert len(rf) == 8 and all(r["status"] == "PASS" for r in rf)  # all eight reproduce their predictions
+    neural = [r for r in report["_artifacts"] if r["family"] in NEURAL]  # CNN/LSTM artifact rows
+    assert len(neural) == 16  # one per fold and network family
+    present = [r for r in neural if r["status"] != "NOT_AVAILABLE"]  # checkpoints on this machine
+    assert all(r["status"] == "PASS" and r["reproduced_saved_predictions"] == r["n_test_windows"]  # exact replay
+               for r in present)
+
+
+# ---------------------------------------------------------------- neural checkpoint reload
+
+def _neural_case(tmp_path, family="cnn", epoch=3):
+    """Small real network saved with the run's checkpoint code, plus its inputs and predictions."""
+    from types import SimpleNamespace  # minimal fold object
+
+    from wearsense import storage  # checkpoint writer
+    from wearsense.config import load_protocol  # protocol object
+    from wearsense.models import make_cnn, make_lstm, model_inputs  # architectures
+    from wearsense.training import predict  # CPU inference
+
+    protocol = load_protocol(Path("configs/protocol.json"))  # frozen protocol
+    candidate = f"{family.upper()}-1"  # smallest configuration
+    model = {"cnn": make_cnn, "lstm": make_lstm}[family](candidate, protocol)  # random weights
+    fold = SimpleNamespace(fold=1, test_subject=101, validation_subject=102, train_subjects=(103,))  # fold identity
+    scaler = tmp_path / "fold_101.json"  # stand-in scaler file
+    scaler.write_text('{"fold": 1}', encoding="utf-8")  # any content; only its hash matters
+    path = tmp_path / f"fold1_{candidate}.pt"  # checkpoint path
+    storage.save_checkpoint(path, model, family=family, candidate_id=candidate, fold=fold, epoch=epoch,  # save it
+                            seed=42, scaler_sha256=am.sha256(scaler))
+    x = np.random.default_rng(0).normal(size=(6, 200, 18)).astype(np.float32)  # six normalized windows
+    saved = predict(model, model_inputs(x, family))  # what the run would have saved
+    entry = {"test": 101, "train": (103,)}  # roster entry
+    expected = {"candidate": candidate, "seed": 42, "best_epoch": epoch}  # what the record must say
+    return path, family, entry, scaler, x, saved, expected  # everything neural_reload needs
+
+
+@pytest.mark.parametrize("family", NEURAL)
+def test_neural_reload_reproduces_saved_predictions(tmp_path, family):
+    path, fam, entry, scaler, x, saved, expected = _neural_case(tmp_path, family)  # clean case
+    row, problems = am.neural_reload(path, fam, 1, entry, scaler, Path("configs/protocol.json"), x, saved, expected)  # reload
+    assert problems == [] and row["status"] == "PASS" and row["reproduced_saved_predictions"] == 6  # exact replay
+
+
+def test_neural_reload_counts_changed_predictions(tmp_path):
+    path, fam, entry, scaler, x, saved, expected = _neural_case(tmp_path)  # clean case
+    changed = saved.copy()  # saved predictions
+    changed[0] = (changed[0] + 1) % 11  # one window disagrees
+    row, problems = am.neural_reload(path, fam, 1, entry, scaler, Path("configs/protocol.json"), x, changed, expected)  # reload
+    assert row["status"] == "FAIL" and row["reproduced_saved_predictions"] == 5  # counted, not hidden
+    assert any("reproduces 5/6" in p for p in problems)  # clear message
+
+
+def test_corrupted_checkpoint_is_refused_on_reload(tmp_path):
+    path, fam, entry, scaler, x, saved, expected = _neural_case(tmp_path)  # clean case
+    data = bytearray(path.read_bytes())  # checkpoint bytes
+    data[-20] ^= 0xFF  # flip one byte
+    path.write_bytes(bytes(data))  # corrupt it
+    row, problems = am.neural_reload(path, fam, 1, entry, scaler, Path("configs/protocol.json"), x, saved, expected)  # reload
+    assert row["status"] == "FAIL" and "hash mismatch" in problems[0]  # refused before loading
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda e, s: e.update(test=102), "different fold"),  # checkpoint from another fold
+    (lambda e, s: s.write_text('{"fold": 2}', encoding="utf-8"), "different scaler"),  # other fold's scaler
+])
+def test_wrong_fold_or_scaler_is_refused_on_reload(tmp_path, change, message):
+    path, fam, entry, scaler, x, saved, expected = _neural_case(tmp_path)  # clean case
+    entry = dict(entry)  # copy before changing
+    change(entry, scaler)  # inject the fault
+    row, problems = am.neural_reload(path, fam, 1, entry, scaler, Path("configs/protocol.json"), x, saved, expected)  # reload
+    assert row["status"] == "FAIL" and message in problems[0]  # refused with the reason
+
+
+@pytest.mark.parametrize("field, value", [("best_epoch", 4), ("candidate", "CNN-2"), ("seed", 7)])
+def test_checkpoint_record_must_match_the_audit(tmp_path, field, value):
+    path, fam, entry, scaler, x, saved, expected = _neural_case(tmp_path)  # clean case
+    expected = {**expected, field: value}  # the audit expects something else
+    row, problems = am.neural_reload(path, fam, 1, entry, scaler, Path("configs/protocol.json"), x, saved, expected)  # reload
+    assert row["status"] == "FAIL" and any("checkpoint record" in p for p in problems)  # disagreement reported

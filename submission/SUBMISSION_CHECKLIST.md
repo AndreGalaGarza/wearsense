@@ -14,7 +14,7 @@ Shirley's shared Overleaf project already exists; it was not accessed. Upload-re
 ## Must be done personally by the students
 - **Both:** read `report/report.pdf` and the slides end to end; check every number you will say; rehearse once with a timer (`submission/SPEAKER_NOTES.md`); read `submission/STUDY_GUIDE.md`.
 - **Both:** fill in the personal attestations at the end of `submission/AI_USE_DISCLOSURE.md` (if you choose to), and confirm the AI-use statement matches what the instructor required (check Canvas for any AI annotation field on Dec 11).
-- **Both:** G6–G9 sign-offs (`TASK_STATUS.md`); nothing is recorded as signed.
-- **Member 2:** finish the independent audit of the 16 neural checkpoints (hash + reload) if you want G6 recorded as complete; confirm in writing the approvals reported on your behalf.
+- **Both:** G6–G9 sign-offs (`TASK_STATUS.md`). G6: Member 2 PASS recorded 2026-12-10; Member 1 still to sign. G7–G9: nothing recorded.
+- **Member 2:** ~~finish the independent audit of the 16 neural checkpoints~~ done 2026-12-10 (T29 PASS, `results/audit/audit_member2.json`); confirm in writing the approvals reported on your behalf.
 - **Member 1:** give the instructor access to the GitHub repository (or make it public); copy `~/backups/wearsense/` off the laptop if not done; submit on Canvas before 3:30 PM ET.
 - Verify the references' volume/page details in the report's bibliography before relying on them.
