@@ -1,0 +1,37 @@
+{
+  "code_sha256": {
+    "wearsense/comparisons.py": "c2ca559500b332b6d1f72cfdd9a91602c4a77cb6513ca47b309a171daf648400"
+  },
+  "conventions": {
+    "confusion_pairs": "unordered a<b off-diagonal, CM[a,b]+CM[b,a] descending, ties by ascending original activity IDs; zero pairs excluded",
+    "difference": "first minus second",
+    "outcome": "win/loss/tie for the first model; tie if |difference| <= 1e-12",
+    "pairs": [
+      "rf-cnn",
+      "rf-lstm",
+      "cnn-lstm"
+    ],
+    "ranking": "descending pooled fixed-11 macro-F1 only"
+  },
+  "created_utc": "2026-12-10T19:16:37+00:00",
+  "inputs_sha256": {
+    "analysis_manifest.json": "5fdc1af8bf0ce5425b86cf54d1154e43b9ea93a8d594985cb8c0f52119f7322c",
+    "by_class.csv": "e569e2b5bbdd054626565d2191335ab2e8cccd8a5e2bf6cd8b0304abadcaff90",
+    "by_subject.csv": "b723ef4c4702111cf2aa7f47378e535489baa48ed038988d144369dfa78f9c44",
+    "confusion_cnn_raw.csv": "bbcf4a8657385545f5b7c6e8026c0df209f813c5f7602cc957b242e608383ec6",
+    "confusion_lstm_raw.csv": "29e49cf93f623cd6b824dffd281ab5d60e56073b55d6c5dc9e804c70e2ca1525",
+    "confusion_rf_raw.csv": "d07cf64976b418907744814d8e83d5c4a330344ba51b9c93c6cd0ab523bbc084",
+    "pooled.csv": "270e1e551d90d25f542899002c74c2a07cd5a4703ecf904eafd673569d377c35"
+  },
+  "outputs_sha256": {
+    "comparison_notes.md": "2d39cda7d152a39ad253540fda0c9f87f06fdd806853b00806aad7af91ad253a",
+    "model_differences.csv": "7bb2f86bb36f66b9bc0a6ab70905752da53a6935f7f64c180c69b42ba9c44f65",
+    "model_ranking.csv": "def4e30884c1e88c8e45f92a379066db8795bcc5e964696a09b29b8979b88905",
+    "paired_by_subject.csv": "a537974330317fd02949943229b6cfa9024341548b38ef623aedbb247cfaac91",
+    "paired_summary.csv": "54215477e173295faf09eba249d64d25fd0a184edb70fdb36b62ff40e0fd26f2",
+    "top_confusions.csv": "c1c84003629d9c01675e39e446e34b41780ab8f6d7073e181147a2df60122a24"
+  },
+  "run_id": "ff1a7a24e9cd4f56",
+  "source": "T30 metric files only; no refit, no raw data, no significance tests",
+  "task": "T31"
+}

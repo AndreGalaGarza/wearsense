@@ -6763,3 +6763,11 @@ Verbatim text and scope: `results/experiment_log.md` ("Member 2 written confirma
 - T35: existing audit/clean-clone evidence reused; README not yet updated; final recheck after IG code NOT done. Loss curves: verified (`scripts/verify_loss_curves.py` PASS), validation-F1 curves added.
 - 2026-12-09 later: Option A (LSTM IG "not converged, not interpreted") approved by Member 1; **Member 2 approval PENDING**. IG heatmap (CNN only) and `ig_provenance.json` generated. Member 1 Phase 2 deliverables complete pending full-suite result and Member 2 review.
 - 2026-12-09: T35 clean-clone recheck on daf076f PASS (586 passed, read-only data, data hashes unchanged); guard hardened. LSTM IG decision still provisional (Member 2 approval pending).
+
+# Addendum 2026-12-10: T34 figures and tables (written by Claude Code for Member 1)
+
+- T30–T32 outputs generated from the frozen run (no refit): `results/metrics/` (pooled, by_subject, by_class, 6 confusion CSVs, ranking, paired, top confusions), `results/interpretability/rf_permutation_*` (720 repeats; 8 baselines equal saved OOF). Independent recomputation (sklearn from `oof_predictions.csv`: pooled macro-F1, confusion, subject F1; T32 aggregation) **PASS**. These outputs were produced by running Member 2's code; **Member 2 review: PENDING**.
+- T34 figures in `results/plots/`: performance_pooled, per_class_f1, paired_subject_scores, confusion_{rf,cnn,lstm} (raw + row-normalized), rf_permutation_importance; reused loss/validation-F1 curves (`verify_loss_curves.py` PASS), efficiency, CNN IG heatmap. Provenance: `results/plots/figure_sources.csv`. Tests: `tests/test_reporting_t34.py`.
+- LSTM IG remains "not converged, not interpreted". Option A: Member 1 approved; **Member 2 approval PENDING** (not recorded as given).
+- G7 (both students verify every figure): **NOT recorded**. T34 is technically complete, human-pending.
+- Observation (not interpreted): participant 108 CNN supported-class macro-F1 = 0.21 (RF 0.80); worth Member 2's attention.

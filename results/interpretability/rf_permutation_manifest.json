@@ -1,0 +1,68 @@
+{
+  "caveats": [
+    "Descriptive, post-selection analysis on held-out participants; it did not and cannot influence any model, feature or selection choice.",
+    "A drop measures how much this fitted forest's score relied on that channel's four features in this participant's windows; it is not a causal effect of the sensor and not a retrained ablation.",
+    "Correlated channels can stand in for each other, so a small, zero or negative drop does not show a channel carries no information.",
+    "Permuting one channel's features can create feature combinations that never occur in real movement.",
+    "Location rows average the six channel scores of that location; no location's channels were permuted together."
+  ],
+  "code_sha256": {
+    "wearsense/interpretation.py": "f0edac1166f5a51d09afd1cf6b3f90b9e2917085ebe71b662b762acf8a05f820"
+  },
+  "counts": {
+    "baselines": 8,
+    "negative_deltas": 97,
+    "repeats": 720,
+    "zero_deltas": 0
+  },
+  "created_utc": "2026-12-10T19:18:14+00:00",
+  "inputs_sha256": {
+    "manifest.json": "27ed401bf433ca84558e8068c4afa56c9d8cb1a98426da2edf27fa58ee24c30a",
+    "models/fold1_rf_selected.joblib": "87f898fcf827f999177ec186c80a5a623f7c3538a4e3f360326f6817d6fccfa4",
+    "models/fold2_rf_selected.joblib": "cc6fe7b1173567152c458aeed7cdcca27a8676a11bc2c3a56377f6a72e8e7770",
+    "models/fold3_rf_selected.joblib": "3fb04d954171216a07e19f28f8a1f659a77dbedb47f0273393bc1d2478b5d027",
+    "models/fold4_rf_selected.joblib": "7583e557d874b0b7a9c637cedd11b35229e7c9786a533c88d79725fb91dd21bc",
+    "models/fold5_rf_selected.joblib": "6d8022df45566746ea02edcabc59f16f1bdf6ded6c60506dd6f5fe557adbd10f",
+    "models/fold6_rf_selected.joblib": "f7c7a504da5b48f2370409c2fdf45e84e2f4f5c06940ad0631bf27753013f945",
+    "models/fold7_rf_selected.joblib": "08c44e753caba3147184ca320833e3a357849132ece3a99b968dbd75862b5986",
+    "models/fold8_rf_selected.joblib": "de2ef0bf2cac88e7daf1bc3aeb250bf4244113bb8e124464529655c6f9f19822",
+    "normalization/fold_101.json": "cb74dafada70ff4e663c88858776d4176e0d5766afb63f37d69501887e3990af",
+    "normalization/fold_102.json": "152777bf69644ed7b67cc9c983f7bbf07b76723b0f24fa096571263a0dfb1323",
+    "normalization/fold_103.json": "ee146c51e58b290561a1659fc245af6dd6820997d4b4d9d8129142af3a9078e5",
+    "normalization/fold_104.json": "71de80ecde5d76a17452656016111c0668b5b93955d63046700618cd2c838fee",
+    "normalization/fold_105.json": "560ab833d5b7fabefceef1e46a5bdc43b6e3c4aa4c916bec662fa4242701040a",
+    "normalization/fold_106.json": "e4986a66bc54403f59fae3b15cecd743c2877affc12d73ef203ad58936b3f67e",
+    "normalization/fold_107.json": "58a5015e3f1dccdc10d29a130f14f12b8b7f70dcc0d8582bb4bf4f2bc859416d",
+    "normalization/fold_108.json": "90037451d3d2239fcd64d4b1e2c3d2c24cfbf13cfa765edb8a33380fed03bbd1",
+    "oof_predictions.csv": "f161a56be3c4436d24424245f7641d01c85a7412195d3c60401db9a453ee8207"
+  },
+  "method": {
+    "clip_negative_deltas": false,
+    "data": "held_out_test_subject_after_selection",
+    "delta": "baseline_minus_permuted",
+    "features_per_channel": 4,
+    "feeds_back_into_design": false,
+    "location_summary": "mean_of_channel_importances_within_subject_then_across_subjects",
+    "method": "grouped_channel_permutation",
+    "metric": "subject_supported_class_macro_f1",
+    "model_family": "rf",
+    "n_repeats": 5,
+    "permutation_rng": "numpy.random.default_rng([rng_seed, test_subject, channel_id, repeat]).permutation(n_windows)",
+    "refit": false,
+    "rng_seed": 42,
+    "score": "supported-class macro-F1 of the held-out participant (wearsense.evaluation)",
+    "sd": "sample SD (n-1)",
+    "shared_row_permutation_within_channel": true,
+    "subject_weighting": "equal",
+    "total_repeat_scores": 720
+  },
+  "outputs_sha256": {
+    "rf_permutation_baselines.csv": "dae3a89853a52a42435a63533d6d59e43198edc90ebf9590cd9d0bb319a0e07f",
+    "rf_permutation_by_subject_channel.csv": "703ccafeda0f35cecc104718fe4701184fbf9be1a2c437ee8647c10aa25394c6",
+    "rf_permutation_channel_summary.csv": "4389bb97d5c78e05f24103210d7647a2575ff46b4dc41042359af610cdb6b71e",
+    "rf_permutation_location_summary.csv": "5d9f6083b8d523d6c23d2b76a673b42e84e69af9c567895649edcf7860183b72",
+    "rf_permutation_repeats.csv": "dbce00ade6c368e275d99c245a0d952121e4904ba9b2c43307a9c878a868727a"
+  },
+  "run_id": "ff1a7a24e9cd4f56",
+  "task": "T32"
+}

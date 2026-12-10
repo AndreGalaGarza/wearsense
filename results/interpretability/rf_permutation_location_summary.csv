@@ -1,0 +1,4 @@
+location,summary_type,n_channels,n_subjects,mean_across_subjects,sd_across_subjects,min_subject_value,max_subject_value
+hand,"mean of six channel scores per participant, then mean across participants (NOT a whole-location permutation or ablation)",6,8,0.02320698203323271,0.0101721925675531,0.011220460198917918,0.042490909745735876
+chest,"mean of six channel scores per participant, then mean across participants (NOT a whole-location permutation or ablation)",6,8,0.014623939025789146,0.007031700957034339,0.008584660882486146,0.02775182832723025
+ankle,"mean of six channel scores per participant, then mean across participants (NOT a whole-location permutation or ablation)",6,8,0.025736774719809768,0.011523830948993778,0.009636674340135097,0.041213029043965115

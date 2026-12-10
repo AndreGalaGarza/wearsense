@@ -1,0 +1,49 @@
+{
+  "code_sha256": {
+    "wearsense/analysis.py": "b15ebc17280e0246888e692de8e469b506e6af1d443fa3759d01110feb287e6e",
+    "wearsense/evaluation.py": "2dcbf961823969ceb73ec2eb7c4df660363fb3c07ae9e125532de28a09365d46"
+  },
+  "counts": {
+    "cnn": 8437,
+    "lstm": 8437,
+    "rf": 8437
+  },
+  "created_utc": "2026-12-10T19:14:30+00:00",
+  "inputs_sha256": {
+    "manifest.json": "27ed401bf433ca84558e8068c4afa56c9d8cb1a98426da2edf27fa58ee24c30a",
+    "oof_predictions.csv": "f161a56be3c4436d24424245f7641d01c85a7412195d3c60401db9a453ee8207"
+  },
+  "outputs_sha256": {
+    "by_class.csv": "e569e2b5bbdd054626565d2191335ab2e8cccd8a5e2bf6cd8b0304abadcaff90",
+    "by_subject.csv": "b723ef4c4702111cf2aa7f47378e535489baa48ed038988d144369dfa78f9c44",
+    "confusion_cnn_normalized.csv": "0577ced87dc04caf94fbbc16a42f078135e5ccdbc8b8fba4778709a7e9c55727",
+    "confusion_cnn_raw.csv": "bbcf4a8657385545f5b7c6e8026c0df209f813c5f7602cc957b242e608383ec6",
+    "confusion_lstm_normalized.csv": "a7ef94fb2220c99864ba3fb9d3a0c0f37fded365ef1e79fa832430178ef87a3d",
+    "confusion_lstm_raw.csv": "29e49cf93f623cd6b824dffd281ab5d60e56073b55d6c5dc9e804c70e2ca1525",
+    "confusion_rf_normalized.csv": "b7824e2d3d735a15e68bad498d1695b3f5376e1f7f664bf1369e99cba45b9d82",
+    "confusion_rf_raw.csv": "d07cf64976b418907744814d8e83d5c4a330344ba51b9c93c6cd0ab523bbc084",
+    "pooled.csv": "270e1e551d90d25f542899002c74c2a07cd5a4703ecf904eafd673569d377c35"
+  },
+  "policy": {
+    "average": "macro",
+    "labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pooled": "concatenate all held-out windows, then score",
+    "subject_macro_f1": "mean over classes present in that subject's ground truth",
+    "zero_division": 0
+  },
+  "run_id": "ff1a7a24e9cd4f56",
+  "source": "saved OOF predictions only; no refit, no raw data",
+  "task": "T30"
+}
