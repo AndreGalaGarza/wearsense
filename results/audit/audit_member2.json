@@ -1,0 +1,96 @@
+{
+  "auditor": "Member 2 (independent; Claude Code under Member 2's direction)",
+  "counts": {
+    "artifacts": {
+      "NOT_AVAILABLE": 16,
+      "PASS": 8
+    },
+    "class_support": {
+      "cnn": {
+        "0": 950,
+        "1": 901,
+        "2": 902,
+        "3": 685,
+        "4": 342,
+        "5": 776,
+        "6": 765,
+        "7": 572,
+        "8": 514,
+        "9": 869,
+        "10": 1161
+      },
+      "lstm": {
+        "0": 950,
+        "1": 901,
+        "2": 902,
+        "3": 685,
+        "4": 342,
+        "5": 776,
+        "6": 765,
+        "7": 572,
+        "8": 514,
+        "9": 869,
+        "10": 1161
+      },
+      "rf": {
+        "0": 950,
+        "1": 901,
+        "2": 902,
+        "3": 685,
+        "4": 342,
+        "5": 776,
+        "6": 765,
+        "7": 572,
+        "8": 514,
+        "9": 869,
+        "10": 1161
+      }
+    },
+    "eligible_windows": 8437,
+    "fit_keys": 72,
+    "fit_record_artifacts_not_present": {
+      ".json": 48,
+      ".pt": 48
+    },
+    "fit_record_artifacts_verified": {
+      ".csv": 48,
+      ".json": 72
+    },
+    "max_scaler_abs_diff": 0.0,
+    "nn_histories": 48,
+    "oof_rows": 25311,
+    "raw_files_matching_freeze": 8
+  },
+  "inputs_sha256": {
+    "manifest.json": "27ed401bf433ca84558e8068c4afa56c9d8cb1a98426da2edf27fa58ee24c30a",
+    "neural_epochs.csv": "161dda9ac9ff9e0a44f6f927a27a11789a2a50d8019b152250c45c1b90fb04dd",
+    "oof_predictions.csv": "f161a56be3c4436d24424245f7641d01c85a7412195d3c60401db9a453ee8207",
+    "selection.csv": "66b81e533787974c3a3df699af15b0fae3336dd049f38995a7ce535e3c440f8b",
+    "training_runs.csv": "07c34fb5340a14af775d7e95833135efd85eccba54ee8843c73718c8ad1bb920"
+  },
+  "limitations": [
+    "fold 1 cnn: models/fold1_CNN-1.pt not available to Member 2; hash and reload not checked",
+    "fold 1 lstm: models/fold1_LSTM-2.pt not available to Member 2; hash and reload not checked",
+    "fold 2 cnn: models/fold2_CNN-2.pt not available to Member 2; hash and reload not checked",
+    "fold 2 lstm: models/fold2_LSTM-3.pt not available to Member 2; hash and reload not checked",
+    "fold 3 cnn: models/fold3_CNN-1.pt not available to Member 2; hash and reload not checked",
+    "fold 3 lstm: models/fold3_LSTM-3.pt not available to Member 2; hash and reload not checked",
+    "fold 4 cnn: models/fold4_CNN-1.pt not available to Member 2; hash and reload not checked",
+    "fold 4 lstm: models/fold4_LSTM-2.pt not available to Member 2; hash and reload not checked",
+    "fold 5 cnn: models/fold5_CNN-1.pt not available to Member 2; hash and reload not checked",
+    "fold 5 lstm: models/fold5_LSTM-2.pt not available to Member 2; hash and reload not checked",
+    "fold 6 cnn: models/fold6_CNN-2.pt not available to Member 2; hash and reload not checked",
+    "fold 6 lstm: models/fold6_LSTM-3.pt not available to Member 2; hash and reload not checked",
+    "fold 7 cnn: models/fold7_CNN-1.pt not available to Member 2; hash and reload not checked",
+    "fold 7 lstm: models/fold7_LSTM-3.pt not available to Member 2; hash and reload not checked",
+    "fold 8 cnn: models/fold8_CNN-3.pt not available to Member 2; hash and reload not checked",
+    "fold 8 lstm: models/fold8_LSTM-2.pt not available to Member 2; hash and reload not checked"
+  ],
+  "outputs_sha256": {
+    "artifact_checks_member2.csv": "fc683faa5ff025b55ec1a2a313b7f1586a1a2ae886e543c6074f527c7bf04a73",
+    "oof_reconciliation.csv": "82da0c88ed20e7e02c91c023dc15ea54ae3320f374949d7fe78caaaee5d3c8e2"
+  },
+  "problems": [],
+  "run_id": "ff1a7a24e9cd4f56",
+  "status": "PASS_WITH_LIMITATIONS"
+}
