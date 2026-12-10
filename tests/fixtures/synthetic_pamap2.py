@@ -60,7 +60,11 @@ def write_recording(out_dir: str | Path, subject_id: int, lines: list[str]) -> P
     if subject_id < MIN_SYNTHETIC_SUBJECT:
         raise ValueError(f"synthetic subject IDs must be >= {MIN_SYNTHETIC_SUBJECT}")
     target_dir = Path(out_dir).resolve()
-    if target_dir == _RAW_TREE or _RAW_TREE in target_dir.parents:
+    # Path-independent guard: a clone's data/ may be a symlink to the real tree (resolve() then
+    # differs from _RAW_TREE), so also refuse any PAMAP2_Dataset tree or a dir with real subject files.
+    real_files = any(target_dir.glob("subject[0-9][0-9][0-9].dat")) if target_dir.is_dir() else False
+    if (target_dir == _RAW_TREE or _RAW_TREE in target_dir.parents
+            or "PAMAP2_Dataset" in target_dir.parts or real_files):
         raise ValueError("refusing to write synthetic data under the raw data tree")
     target_dir.mkdir(parents=True, exist_ok=True)
     (target_dir / MARKER_NAME).write_text(

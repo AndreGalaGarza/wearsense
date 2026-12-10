@@ -70,3 +70,17 @@ def test_writing_under_raw_data_tree_is_refused() -> None:
     with pytest.raises(ValueError, match="raw data tree"):
         fx.write_recording(raw, 901, fx.synthetic_lines([1], samples_per_run=1))
     assert not (raw / "synthetic_subject901.dat").exists()
+
+
+def test_guard_refuses_symlinked_raw_tree(tmp_path) -> None:
+    """Regression (2026-12-09): a clone's data/ symlinked to the real tree must still be refused."""
+    real = tmp_path / "elsewhere" / "PAMAP2_Dataset" / "Protocol"
+    real.mkdir(parents=True)
+    (real / "subject101.dat").write_text("x")
+    link = tmp_path / "clone" / "data"
+    link.parent.mkdir()
+    link.symlink_to(real.parent.parent)
+    for target in (link / "PAMAP2_Dataset" / "Protocol", real):
+        with pytest.raises(ValueError, match="raw data tree"):
+            fx.write_recording(target, 901, fx.synthetic_lines([1], samples_per_run=1))
+    assert not list(real.glob("synthetic*")) and not (real / fx.MARKER_NAME).exists()
