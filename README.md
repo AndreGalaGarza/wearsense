@@ -64,17 +64,26 @@ Changing any value requires a reviewed protocol revision (new `protocol_version`
 
 ## Commands
 
-Public commands (SPEC §4.2). `preflight` never trains. `freeze` records both students' G5 approval; `run` refuses without a matching freeze and is resumable. `analyze` is not implemented yet.
+Primary run: `ff1a7a24e9cd4f56` (72 fits COMPLETE; do not rerun). `freeze` records the G5 approval; `run` refuses without a matching freeze and is resumable. `analyze` is not implemented yet (Member 2).
 
 ```bash
 python -m wearsense preflight --data-root data/PAMAP2_Dataset --out results
+python -m wearsense freeze    --help
 python -m wearsense run       --data-root data/PAMAP2_Dataset --out results
-python -m wearsense analyze   --out results
+python -m wearsense.run_audit --out <results dir of the run>      # read-only audit of a finished run
+python -m wearsense.efficiency --out <run results>                # T33 measurements (CPU, 5 timed passes)
+python -m wearsense.efficiency --summarize-only --out results     # per-family summary, no re-measurement
+python -m wearsense.reporting --out results                       # loss, validation-F1, efficiency (+IG) figures
+python scripts/verify_loss_curves.py results <run results>        # curves trace to the 48 recorded histories
+python -m wearsense.attribution --family cnn --out results --run-root <run results>   # supplementary IG
 python -m pytest -q
-
-python -m wearsense.normalization   # rerun preflight, save the eight fold scalers
-python -m wearsense.smoke           # NON-SCIENTIFIC synthetic RF end-to-end check
 ```
+
+Model checkpoints (`*.pt`, RF forests) are git-ignored and live under `<run results>/primary/ff1a7a24e9cd4f56/models/`; hashes are in `results/manifest.json`.
+
+## Supplementary Integrated Gradients (exploratory, noncausal)
+
+Protocol (approved 2026-12-09, `results/experiment_log.md`): selected checkpoints, all held-out windows, true-class pre-softmax logit, zero baseline in standardized space, 32 midpoint steps, 32-vs-64 convergence check on a deterministic subset with thresholds fixed in `wearsense/attribution.py`. **CNN: converged (results in `results/interpretability/cnn_*`). LSTM: did not meet the convergence criteria up to 256-vs-512 steps; no LSTM attributions are reported** (diagnostics: `results/interpretability/lstm_ig_convergence_diagnostics.json`). IG is not used for selection and is not comparable with RF permutation importance.
 
 ## Repository layout (current)
 
