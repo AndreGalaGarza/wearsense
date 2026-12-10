@@ -4,7 +4,7 @@
 
 An offline, reproducible comparison of a 1D CNN, an LSTM, and a random forest on the PAMAP2 Protocol recordings (subjects 101–108, 11 activity classes, 18 IMU channels) with leave-one-subject-out evaluation.
 
-> **Status (Dec 9, 2026):** the frozen primary run `ff1a7a24e9cd4f56` (release `066cfe4`, 72 fits, 24 selected models) is COMPLETE; Member 1's audit passed (`results/audit/`). Pooled metrics, paired comparisons and RF importance (T30–T32, Member 2) and the independent audit are **not done yet**. No result has been interpreted. Dataset: https://doi.org/10.24432/C5NW2H. Repository: https://github.com/AndreGalaGarza/wearsense. Contract: [`planning/SPEC.md`](planning/SPEC.md); tasks: [`planning/PLAN.md`](planning/PLAN.md).
+> **Status (Dec 10, 2026):** the frozen primary run `ff1a7a24e9cd4f56` (release `066cfe4`, 72 fits, 24 selected models) is COMPLETE. T30–T32 tables are generated (`results/metrics/`, `results/interpretability/rf_permutation_*`) and the T34 figures are rendered (`results/plots/`; sources and hashes in `results/plots/figure_sources.csv`). Member 2's review of these outputs (G6/G7) is **pending**; no result has been interpreted. Dataset: https://doi.org/10.24432/C5NW2H. Repository: https://github.com/AndreGalaGarza/wearsense. Contract: [`planning/SPEC.md`](planning/SPEC.md); tasks: [`planning/PLAN.md`](planning/PLAN.md).
 
 ## Project documents
 
@@ -74,7 +74,9 @@ python -m wearsense analyze   --out results                       # T30 metrics 
 python -m wearsense.run_audit --out <results dir of the run>      # read-only audit of a finished run
 python -m wearsense.efficiency --out <run results>                # T33 measurements (CPU, 5 timed passes)
 python -m wearsense.efficiency --summarize-only --out results     # per-family summary, no re-measurement
-python -m wearsense.reporting --out results                       # loss, validation-F1, efficiency (+IG) figures
+python -m wearsense.comparisons                                # T31 ranking/paired/top-confusion tables -> results/metrics/
+python -m wearsense.interpretation --out results --out-dir results/interpretability   # T32 RF permutation (needs the 8 saved forests)
+python -m wearsense.reporting --out results                       # all T34 figures + figure_sources.csv
 python scripts/verify_loss_curves.py results <run results>        # curves trace to the 48 recorded histories
 python -m wearsense.attribution --family cnn --out results --run-root <run results>   # supplementary IG
 python -m pytest -q
