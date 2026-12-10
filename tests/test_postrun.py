@@ -24,7 +24,7 @@ def test_integrated_gradients_exact_for_a_linear_model() -> None:
     model = nn.Sequential(nn.Flatten(), nn.Linear(18 * 200, 11))
     x = torch.randn(3, 18, 200)
     targets = torch.tensor([0, 4, 10])
-    attributions, error = integrated_gradients(model, x, targets, steps=4)
+    attributions, error, _ = integrated_gradients(model, x, targets, steps=4)
     weight = model[1].weight[targets].reshape(3, 18, 200)
     torch.testing.assert_close(attributions, (x * weight).detach())
     assert error.abs().max() < 1e-3
