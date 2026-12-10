@@ -1,0 +1,273 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\graphicspath{{../report/figures/}}
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber\hspace{1em}\vspace{0.5em}}
+\definecolor{rfc}{HTML}{0072B2}\definecolor{cnnc}{HTML}{D55E00}\definecolor{lstmc}{HTML}{009E73}
+\newcommand{\spk}[1]{\hfill{\scriptsize\color{gray}[#1]}}
+\title{Cross-Subject Activity Recognition from Three Wearable IMUs}
+\subtitle{Random Forest vs.\ 1D-CNN vs.\ LSTM on PAMAP2 (leave-one-subject-out)}
+\author{Andre Gala-Garza \and Shirley Toribio}
+\institute{BIOSTAT 664 \quad December 11, 2026}
+\date{}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+%--------------------------------------------------------------- 1 INTRODUCTION
+\section{Introduction}
+\begin{frame}{Introduction: will it work on a new person?}
+\spk{Speaker A}
+\begin{itemize}\setlength\itemsep{0.6em}
+\item Wearable motion sensors track physical activity in health research.
+\item A model is only useful if it works on \textbf{people it was not trained on}: sensor placement and movement style differ between people.
+\item \textbf{Data:} PAMAP2 (Reiss \& Stricker 2012): IMUs on hand, chest, ankle; 8 participants (101--108); 11 activities.
+\end{itemize}
+\vspace{0.5em}
+\begin{block}{Research question}
+Tested on unseen participants, does a CNN or an LSTM on raw sensor windows beat a random forest on summary features at recognising 11 activities, and which channels do the models use?
+\end{block}
+Primary score: pooled out-of-fold \textbf{macro-F1} over 11 classes.
+\end{frame}
+
+%--------------------------------------------------------------- 2 METHODS
+\section{Methods}
+\begin{frame}{Methods: data and preprocessing}
+\spk{Speaker A}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}\setlength\itemsep{0.4em}
+\item 18 channels: 3 IMUs $\times$ (3-axis accelerometer + 3-axis gyroscope), 100 Hz
+\item \textbf{Windows:} 200 samples = 2 s, no overlap, never crossing person / recording / label / time-gap boundaries
+\item Rejected if an endpoint is missing, a run of $>5$ NaNs, or $>36$ NaNs; the rest linearly interpolated on timestamps
+\item \textbf{9,414 candidate $\rightarrow$ 8,437 windows} kept (977 rejected)
+\item Participant 109 excluded (insufficient coverage); participants 103, 104 lack some classes
+\end{itemize}
+\column{0.42\textwidth}
+\begin{tabular}{rr}\toprule Participant & Windows\\\midrule
+101&1076\\102&1033\\103&815\\104&1004\\105&1185\\106&1157\\107&1047\\108&1120\\\bottomrule\end{tabular}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Methods: leave-one-subject-out without leakage}
+\spk{Speaker A}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.36cm,font=\tiny]
+\foreach \f/\t/\v in {1/101/105,2/102/106,3/103/108,4/104/101,5/105/108,6/106/105,7/107/101,8/108/106}{
+  \node[left] at (0.4,-\f) {Fold \f};
+  \foreach \s in {101,...,108}{
+    \pgfmathtruncatemacro{\col}{\s-100}
+    \ifnum\s=\t \node[fill=red!60,minimum width=0.98cm,minimum height=0.32cm,text=white] at (\col,-\f) {test};
+    \else\ifnum\s=\v \node[fill=orange!70,minimum width=0.98cm,minimum height=0.32cm] at (\col,-\f) {valid.};
+    \else \node[fill=blue!25,minimum width=0.98cm,minimum height=0.32cm] at (\col,-\f) {train};\fi\fi}}
+\foreach \s in {101,...,108}{\pgfmathtruncatemacro{\col}{\s-100}\node at (\col,0) {\s};}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}\setlength\itemsep{0.2em}\small
+\item Validation person: choose the configuration and epoch. Test person: touched once, at the end.
+\item One $z$-score scaler per fold, fitted on training windows only; class weights from training labels only
+\item Design, grids and selection rule \textbf{frozen before any fit}; no retraining after selection; seed 42
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Methods: three model families, three candidates each}
+\spk{Speaker A}
+\begin{center}
+\begin{tikzpicture}[node distance=0.25cm,font=\scriptsize,box/.style={draw,rounded corners,minimum height=0.6cm,align=center,inner sep=3pt}]
+\node[box,fill=rfc!15] (r1) {window\\$18\times200$};
+\node[box,fill=rfc!15,right=of r1] (r2) {mean, SD, min, max\\per channel $\rightarrow$ 72};
+\node[box,fill=rfc!15,right=of r2] (r3) {Random forest\\200 trees};
+\node[box,fill=rfc!15,right=of r3] (r4) {11 classes};
+\draw[-{Stealth}] (r1)--(r2);\draw[-{Stealth}] (r2)--(r3);\draw[-{Stealth}] (r3)--(r4);
+\node[box,fill=cnnc!15,below=0.3cm of r1] (c1) {window\\$18\times200$};
+\node[box,fill=cnnc!15,right=of c1] (c2) {Conv1d(k=5)+BN\\+ReLU+Pool};
+\node[box,fill=cnnc!15,right=of c2] (c3) {Conv1d(k=5)+BN\\+ReLU+Pool};
+\node[box,fill=cnnc!15,right=of c3] (c4) {global pool\\dropout 0.3};
+\node[box,fill=cnnc!15,right=of c4] (c5) {11 classes};
+\draw[-{Stealth}] (c1)--(c2);\draw[-{Stealth}] (c2)--(c3);\draw[-{Stealth}] (c3)--(c4);\draw[-{Stealth}] (c4)--(c5);
+\node[box,fill=lstmc!15,below=0.3cm of c1] (l1) {window\\$200\times18$};
+\node[box,fill=lstmc!15,right=of l1] (l2) {LSTM, 1 layer\\final hidden state};
+\node[box,fill=lstmc!15,right=of l2] (l3) {dropout 0.3};
+\node[box,fill=lstmc!15,right=of l3] (l4) {11 classes};
+\draw[-{Stealth}] (l1)--(l2);\draw[-{Stealth}] (l2)--(l3);\draw[-{Stealth}] (l3)--(l4);
+\end{tikzpicture}
+\end{center}
+\vspace{0.1em}
+\scriptsize
+\begin{tabular}{llp{6cm}}\toprule
+Family & Grid (3 candidates) & Training\\\midrule
+RF & max depth 10 / 20 / none & balanced class weights\\
+CNN & filters (32,64) / (64,128) / (128,256) & Adam $10^{-3}$, wd $10^{-4}$, batch 64,\\
+LSTM & hidden 32 / 64 / 128 & weighted CE, $\le$60 epochs, patience 10\\\bottomrule\end{tabular}
+\\[0.1em]\tiny 72 fits = 3 families $\times$ 3 candidates $\times$ 8 folds; 24 selected models; 48 neural training histories.
+\end{frame}
+
+\begin{frame}{Methods: selection and evaluation}
+\spk{Speaker A}
+\begin{itemize}\setlength\itemsep{0.6em}
+\item \textbf{Selection (validation participant only):} keep the epoch with strictly highest validation macro-F1; choose the best of 3 candidates per family and fold.
+\item \textbf{Test:} each selected model predicts its held-out person once; the 8 folds are concatenated (8,437 windows per model).
+\item \textbf{Primary metric:} pooled out-of-fold macro-F1, fixed 11 classes.
+\item \textbf{Secondary:} accuracy, per-class F1, confusion matrices, per-participant macro-F1 over classes the participant performed; paired comparison on the same 8 people (descriptive, no significance test).
+\item \textbf{Interpretability (after selection, descriptive):} RF grouped channel permutation (720 repeats); CNN Integrated Gradients.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------------------- 3 RESULTS
+\section{Results}
+\begin{frame}{Results: the random forest is best on new people}
+\spk{Speaker B}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{performance_pooled}
+\column{0.5\textwidth}
+\small
+\begin{tabular}{lrr}\toprule Model & Macro-F1 & Accuracy\\\midrule
+RF & \textbf{0.876} & 0.870\\ CNN & 0.753 & 0.756\\ LSTM & 0.707 & 0.709\\\bottomrule\end{tabular}
+\begin{itemize}\setlength\itemsep{0.3em}
+\item RF $>$ CNN and RF $>$ LSTM for \textbf{8 of 8} participants
+\item CNN $>$ LSTM for 7 of 8
+\item Dots = per-person scores (not components of the bars)
+\item 8 people: descriptive, no confidence interval
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Results: paired per-participant comparison}
+\spk{Speaker B}
+\includegraphics[width=\linewidth]{paired_subject_scores}\\
+{\small Each line = one held-out participant. RF$-$CNN median $+0.054$ (range $+0.012$ to $+0.589$); RF$-$LSTM median $+0.131$.}
+\end{frame}
+
+\begin{frame}{Results: where the models fail}
+\spk{Speaker B}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth]{per_class_f1}
+\column{0.4\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.35em}
+\item RF: every class F1 $>0.79$
+\item Networks weakest on Sitting (CNN 0.52, LSTM 0.59), Running (CNN 0.55), Descending stairs (LSTM 0.58)
+\item Top confusions: Sitting$\leftrightarrow$Standing (RF 146, CNN 234); Sitting$\rightarrow$Ironing (LSTM 200 of 901); Vacuum$\leftrightarrow$Ironing; RF: Nordic walking$\rightarrow$Walking (100 of 765)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Results: confusion matrices (RF)}
+\spk{Speaker B}
+\centering\includegraphics[width=0.92\linewidth]{confusion_rf}
+\end{frame}
+
+\begin{frame}{Results: training and validation loss (CNN)}
+\spk{Speaker B}
+\centering\includegraphics[width=0.95\linewidth]{loss_curves_cnn}\\
+{\scriptsize Training loss falls in every fold; validation loss is flat in some folds and rises early in others (folds 3, 5, 7): fit to the six training people. Kept epoch = best validation macro-F1.}
+\end{frame}
+
+\begin{frame}{Results: training and validation loss (LSTM)}
+\spk{Speaker B}
+\centering\includegraphics[width=0.95\linewidth]{loss_curves_lstm}\\
+{\scriptsize Same pattern; all 48 runs stopped by early stopping (mean 22.5 epochs CNN, 26.1 LSTM).}
+\end{frame}
+
+\begin{frame}{Results: participant 108 breaks the networks, not the forest}
+\spk{Speaker B}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\begin{tabular}{lr}\toprule Model & Macro-F1 (108)\\\midrule RF & 0.798\\CNN & \textbf{0.209}\\LSTM & \textbf{0.340}\\\bottomrule\end{tabular}
+\column{0.53\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.35em}
+\item CNN errors are systematic: 115/120 Lying $\rightarrow$ Running; 112/123 Nordic walking $\rightarrow$ Running; 68/73 Walking $\rightarrow$ Descending stairs
+\item 108 was also hard when it was the \emph{validation} person (CNN val-F1 0.52, 0.47; RF 0.86, 0.84)
+\item \textbf{Untested hypothesis:} participant-specific sensor placement or movement style shifts raw waveforms more than window summary statistics
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Results: which channels matter? (random forest)}
+\spk{Speaker B}
+\centering\includegraphics[width=0.88\linewidth]{rf_permutation_importance}\\
+{\scriptsize Drop in macro-F1 when a channel's 4 features are permuted (post-selection, descriptive, non-causal; correlated channels can substitute for each other).}
+\end{frame}
+
+\begin{frame}{Results: which channels matter? (CNN Integrated Gradients)}
+\spk{Speaker B}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth]{integrated_gradients_cnn_only}
+\column{0.38\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{0.3em}
+\item Share of each class's total $|$attribution$|$, averaged over folds; exploratory, non-causal
+\item Largest: hand $x$-acc 9.3\%, chest $z$-acc 8.9\%, hand $z$-acc 7.8\%, ankle $x$-acc 7.5\%
+\item Lying: chest $z$- and ankle $x$-acc; walking classes: ankle $z$-gyro
+\item CNN converged at 32 steps (vs 64)
+\item \textbf{LSTM: attributions not reported.} Convergence criteria failed up to 256 vs 512 steps.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------- 4 CONCLUSION
+\section{Conclusion and Summary}
+\begin{frame}{Conclusion and summary}
+\spk{Speaker A: findings \quad Speaker B: limitations}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Key findings}
+\begin{itemize}\setlength\itemsep{0.35em}
+\item RF 0.876 $>$ CNN 0.753 $>$ LSTM 0.707 (pooled macro-F1); RF higher for 8/8 people
+\item Networks weak on Sitting/Standing, Running, household tasks, and on participant 108
+\item RF and CNN both emphasise accelerometer channels
+\item Cheap feature-based RF is a strong baseline for new wearers; deep models must beat it on \emph{unseen people}
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Limitations}
+\begin{itemize}\setlength\itemsep{0.35em}
+\item 8 participants, one lab study; no CIs or tests
+\item Small grids (3 per family), no augmentation: we do not claim DL cannot win
+\item Participants 103/104 miss classes; 108 unexplained
+\item Interpretability: post-selection, non-causal; no LSTM attributions
+\item Healthy adults, scripted tasks: no clinical claim
+\end{itemize}
+\end{columns}
+\vspace{0.5em}\scriptsize Code, results and run record: github.com/AndreGalaGarza/wearsense \quad Data: doi.org/10.24432/C5NW2H
+\end{frame}
+
+%--------------------------------------------------------------- APPENDIX
+\appendix
+\begin{frame}{Backup: why this design avoids bias (likely questions)}
+\small
+\begin{itemize}\setlength\itemsep{0.4em}
+\item \textbf{Train/test split:} 6 train / 1 validation / 1 test person per fold; test person never used for fitting, scaling, class weights or selection.
+\item \textbf{Why not random window splits?} Neighbouring windows of one recording are nearly identical, so they leak between train and test.
+\item \textbf{Why macro-F1?} Class counts differ (342 to 1161); each class counts equally.
+\item \textbf{Why not retrain after selection?} Keeps the test person untouched and the 72-fit budget fixed.
+\item \textbf{Why deep learning?} Deep models learn from raw windows without hand-designed features; here they did not beat the baseline on unseen people.
+\item \textbf{Clinical significance:} none claimed; healthy adults, lab protocol.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: computational cost}
+\centering\includegraphics[width=0.95\linewidth]{efficiency}\\
+{\scriptsize Selected fits (total): RF 51 s, CNN 1163 s, LSTM 2292 s. CPU inference: RF 0.72, CNN 0.26, LSTM 0.73 ms/window. Saved size: RF 20.6 MB, CNN 0.06 MB, LSTM 0.20 MB. Shared 4-thread laptop; timing noise up to $2.8\times$.}
+\end{frame}
+
+\begin{frame}{Backup: validation macro-F1 curves (CNN)}
+\centering\includegraphics[width=0.95\linewidth]{validation_f1_curves_cnn}
+\end{frame}
+\begin{frame}{Backup: validation macro-F1 curves (LSTM)}
+\centering\includegraphics[width=0.95\linewidth]{validation_f1_curves_lstm}
+\end{frame}
+\begin{frame}{Backup: confusion matrices (CNN, LSTM)}
+\includegraphics[width=0.49\linewidth]{confusion_cnn}\hfill\includegraphics[width=0.49\linewidth]{confusion_lstm}
+\end{frame}
+\end{document}

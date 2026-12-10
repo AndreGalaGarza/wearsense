@@ -33,6 +33,10 @@ def main() -> None:
     for name in FIGURES:
         shutil.copy2(R / "plots" / f"{name}.png", FIG / f"{name}.png")
 
+    import matplotlib.image as mpimg  # slide-only crop: CNN panel of the IG figure (the LSTM panel is intentionally empty)
+    ig = mpimg.imread(R / "plots/integrated_gradients_heatmaps.png")
+    mpimg.imsave(FIG / "integrated_gradients_cnn_only.png", ig[:, : int(0.60 * ig.shape[1])])
+
     pooled = pd.read_csv(R / "metrics/pooled.csv").set_index("model")
     subj = pd.read_csv(R / "metrics/by_subject.csv")
     cls = pd.read_csv(R / "metrics/by_class.csv")
