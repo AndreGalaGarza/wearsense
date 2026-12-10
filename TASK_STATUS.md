@@ -6762,3 +6762,4 @@ Verbatim text and scope: `results/experiment_log.md` ("Member 2 written confirma
 - T33: numbers complete (24 selected models, 72 fits); added `results/efficiency/summary_by_family.csv`; Member 2 timing-denominator review still pending; within-model timing spread up to 2.8x (noise on a shared laptop).
 - T35: existing audit/clean-clone evidence reused; README not yet updated; final recheck after IG code NOT done. Loss curves: verified (`scripts/verify_loss_curves.py` PASS), validation-F1 curves added.
 - 2026-12-09 later: Option A (LSTM IG "not converged, not interpreted") approved by Member 1; **Member 2 approval PENDING**. IG heatmap (CNN only) and `ig_provenance.json` generated. Member 1 Phase 2 deliverables complete pending full-suite result and Member 2 review.
+- 2026-12-09: T35 clean-clone recheck on daf076f PASS (586 passed, read-only data, data hashes unchanged); guard hardened. LSTM IG decision still provisional (Member 2 approval pending).

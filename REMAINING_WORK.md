@@ -32,7 +32,8 @@ Deadline: Fri 2026-12-11, 3:30 PM Eastern. Primary run `ff1a7a24e9cd4f56` is COM
 
 ## Reproducibility (T35)
 - [x] clean-clone check (579 passed; 2 setup-caused failures; Python 3.11.9) in `results/audit/`
-- [ ] **M2** follows the steps independently; rerun the check after the final code (IG code, `analyze`)
+- [x] clean-clone recheck on final code (daf076f): 586 passed, data hash unchanged
+- [ ] **M2** follows the steps independently
 - [ ] **M1** README: commands, run ID, links
 
 ## Written by the students (T36-T38)

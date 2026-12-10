@@ -1,0 +1,27 @@
++ cd /tmp/claude-1002/s/269338728278/scratchpad/cc/repo
++ /home/asgala/projects/wearsense/.venv/bin/python -m venv v
++ v/bin/python -m pip install -q -r requirements.txt
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /tmp/claude-1002/s/269338728278/scratchpad/cc/repo/v/bin/python -m pip install --upgrade pip
++ v/bin/python -m pip check
+No broken requirements found.
++ v/bin/python -m wearsense preflight --data-root data/PAMAP2_Dataset --out /tmp/claude-1002/s/269338728278/scratchpad/cc/out
+preflight PASS: 8437 of 9414 candidate windows eligible, 8 folds; wrote /tmp/claude-1002/s/269338728278/scratchpad/cc/out/preflight_manifest.json
++ v/bin/python -m pytest -q -p no:cacheprovider
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+........................................................................ [ 73%]
+........................................................................ [ 86%]
+........................................................................ [ 98%]
+..........                                                               [100%]
+586 passed in 401.15s (0:06:41)
++ cd data
++ find . -type f
++ sort
++ sha256sum
++ xargs sha256sum
+16dddae2223cbd7bb860bf692b943521e771057ddd51d6bddc979c476f30caf5  -
