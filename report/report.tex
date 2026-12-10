@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.4em}
+\graphicspath{{figures/}}
+
+\title{Cross-Subject Activity Recognition from Three Wearable IMUs:\\
+A Leave-One-Subject-Out Comparison of Random Forest, 1D-CNN and LSTM on PAMAP2}
+\author{Andre Gala-Garza \and Shirley Toribio\\[0.3em]
+BIOSTAT 664 Final Project, December 11, 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Wearable inertial sensors can recognise everyday physical activity, but models are only useful for new users if they work on people they were not trained on. We ask whether sequence-based deep networks (a 1D convolutional network and an LSTM) recognise 11 activities from three body-worn inertial measurement units better than a random forest on 72 hand-crafted summary features, when every model is tested on a participant it has never seen. Using the PAMAP2 Protocol recordings of eight participants (8,437 non-overlapping two-second windows, 18 inertial channels) and eight fixed leave-one-subject-out folds, we fitted 72 models (three candidate configurations per family and fold), selected configurations on a separate validation participant only, and evaluated each selected model once on the held-out participant. The random forest scored highest (pooled out-of-fold macro-F1 $0.876$), followed by the CNN ($0.753$) and the LSTM ($0.707$); the forest was higher than each network for all eight participants. One participant (108) was recognised poorly by both networks (CNN $0.209$, LSTM $0.340$) but not by the forest ($0.798$). Permutation importance of the forest and Integrated Gradients of the CNN both point to accelerometer channels, but they are exploratory and non-causal. Eight participants and three small candidate grids limit these conclusions; the study does not show that deep learning is unsuited to this task.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+Body-worn motion sensors are used to monitor physical activity in health research, rehabilitation and population studies. A recogniser trained on some people and deployed on others faces \emph{between-person} variation in how sensors sit on the body, how people move, and how they perform the same task. Reporting accuracy on windows drawn at random from the same recordings used for training hides this problem, because neighbouring windows of one recording are nearly identical. A cross-subject (leave-one-subject-out) protocol is therefore the appropriate test of generalisation to new users.
+
+We use the PAMAP2 Physical Activity Monitoring dataset~\cite{reiss2012a,reiss2012b}, in which participants wore inertial measurement units (IMUs) on the dominant-side wrist (``hand''), the chest and the ankle while performing a scripted protocol of everyday and sports activities. Each IMU contains an accelerometer and a gyroscope sampled at about 100~Hz. Deep networks that learn directly from raw sensor windows are widely used for this task~\cite{hammerla2016,ordonez2016}, whereas classical models on hand-crafted features remain a strong baseline.
+
+\textbf{Research question.} \emph{When tested on participants who were not used for training or model selection, does a 1D-CNN or an LSTM trained on the raw standardised sensor windows recognise 11 physical activities better than a random forest on window summary statistics, and which sensor channels do the models rely on?} Performance is measured as pooled out-of-fold macro-F1 over a fixed set of 11 classes. We also report per-participant results, class-level confusions, training and validation curves, computational cost, and exploratory interpretability analyses for the forest and the CNN.
+
+\textbf{Pre-registered design.} The cohort, classes, window definition, folds, candidate grids, training rules and selection rule were fixed in a protocol file and frozen (with the code release) before any model was fitted. The protocol, run identifier (\texttt{ff1a7a24e9cd4f56}) and all results are in the project repository (\url{https://github.com/AndreGalaGarza/wearsense}); the dataset is available from the UCI repository (\url{https://doi.org/10.24432/C5NW2H}) and is not redistributed.
+
+%=====================================================================
+\section{Methods}
+\subsection{Data and preprocessing}
+\textbf{Cohort and classes.} We used the Protocol recordings of participants 101--108. Participant 109 was excluded in the study design because their protocol coverage of the selected activities is insufficient. Eleven activities were kept (original PAMAP2 IDs in brackets): lying [1], sitting [2], standing [3], walking [4], running [5], cycling [6], Nordic walking [7], ascending stairs [12], descending stairs [13], vacuum cleaning [16] and ironing [17], mapped to class indices 0--10. Rope jumping and the remaining optional activities were not used, and transient rows (activity 0) and rows of excluded activities act as hard boundaries between segments.
+
+\textbf{Channels.} Exactly 18 channels were used: 3-axis accelerometer (m/s$^2$, the $\pm16\,g$ unit) and 3-axis gyroscope (rad/s) for each of the hand, chest and ankle IMUs. Heart rate, temperature, magnetometer and the second accelerometer were not used.
+
+\textbf{Windowing.} Each segment was cut into non-overlapping windows of 200 samples (2~s at 100~Hz) with stride 200, with no padding. Windows never cross participant, recording, label or timestamp-gap boundaries; timestamps had to increase by at most $0.02$~s ($+10^{-6}$ tolerance). A window was rejected if either endpoint was missing, any channel had more than 5 consecutive missing samples, the window had more than 36 missing cells, or any value was infinite. Remaining interior gaps were filled by linear interpolation on the actual timestamps within the same channel and window. Of 9,414 candidate windows, 8,437 were accepted and 977 rejected (194 missing endpoint, 122 over-long missing run, 661 too many missing cells), from 2,864,056 raw rows. Accepted windows per participant: 1076, 1033, 815, 1004, 1185, 1157, 1047 and 1120 (101--108). Participants 103 and 104 have no usable windows for three (Cycling, Nordic walking, Ascending stairs) and one (Cycling) classes respectively.
+
+\textbf{Folds.} Eight fixed leave-one-subject-out folds: in each, one participant is the test participant, one is the validation participant (used only to select among candidate configurations and training epochs) and the other six are training participants (Table~\ref{tab:selected}). Training and validation sets each contain all 11 classes in every fold; the contingency rule for a validation participant lacking a class was never triggered. One per-channel $z$-score scaler per fold was fitted on the fold's training windows only (all time steps) and shared by all models in that fold.
+
+\subsection{Models}
+\textbf{Random forest (baseline).} For each window we computed the mean, standard deviation, minimum and maximum of each of the 18 channels (72 features, computed on the standardised window). The forest used 200 trees, \texttt{min\_samples\_leaf}=2, $\sqrt{p}$ features per split, bootstrap sampling and balanced class weights. Candidates differ in maximum depth: 10 (RF-1), 20 (RF-2) and unlimited (RF-3).
+
+\textbf{1D-CNN.} Input $18\times200$. Two blocks of Conv1d (kernel 5, padding 2) $\rightarrow$ BatchNorm $\rightarrow$ ReLU $\rightarrow$ MaxPool (2), followed by global pooling, dropout 0.3 and a linear layer with 11 outputs. Candidates differ in filters: (32, 64) for CNN-1, (64, 128) for CNN-2 and (128, 256) for CNN-3.
+
+\textbf{LSTM.} Input $200\times18$; one unidirectional LSTM layer, the final hidden state, dropout 0.3 and a linear layer with 11 outputs. Candidates differ in hidden size: 32 (LSTM-1), 64 (LSTM-2) and 128 (LSTM-3). State was reset for each window.
+
+\subsection{Training and selection}
+Neural networks were trained with Adam (learning rate $10^{-3}$, weight decay $10^{-4}$), batch size 64, gradient-norm clipping at 1.0, a maximum of 60 epochs and early stopping after 10 epochs without improvement of validation macro-F1. The loss was cross-entropy weighted by $n_\text{train}/(K\,n_c)$, with class counts $n_c$ from the fold's training labels only. The checkpoint of the epoch with the strictly highest validation macro-F1 (earliest on ties) was kept. For each family and fold, the candidate with the highest validation macro-F1 was selected; no model was refitted afterwards and no test data were used for any choice. The random seed was 42. This yields 72 primary fits (3 families $\times$ 3 candidates $\times$ 8 folds), 24 selected models and 48 neural training histories. All 72 fits completed.
+
+\subsection{Evaluation}
+Each selected model predicted all windows of its test participant; predictions of the eight folds were concatenated (8,437 windows per model). The \textbf{primary score} is the pooled out-of-fold macro-F1 over the fixed 11 classes (equal weight per class; all 11 classes occur in the pooled data). Secondary measures are pooled accuracy, per-class F1, raw and row-normalised confusion matrices, and per-participant macro-F1 computed over the classes that participant actually performed (``supported'' classes; 11 for six participants, 8 for participant 103, 10 for 104). Participant-level paired comparisons use the same eight participants for all models. We report descriptive differences and win counts only; with eight participants no significance test or confidence interval is claimed.
+
+\subsection{Interpretability and cost}
+\textbf{Random forest.} Grouped channel permutation importance on the selected forest of each fold: the four features (mean, SD, min, max) of one channel were permuted together across the held-out participant's windows (5 repeats, $18\times8\times5=720$ repeats in total) and the drop in the participant's supported-class macro-F1 (baseline minus permuted) was recorded, keeping negative values. Channel scores weight participants equally. This is post-selection, descriptive and does not feed back into any decision.
+
+\textbf{CNN.} Integrated Gradients~\cite{sundararajan2017} of the pre-softmax logit of the true class, with a zero baseline in standardised space (the training mean), 32 midpoint steps, applied to all held-out windows of the selected CNN of each fold. Attributions were aggregated as the share of each channel in the total absolute attribution of a class. A convergence check (32 versus 64 steps) on a deterministic 672-window subset with thresholds fixed beforehand was passed (median completeness error $0.002$). The same check for the LSTM failed at every tested step count up to 256 versus 512, so \textbf{no LSTM attributions are computed or interpreted}.
+
+\textbf{Cost.} Fit time of the selected and all candidate fits, saved model size and CPU inference time per window (median of five timed passes) on the same machine (Intel i7-8665U, 4 logical CPUs, shared laptop, no GPU).
+
+\subsection{Software and reproducibility}
+Python 3.11, NumPy 2.2.6, pandas 2.2.3, scikit-learn 1.9.1~\cite{pedregosa2011}, PyTorch 2.15 (CPU)~\cite{paszke2019}; pinned in \texttt{requirements.txt}. Raw-data hashes, the frozen protocol, per-fit records, out-of-fold predictions and checkpoints with hashes are stored with the run. Neural training on CPU is not guaranteed to be bitwise reproducible across hardware; all reported numbers are those of the recorded run.
+
+%=====================================================================
+\section{Results}
+\subsection{Model comparison}
+\begin{table}[H]
+\centering\small
+\input{tables/performance}
+\caption{Leave-one-subject-out performance over the 8,437 pooled held-out windows. $^\dagger$Mean of the eight per-participant supported-class macro-F1 values (secondary; each participant weighted equally). Source: \texttt{results/metrics/pooled.csv}, \texttt{by\_subject.csv}.}
+\label{tab:performance}
+\end{table}
+The random forest had the highest pooled macro-F1 ($0.876$), then the CNN ($0.753$) and the LSTM ($0.707$); differences were $+0.123$ (RF$-$CNN), $+0.169$ (RF$-$LSTM) and $+0.045$ (CNN$-$LSTM). Accuracy gave the same order (Table~\ref{tab:performance}, Figure~\ref{fig:perf}). On the same eight participants the forest scored higher than the CNN and than the LSTM for 8 of 8 participants (median differences $+0.054$ and $+0.131$), and the CNN scored higher than the LSTM for 7 of 8 (median $+0.060$; Table~\ref{tab:subject}, Figure~\ref{fig:paired}). Because all comparisons use eight participants, we regard them as consistent but descriptive.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.62\linewidth]{performance_pooled}
+\caption{Pooled out-of-fold fixed-11-class macro-F1 (bars, labelled) and supported-class macro-F1 of each held-out participant (dots). The dots are not components of the bars. No confidence interval was computed. Source: \texttt{results/metrics/}.}
+\label{fig:perf}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\input{tables/by_subject}
+\caption{Supported-class macro-F1 of the selected models on each held-out participant. ``Classes present'' = number of the 11 classes with at least one test window; macro-F1 is computed over those classes only. Source: \texttt{results/metrics/by\_subject.csv}.}
+\label{tab:subject}
+\end{table}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{paired_subject_scores}
+\caption{Paired per-participant comparison. Left: each line is one participant (number of scored classes in the legend). Right: per-participant differences between models; positive values favour the first-named model. Descriptive only.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Class-level results and confusions}
+\begin{table}[H]
+\centering\small
+\input{tables/by_class}
+\caption{Per-class F1 on pooled out-of-fold windows; support = number of true windows of the class. Source: \texttt{results/metrics/by\_class.csv}.}
+\label{tab:class}
+\end{table}
+Table~\ref{tab:class} and Figure~\ref{fig:class} show that the forest's F1 exceeded $0.79$ for every class, whereas the networks were weakest for postures and for Running (CNN: Sitting $0.522$, Running $0.546$; LSTM: Sitting $0.587$, Descending stairs $0.581$). The largest confusions (Figures~\ref{fig:cmrf}--\ref{fig:cmlstm}; \texttt{top\_confusions.csv}) were Sitting versus Standing for the forest (146 windows in both directions, 13.3\% of its errors) and the CNN (234), Sitting called Ironing for the LSTM (200 of 901 Sitting windows), Vacuum cleaning versus Ironing (forest 114, CNN 132) and, for the forest, Nordic walking called Walking (100 of 765). Because the confusion pairs share similar body postures or arm movements, these errors are plausible, but we did not test why they occur.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{per_class_f1}
+\caption{Per-class F1 of the three models, with class supports $n$. Source: \texttt{results/metrics/by\_class.csv}.}
+\label{fig:class}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{confusion_rf}
+\caption{Random forest: pooled out-of-fold confusion matrix, raw counts (left) and row-normalised (right). Rows are true classes with their support; blank cells are zero.}
+\label{fig:cmrf}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{confusion_cnn}
+\caption{CNN: pooled out-of-fold confusion matrix, raw counts (left) and row-normalised (right).}
+\label{fig:cmcnn}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{confusion_lstm}
+\caption{LSTM: pooled out-of-fold confusion matrix, raw counts (left) and row-normalised (right).}
+\label{fig:cmlstm}
+\end{figure}
+
+\subsection{Model selection and training curves}
+\begin{table}[H]
+\centering\small
+\input{tables/selected}
+\caption{Fold roster and selected configuration per family, with the validation macro-F1 on the validation participant that determined the choice. Source: \texttt{results/selection.csv}.}
+\label{tab:selected}
+\end{table}
+Table~\ref{tab:selected} lists the 24 selected models. Validation macro-F1 of the selected models averaged $0.858$ (RF), $0.766$ (CNN) and $0.720$ (LSTM) over folds. The choices varied across folds (RF-2 in 6 folds and RF-3 in 2; CNN-1 in 5, CNN-2 in 2 and CNN-3 in 1; LSTM-2 and LSTM-3 in 4 each; LSTM-1 never), so no single configuration was best everywhere. Training and validation loss for the selected networks are in Figures~\ref{fig:losscnn} and~\ref{fig:losslstm} (validation-F1 curves in the appendix, Figures~\ref{fig:f1cnn}--\ref{fig:f1lstm}). Training loss decreased steadily in all folds, while validation loss behaved differently by fold: it was close to flat in some (e.g.\ CNN folds 2, 6, 8) and rose after the first epochs in others (e.g.\ CNN folds 3, 5, 7; LSTM folds 3, 5), consistent with fitting person-specific patterns of the six training participants. Because the kept epoch is chosen by validation macro-F1, not validation loss, it can precede the loss minimum. All 48 training runs ended by the early-stopping rule (mean 22.5 epochs for CNN, 26.1 for LSTM; range 12--55), none by the 60-epoch limit.
+
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{loss_curves_cnn}
+\caption{Training and validation loss (class-weighted cross-entropy) of the selected CNN in each fold; dotted line = kept epoch.}
+\label{fig:losscnn}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{loss_curves_lstm}
+\caption{Training and validation loss of the selected LSTM in each fold; dotted line = kept epoch.}
+\label{fig:losslstm}
+\end{figure}
+
+\subsection{Participant 108}
+Participant 108 is the main outlier: CNN $0.209$, LSTM $0.340$, RF $0.798$ (supported-class macro-F1). The CNN errors were systematic rather than random: of 120 Lying windows, 115 were labelled Running; of 123 Nordic walking windows 112 were labelled Running; 68 of 73 Walking windows were labelled Descending stairs; and 51 Ironing windows were labelled Cycling (confusion counts recomputed from \texttt{results/oof\_predictions.csv}). The selected CNN of fold~8 reached validation macro-F1 $0.89$ on a different participant (106). Participant 108 was also the validation participant in folds 3 and 5, where the selected networks scored low there too (validation macro-F1: CNN $0.52$ and $0.47$, LSTM $0.43$ and $0.39$) while the forests scored $0.86$ and $0.84$; so the difficulty is not specific to the test role. The forest, which sees only per-window mean, SD, minimum and maximum of standardised channels, recognised this participant well (its lowest class recall was Nordic walking, $0.20$). A plausible, \emph{untested} explanation is a participant-specific sensor placement, orientation or movement style that shifts the raw waveforms more than it shifts window summary statistics; we did not verify this and did not alter any model because of it.
+
+\subsection{Interpretability}
+\textbf{Random forest permutation importance} (Figure~\ref{fig:rfimp}, Table~\ref{tab:rftop}). Permuting ankle $x$-axis acceleration lowered a participant's macro-F1 by $0.072$ on average, hand $x$-axis acceleration by $0.066$ and ankle $z$-axis rotation rate by $0.059$; the drop was positive for all eight participants for these and the next three channels, but its size varied widely across participants (SD 0.02--0.05). The mean over each location's six channels was $0.026$ (ankle), $0.023$ (hand) and $0.015$ (chest); these are summaries of channel scores, not the effect of removing a whole sensor. 97 of the 720 repeat-level drops were negative (kept); all of them occurred for channels whose mean drop was below $0.03$.
+
+\begin{table}[H]
+\centering\small
+\input{tables/rf_top}
+\caption{Six channels with the largest mean permutation drop in supported-class macro-F1 (each participant weighted equally). Source: \texttt{results/interpretability/rf\_permutation\_channel\_summary.csv}.}
+\label{tab:rftop}
+\end{table}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{rf_permutation_importance}
+\caption{Grouped random-forest channel permutation importance (post-selection, descriptive, non-causal). Left: mean drop over eight participants (whiskers: SD across participants). Right: mean of the six channel scores per location with SD.}
+\label{fig:rfimp}
+\end{figure}
+
+\textbf{CNN Integrated Gradients} (Figure~\ref{fig:ig}). Averaged over classes and folds, the largest shares of absolute attribution were on hand $x$-acceleration ($9.3\%$), chest $z$-acceleration ($8.9\%$), hand $z$-acceleration ($7.8\%$) and ankle $x$-acceleration ($7.5\%$); the smallest were on gyroscope channels (hand $y$, ankle $x$ and $y$; $3.4$--$3.6\%$). By location the shares were hand $36\%$, chest $34\%$ and ankle $30\%$. Class-specific patterns stand out: Lying relied on chest $z$- and ankle $x$-acceleration (shares at or above the $0.25$ colour limit), Standing on hand $x$-acceleration, and Walking and Nordic walking partly on ankle $z$-rotation rate. Posture classes depending on accelerometer axes is consistent with these axes encoding the direction of gravity relative to the body, which is a hypothesis we did not test. Both analyses rank acceleration channels highly, but the two methods answer different questions (a fitted forest's reliance under permutation versus a network's logit attribution) and their numbers are not comparable. \textbf{LSTM:} attributions are \emph{not reported}. The numerical convergence criteria were not met (for example, median completeness error $0.51$ at 32 steps, still failing at 256 versus 512 steps), so any LSTM attribution map would not be trustworthy; this is documented in \texttt{results/interpretability/lstm\_ig\_convergence\_diagnostics.json}.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{integrated_gradients_heatmaps}
+\caption{CNN Integrated Gradients (exploratory, non-causal). Each column is a true class (0--10 as in Table~\ref{tab:class}); values are the mean over folds of each channel's share of that class's total absolute attribution. The colour scale saturates at 0.25. The LSTM panel is intentionally empty (no converged attributions).}
+\label{fig:ig}
+\end{figure}
+
+\subsection{Computational cost}
+\begin{table}[H]
+\centering\small
+\resizebox{\linewidth}{!}{\input{tables/efficiency}}
+\caption{Cost of the selected models. Sizes are medians over the 8 folds (RF: tree nodes; networks: trainable parameters). Times were measured on a shared 4-thread CPU laptop; within-model timing varied up to $2.8\times$ across folds, so only large differences are meaningful. Source: \texttt{results/efficiency/}.}
+\label{tab:eff}
+\end{table}
+The forest fitted fastest (51~s for the eight selected fits; 148~s for all 24 forest fits), the networks needed 1163~s (CNN) and 2292~s (LSTM) for the selected fits and 3909~s and 4279~s for all candidates. The forest was the largest saved model (about 21~MB versus 0.06~MB for the CNN and 0.20~MB for the LSTM). The CNN had the lowest CPU inference time (0.26~ms per window; RF 0.72, LSTM 0.73).
+
+%=====================================================================
+\section{Conclusion and Summary}
+\textbf{Findings.} Under a fixed leave-one-subject-out protocol with eight participants and 11 activities, the random forest on 72 summary features achieved the highest pooled macro-F1 ($0.876$) and exceeded both neural networks for every participant; the CNN ($0.753$) was ahead of the LSTM ($0.707$) in pooled score and for 7 of 8 participants. The networks' weakest results concentrated on sitting, standing, running and the household activities, and on one participant (108) whose windows were misclassified in a systematic way. Interpretability analyses of the forest and the CNN both emphasise accelerometer channels from the hand, ankle and chest.
+
+\textbf{Why deep learning did not win here (hypotheses).} The training sets contained only about 6,100--6,500 windows from six people; the candidate grids were small (three per family); no augmentation or domain-adaptation was used; and rising validation loss in several folds suggests the networks fit person-specific patterns. Window summary statistics may be less sensitive to individual sensor placement. These are hypotheses: we did not run experiments to separate them, and we do not claim the forest would remain superior with more data, larger searches or different architectures.
+
+\textbf{Limitations.} (i) Eight participants from one laboratory study; no confidence intervals or significance tests, and the pooled score is dominated by participants with more windows. (ii) Participants 103 and 104 lack some classes, so their supported-class scores are over 8 and 10 classes. (iii) Participant 108 strongly influences the neural-network averages and its cause is unresolved. (iv) One validation participant per fold; its choice influences model selection. (v) Windows are classified independently; temporal context beyond 2~s was not used. (vi) Interpretability results are post-selection, non-causal and not mutually comparable; correlated channels can substitute for each other, and permuted features can leave the range of real data; LSTM attributions are unavailable. (vii) Timing was measured on a shared laptop. (viii) Neural training is not guaranteed to be bitwise reproducible across hardware.
+
+\textbf{Relevance.} The study concerns healthy adults performing scripted laboratory activities. It supports the practical point that, for a new wearer, a lightweight feature-based model can be a strong and cheap baseline that any deep model must beat on unseen people, and that per-person evaluation can expose failures (as for participant 108) that pooled scores hide. It makes no clinical claim; clinical use would require validation in the target population, setting and device.
+
+\textbf{AI use.} Code, analyses, and the drafting of this report and the accompanying slides were produced with Claude Code (Anthropic Claude models) under the instructor's permission to use AI, which is conditional on the authors being able to explain the work. A detailed record is in \texttt{AI\_USE\_LOG.md} and \texttt{submission/AI\_USE\_DISCLOSURE.md} in the repository.
+
+\begin{thebibliography}{99}\small
+\bibitem{reiss2012a} A.~Reiss and D.~Stricker. Introducing a new benchmarked dataset for activity monitoring. In \emph{Proc.\ 16th International Symposium on Wearable Computers (ISWC)}, 2012.
+\bibitem{reiss2012b} A.~Reiss and D.~Stricker. Creating and benchmarking a new dataset for physical activity monitoring. In \emph{Proc.\ 5th International Conference on PErvasive Technologies Related to Assistive Environments (PETRA)}, 2012.
+\bibitem{pamap2uci} A.~Reiss. PAMAP2 Physical Activity Monitoring. UCI Machine Learning Repository, \url{https://doi.org/10.24432/C5NW2H}.
+\bibitem{breiman2001} L.~Breiman. Random forests. \emph{Machine Learning}, 45(1):5--32, 2001.
+\bibitem{hochreiter1997} S.~Hochreiter and J.~Schmidhuber. Long short-term memory. \emph{Neural Computation}, 9(8):1735--1780, 1997.
+\bibitem{hammerla2016} N.~Y.~Hammerla, S.~Halloran and T.~Pl\"otz. Deep, convolutional, and recurrent models for human activity recognition using wearables. In \emph{Proc.\ IJCAI}, 2016.
+\bibitem{ordonez2016} F.~J.~Ord\'o\~nez and D.~Roggen. Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition. \emph{Sensors}, 16(1):115, 2016.
+\bibitem{sundararajan2017} M.~Sundararajan, A.~Taly and Q.~Yan. Axiomatic attribution for deep networks. In \emph{Proc.\ ICML}, PMLR 70, 2017.
+\bibitem{kingma2015} D.~P.~Kingma and J.~Ba. Adam: A method for stochastic optimization. In \emph{Proc.\ ICLR}, 2015.
+\bibitem{ioffe2015} S.~Ioffe and C.~Szegedy. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In \emph{Proc.\ ICML}, PMLR 37, 2015.
+\bibitem{srivastava2014} N.~Srivastava, G.~Hinton, A.~Krizhevsky, I.~Sutskever and R.~Salakhutdinov. Dropout: A simple way to prevent neural networks from overfitting. \emph{Journal of Machine Learning Research}, 15:1929--1958, 2014.
+\bibitem{pedregosa2011} F.~Pedregosa et al. Scikit-learn: Machine learning in Python. \emph{Journal of Machine Learning Research}, 12:2825--2830, 2011.
+\bibitem{paszke2019} A.~Paszke et al. PyTorch: An imperative style, high-performance deep learning library. In \emph{Advances in Neural Information Processing Systems 32}, 2019.
+\end{thebibliography}
+
+\appendix
+\section{Validation-F1 curves}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{validation_f1_curves_cnn}
+\caption{Validation macro-F1 per epoch of the selected CNN in each fold (the quantity used to choose the kept epoch).}
+\label{fig:f1cnn}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{validation_f1_curves_lstm}
+\caption{Validation macro-F1 per epoch of the selected LSTM in each fold.}
+\label{fig:f1lstm}
+\end{figure}
+
+\section{Computational cost figure}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{efficiency}
+\caption{Cost per fold (each point is one held-out participant): fit time of the three candidates, CPU inference time per window and saved model size.}
+\end{figure}
+
+\end{document}
