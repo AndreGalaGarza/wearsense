@@ -91,21 +91,49 @@ Protocol (approved 2026-12-09, `results/experiment_log.md`): selected checkpoint
 ## Repository layout (current)
 
 ```text
-planning/    PEP documents and environment record
-scripts/     Preliminary, exploratory 12-class audit scripts (not the canonical pipeline)
-results/     data_audit*/ = preliminary 12-class feasibility estimates (not final results);
-             experiment_log.md
-configs/     protocol.json (study constants)
-wearsense/   package: parsing, preprocessing, splits, preflight, normalization, features, scoring, RF
-tests/       pytest suite (unit, synthetic and real-data checks)
+planning/    PEP documents, assignment instructions and decision records
+configs/     protocol.json (frozen study constants)
+wearsense/   package: parsing, preprocessing, splits, preflight, normalization, features, RF/CNN/LSTM,
+             training, selection, runner, audit, analysis (T30), comparisons (T31), interpretation (T32),
+             attribution (IG), efficiency (T33), reporting (T34 figures)
+scripts/     report-table generator, loss-curve check, submission ZIP builder (+ early exploratory audit scripts)
+tests/       pytest suite
+results/     primary run record: manifest, OOF predictions, selection/training tables, metrics/ (T30-T31),
+             interpretability/, efficiency/, audit/, plots/ (+ figure_sources.csv), experiment_log.md
+report/      report.tex, report.pdf, tables/ and figures/ (generated copies of results/ outputs)
+slides/      slides.tex, slides.pdf (10-minute talk + backup slides)
+submission/  AI-use disclosure, speaker notes, study guide, Overleaf/Canvas checklist
 ```
 
-The preliminary audit outputs in `results/data_audit/` and `results/data_audit_missing_runs/` are **diagnostic estimates only** (they include rope jumping and subject 109). They must not be used as final counts.
+`results/data_audit/` and `results/data_audit_missing_runs/` hold preliminary audit estimates (including rope jumping and participant 109) and must not be used as final counts. Final data accounting is in `results/data_audit/preprocessing/`.
+
+## Results at a glance (frozen primary run `ff1a7a24e9cd4f56`)
+
+Pooled out-of-fold macro-F1, 11 classes, 8 leave-one-subject-out folds: **RF 0.876, CNN 0.753, LSTM 0.707** (`results/metrics/pooled.csv`). LSTM Integrated Gradients did not converge and are not reported. Full discussion and limitations: `report/report.pdf`.
+
+## Reproducing the report and slides
+
+```bash
+python scripts/make_report_tables.py          # tables + figure copies from saved results (no fitting)
+cd report && tectonic -X compile report.tex   # or upload report/ to Overleaf (pdfLaTeX)
+cd ../slides && tectonic -X compile slides.tex  # slides use ../report/figures
+```
+Slides need the `report/figures/` folder next to `slides/` (they reference `../report/figures`); on Overleaf keep that layout or copy the figures into `slides/` and edit `\graphicspath`.
+
+## Data and references
+
+- PAMAP2 Physical Activity Monitoring dataset, UCI Machine Learning Repository, https://doi.org/10.24432/C5NW2H (not redistributed; download and verify hashes with `results/data_audit/source_manifest.csv`).
+- A. Reiss and D. Stricker, "Introducing a new benchmarked dataset for activity monitoring", ISWC 2012; "Creating and benchmarking a new dataset for physical activity monitoring", PETRA 2012.
+- Code repository: https://github.com/AndreGalaGarza/wearsense. Model checkpoints and raw data are not in the repository or ZIP (hashes in `results/manifest.json`).
+
+## AI use
+
+See `AI_USE_LOG.md` and `submission/AI_USE_DISCLOSURE.md`.
 
 ## Generated artifacts and git
 
 Ignored: `data/`, `.venv/`, `results/smoke/` (synthetic, non-scientific), `models/`, and binary arrays/models (`*.npy`, `*.npz`, `*.pt`, `*.pth`, `*.joblib`). Small scientific records (`results/**/*.csv|json`, logs, `configs/`) remain committable; `tests/test_environment.py` checks this.
 
-## Team responsibilities
+## Team
 
-Since Dec 7, 2026 the original `planning/PLAN.md` ownership applies again (Member 1: CNN; Member 2: LSTM and evaluation). The Nov 29 override is superseded; see `CLAUDE.md` and `results/experiment_log.md`.
+Member 1: Andre Gala-Garza (repository owner, CNN lead, figures/packaging). Member 2: Shirley Toribio (LSTM, selection logs, evaluation/analysis, independent audit). Review and gate status: `TASK_STATUS.md`.

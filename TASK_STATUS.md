@@ -6781,3 +6781,11 @@ Reported by the owner on 2026-12-10; recorded as reported, not independently evi
 - Member 2 created a shared Overleaf project and agreed to the division of responsibilities.
 - Instructor permission for AI-generated report/presentation content: owner-reported, see `planning/ASSIGNMENT_INSTRUCTIONS.md`.
 - G6, G7, G8, G9 sign-offs by both students: **not recorded**; they are personal human acts.
+
+# Addendum 2026-12-10 (third): final deliverables drafted (Claude Code, Member 1 session)
+
+- **T34:** figures/tables complete (see earlier addendum). **T36/T37/T38 deliverables drafted by AI** (instructor permission owner-reported, `planning/ASSIGNMENT_INSTRUCTIONS.md`): `report/report.tex|pdf`, `slides/slides.tex|pdf`, `submission/{SPEAKER_NOTES,STUDY_GUIDE,AI_USE_DISCLOSURE,SUBMISSION_CHECKLIST}.md`. **Student review of these: NOT recorded.** Rehearsal: not done (no evidence).
+- **Participant 108 (brief, existing evidence only):** CNN 0.209 / LSTM 0.340 / RF 0.798; systematic CNN errors; also low as validation participant (folds 3, 5). Cause not established; hypotheses untested. Report section "Participant 108".
+- **G6:** blocked on Member 2's independent audit of the 16 neural checkpoints (pending). **G7/G8/G9:** not recorded; they require both students.
+- Package: `scripts/make_submission_zip.sh` (code + small results, from committed HEAD) and `scripts/make_overleaf_packages.sh` (Overleaf zips). GitHub repo visibility is PRIVATE: Member 1 must give the instructor access or make it public (not changed by Claude).
+- Full test suite on the final code (working tree, real data present read-only): **674 passed** (1080 s), 2026-12-10.
