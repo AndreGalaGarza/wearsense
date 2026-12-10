@@ -106,10 +106,19 @@ def ig_heatmaps(out_dir: Path) -> Path:
     import numpy as np
     out = Path(out_dir)
     figure = Figure(figsize=(13, 6.5), layout="constrained")
-    axes = figure.subplots(1, 2, sharey=True)
+    axes = figure.subplots(1, 2)
     image = None
     for axis, family in zip(axes, ("cnn", "lstm")):
-        rows = _rows(out / "interpretability" / f"{family}_integrated_gradients.csv")
+        table = out / "interpretability" / f"{family}_integrated_gradients.csv"
+        if not table.is_file():  # never draw missing attributions as zeros
+            axis.set_xticks([])
+            axis.set_yticks([])
+            axis.set_title(f"{family.upper()}: not shown")
+            axis.text(0.5, 0.5, "Numerical convergence not achieved\n(32-512 steps)\n"
+                      "Not interpreted; see\nlstm_ig_convergence_diagnostics.json",
+                      ha="center", va="center", transform=axis.transAxes)
+            continue
+        rows = _rows(table)
         channels = list(dict.fromkeys(r["channel"] for r in rows))
         grid = np.zeros((len(channels), 11))
         for class_id in range(11):
@@ -126,7 +135,7 @@ def ig_heatmaps(out_dir: Path) -> Path:
         axis.set_xlabel("True class (0-10, SPEC order)")
         axis.set_title(f"{family.upper()}: mean share of |attribution|")
         axis.set_yticks(range(len(channels)), channels)
-    figure.colorbar(image, ax=axes, label="Share of class total (mean over folds)")
+    figure.colorbar(image, ax=axes[0], label="Share of class total (mean over folds)")
     figure.suptitle("Integrated Gradients (exploratory, noncausal): selected networks, "
                     "all held-out windows")
     target = out / "plots" / "integrated_gradients_heatmaps.png"
@@ -162,8 +171,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     written = [learning_curves(args.out, family) for family in ("cnn", "lstm")]
     written += [validation_f1_curves(args.out, family) for family in ("cnn", "lstm")]
-    if all((args.out / "interpretability" / f"{f}_integrated_gradients.csv").is_file()
-           for f in ("cnn", "lstm")):
+    if (args.out / "interpretability" / "cnn_integrated_gradients.csv").is_file():
         written.append(ig_heatmaps(args.out))
     if (args.out / "efficiency" / "efficiency.csv").is_file():
         written.append(efficiency_figure(args.out))

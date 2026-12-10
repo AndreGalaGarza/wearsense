@@ -35,3 +35,15 @@ def test_networks_completeness_and_profile_shape(protocol) -> None:
         attr, err, change = integrated_gradients(model, x, y, steps=64)
         assert attr.shape == x.shape and _profile(attr, family).shape == (4, 18)
         assert (err.abs() / change.abs().clamp(min=1.0)).max() < 0.2
+
+
+def test_heatmap_cnn_only_marks_missing_lstm(tmp_path) -> None:
+    from wearsense.attribution import COLUMNS
+    from wearsense.reporting import ig_heatmaps
+    from wearsense.selection import write_log_csv
+    rows = [{"fold": f, "test_subject": 100 + f, "class_id": c, "channel": f"ch{i}",
+             "mean_abs_attribution": 1.0 + i, "n_windows": 3, "mean_abs_completeness_error": 0.0,
+             "candidate_id": "CNN-1"} for f in (1, 2) for c in range(11) for i in range(18)]
+    (tmp_path / "interpretability").mkdir()
+    write_log_csv(tmp_path / "interpretability" / "cnn_integrated_gradients.csv", COLUMNS, rows)
+    assert ig_heatmaps(tmp_path).is_file()

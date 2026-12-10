@@ -1,0 +1,138 @@
+{
+  "cnn_convergence": {
+    "convergence_passed": true,
+    "final_steps": 32,
+    "stats_32_vs_64": {
+      "class_mean_profile_rel_l1_change": {
+        "max": 0.005360724404454231,
+        "median": 0.0010011638514697552
+      },
+      "completeness_rel_error": {
+        "median": 0.002385735628195107,
+        "p95": 0.01329459846019744
+      },
+      "map_rel_l1_change": {
+        "median": 0.0018104120390489697,
+        "p95": 0.005407411279156799
+      },
+      "profile_pearson_r": {
+        "median": 0.9999961853027344,
+        "p05": 0.999972152709961
+      }
+    },
+    "subset_rule": "<= 8 windows per class per fold at evenly spaced ranks in window order",
+    "thresholds": {
+      "class_mean_profile_rel_l1_change": {
+        "max_max": 0.1,
+        "median_max": 0.03
+      },
+      "completeness_rel_error": {
+        "median_max": 0.05,
+        "p95_max": 0.25
+      },
+      "map_rel_l1_change": {
+        "median_max": 0.05,
+        "p95_max": 0.2
+      },
+      "profile_pearson_r": {
+        "median_min": 0.99,
+        "p05_min": 0.9
+      }
+    }
+  },
+  "demonstrated": "CNN passes all four numerical criteria at 32 steps; LSTM fails them at every tested step count; float64 reproduces float32 (fold 4, 17 windows) so precision is not the cause; error is non-monotone in steps",
+  "device": "cpu",
+  "hypothesis_not_tested": "oscillatory or saturating LSTM gate behaviour along the straight path alpha*x",
+  "limitations": "exploratory, noncausal, not model selection, not comparable with RF permutation importance; one checkpoint per fold",
+  "lstm_convergence": {
+    "diagnostics": "lstm_ig_convergence_diagnostics.json",
+    "status": "NOT ACHIEVED (32-vs-64 through 256-vs-512 steps); not interpreted"
+  },
+  "models": {
+    "fold1_cnn": {
+      "candidate": "CNN-1",
+      "file_sha256_verified": true,
+      "model_sha256": "e4eec21c44122c46abc0fde1176245ea08f6399c3d140afe68a1b909c66caba2"
+    },
+    "fold1_lstm": {
+      "candidate": "LSTM-2",
+      "file_sha256_verified": true,
+      "model_sha256": "5ff17566261a80f3f9d96f9e459bef5e034b4cbe375b0ac09c5ec0f5da5fa0bc"
+    },
+    "fold2_cnn": {
+      "candidate": "CNN-2",
+      "file_sha256_verified": true,
+      "model_sha256": "6a08fb7dc34fd43db77a85c7edf7404b85e7e773c8cc150e35b9937140d175ad"
+    },
+    "fold2_lstm": {
+      "candidate": "LSTM-3",
+      "file_sha256_verified": true,
+      "model_sha256": "84a7c81da4fb529889b6fe1c8d7af5f7e267019c2529b7e949a1a146312ca6e1"
+    },
+    "fold3_cnn": {
+      "candidate": "CNN-1",
+      "file_sha256_verified": true,
+      "model_sha256": "c1ec30f0ba02f26addcb29d8b43def15fd1f2bb53062fd9fda4b6c976c24992e"
+    },
+    "fold3_lstm": {
+      "candidate": "LSTM-3",
+      "file_sha256_verified": true,
+      "model_sha256": "098d5da20c0c21241326de9e41c9693b9ff768ea6fdf4a7b963384c8d43f6b95"
+    },
+    "fold4_cnn": {
+      "candidate": "CNN-1",
+      "file_sha256_verified": true,
+      "model_sha256": "8767df48b60d2d2652fb3705492f48222f9fbf082da2a833e1c8c2242025bd7c"
+    },
+    "fold4_lstm": {
+      "candidate": "LSTM-2",
+      "file_sha256_verified": true,
+      "model_sha256": "3078dfb6b98f0224ba8b3f07e7c487b218e2da55714c199c862e82b308791c8a"
+    },
+    "fold5_cnn": {
+      "candidate": "CNN-1",
+      "file_sha256_verified": true,
+      "model_sha256": "27f97f93d13e8e3e0ce5ed7e27d43ffd36bcb024f8a80d1657799efc260a0722"
+    },
+    "fold5_lstm": {
+      "candidate": "LSTM-2",
+      "file_sha256_verified": true,
+      "model_sha256": "4b5b23e7a43b30e531ff2bc55d8fbf5f61a5abb2f2fb210858d7ffc2f16ebd78"
+    },
+    "fold6_cnn": {
+      "candidate": "CNN-2",
+      "file_sha256_verified": true,
+      "model_sha256": "2058c1146bf55a78065971ef5265793cc0002ea0eae59be6fcf1041c25b2952c"
+    },
+    "fold6_lstm": {
+      "candidate": "LSTM-3",
+      "file_sha256_verified": true,
+      "model_sha256": "14bd48f580dc9156a636a1f5aa389419efa86ae6c20ad5cdb579942d87436e9f"
+    },
+    "fold7_cnn": {
+      "candidate": "CNN-1",
+      "file_sha256_verified": true,
+      "model_sha256": "10dbe5938b2300ae6bbcf85ed65f2bdbb9d464f7b164be1c9a220a9a7c47a1e1"
+    },
+    "fold7_lstm": {
+      "candidate": "LSTM-3",
+      "file_sha256_verified": true,
+      "model_sha256": "ed5621d531cd02bd3a1da43e4d41644760cfe981eeb27304f49ea954417a91ac"
+    },
+    "fold8_cnn": {
+      "candidate": "CNN-3",
+      "file_sha256_verified": true,
+      "model_sha256": "b4d2909f8f5348401e00e435ad8ee31b178b4dd44823a1fe2b3dbdb029a17ef1"
+    },
+    "fold8_lstm": {
+      "candidate": "LSTM-2",
+      "file_sha256_verified": true,
+      "model_sha256": "4ffedfc1a5de6e0b1be1256c17c58101b62d72b96ef7fa3feaf4d4286d69c64e"
+    }
+  },
+  "protocol_sha256": "700a11cc4f871cc780c82320ebf15baeace1774fc256ed83c1987d3c97705425",
+  "protocol_version": "1.0.0",
+  "run_id": "ff1a7a24e9cd4f56",
+  "torch": "2.15.0+cpu",
+  "torch_threads": 2
+}

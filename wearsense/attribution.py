@@ -232,9 +232,10 @@ def write_provenance(out_dir: Path, run_root: Path, protocol_path: Path) -> Path
     manifest = json.loads((run_root / "manifest.json").read_text(encoding="utf-8"))
     run_dir = run_root / manifest["run_directory"]
     protocol = load_protocol(protocol_path)
+    cnn = json.loads((Path(out_dir) / "interpretability" / "cnn_ig_convergence.json").read_text())
     models = {}
     for family in ("cnn", "lstm"):
-        for fold in range(1, 9):
+        for fold in range(1, 9):  # LSTM checkpoints listed for traceability only
             unit = json.loads((run_dir / "units" / f"fold{fold}_{family}.json").read_text())
             models[f"fold{fold}_{family}"] = {
                 "candidate": unit["selected"], "model_sha256": unit["model_sha256"],
@@ -242,10 +243,14 @@ def write_provenance(out_dir: Path, run_root: Path, protocol_path: Path) -> Path
                 == unit["model_sha256"]}
     record = {"run_id": manifest["run_id"], "protocol_sha256": storage.file_sha256(protocol_path),
               "torch": torch.__version__, "torch_threads": 2, "device": "cpu",
-              "convergence": {f: json.loads((Path(out_dir) / "interpretability" /
-                                             f"{f}_ig_convergence.json").read_text())["final_steps"]
-                              for f in ("cnn", "lstm")},
-              "models": models, "protocol_version": protocol.get("protocol_version")}
+              "cnn_convergence": {k: cnn[k] for k in ("final_steps", "convergence_passed", "thresholds",
+                                                      "subset_rule")} | {"stats_32_vs_64": cnn["history"][-1]["stats"]},
+              "lstm_convergence": {"status": "NOT ACHIEVED (32-vs-64 through 256-vs-512 steps); not interpreted",
+                                   "diagnostics": "lstm_ig_convergence_diagnostics.json"},
+              "demonstrated": "CNN passes all four numerical criteria at 32 steps; LSTM fails them at every tested step count; float64 reproduces float32 (fold 4, 17 windows) so precision is not the cause; error is non-monotone in steps",
+              "hypothesis_not_tested": "oscillatory or saturating LSTM gate behaviour along the straight path alpha*x",
+              "limitations": "exploratory, noncausal, not model selection, not comparable with RF permutation importance; one checkpoint per fold",
+              "models": models, "protocol_version": protocol["protocol_version"]}
     target = Path(out_dir) / "interpretability" / "ig_provenance.json"
     storage.write_json_atomic(target, record)
     return target
