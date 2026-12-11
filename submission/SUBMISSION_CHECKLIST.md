@@ -3,7 +3,7 @@
 ## Files to submit on Canvas
 1. **Report PDF:** `report/report.pdf`
 2. **Slides:** `slides/slides.pdf` (and optionally the editable `slides/slides.tex`)
-3. **ZIP of code (and small results):** `~/backups/wearsense/share/wearsense-code-and-results-<commit>.zip` built by `scripts/make_submission_zip.sh` from the final commit (no raw data, no model weights, no files >1 GB; report links the dataset DOI and the GitHub repo).
+3. **ZIP of code (and small results):** `~/backups/wearsense/share/wearsense-code-and-results-<commit>.zip` built by `scripts/make_submission_zip.sh` from the final commit (code + small results from the committed HEAD, the 8 raw PAMAP2 files used (101-108, hash-verified; instructor asks for "code and data that you used", only files >1 GB excluded, none here), and the 24 selected model files (not required by the instructor; included for reproducibility); report links the dataset DOI and the GitHub repo).
 4. *(Optional supplementary PDF: none prepared.)*
 
 ## Overleaf

@@ -122,9 +122,9 @@ Slides need the `report/figures/` folder next to `slides/` (they reference `../r
 
 ## Data and references
 
-- PAMAP2 Physical Activity Monitoring dataset, UCI Machine Learning Repository, https://doi.org/10.24432/C5NW2H (not redistributed; download and verify hashes with `results/data_audit/source_manifest.csv`).
+- PAMAP2 Physical Activity Monitoring dataset, UCI Machine Learning Repository, https://doi.org/10.24432/C5NW2H (CC BY 4.0, creator Attila Reiss; the Canvas ZIP includes the 8 Protocol files used, subjects 101-108, each < 1 GB, hash-verified against `results/data_audit/source_manifest.csv`; the Git repository does not contain raw data).
 - A. Reiss and D. Stricker, "Introducing a new benchmarked dataset for activity monitoring", ISWC 2012; "Creating and benchmarking a new dataset for physical activity monitoring", PETRA 2012.
-- Code repository: https://github.com/AndreGalaGarza/wearsense. Model checkpoints and raw data are not in the repository or ZIP (hashes in `results/manifest.json`).
+- Code repository: https://github.com/AndreGalaGarza/wearsense. Model checkpoints (`*.pt`, RF `*.joblib`) are git-ignored; the Canvas ZIP includes the 24 selected models (hashes in `results/manifest.json`). Build the ZIP with `scripts/make_submission_zip.sh`.
 
 ## AI use
 
